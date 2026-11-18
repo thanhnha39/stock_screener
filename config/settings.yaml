@@ -1,0 +1,53 @@
+project:
+  name: "Bo loc co phieu thong minh"
+  disclaimer: "Cong cu phan tich hoc thuat. Khong phai khuyen nghi dau tu."
+
+sources:
+  primary: ssi          # SSI FastConnect Data (REST)
+  backup: neo           # NEO API (VPBankS) - chi dung khi SSI loi / tra rong bat thuong
+  breaker_failures: 3   # so lan loi lien tiep truoc khi tam bo qua nguon chinh
+  breaker_cooldown_s: 300
+  ssi:
+    base_url: "https://api.ssi.com.vn"
+    api_version: "v3"   # SSI FastConnect Data API v3
+    max_rps: 2
+    page_size: 1000
+    max_pages: 10
+    timeout_s: 20
+    retries: 3
+  neo:
+    base_url: ""        # dien tu tai lieu NEO
+    max_rps: 4          # NEO gioi han 5 req/s -> de du phong
+    timeout_s: 20
+    retries: 3
+
+universe:
+  mode: "all_market"
+  index_code: "ALL_MARKET"
+  exchanges: [HOSE, HNX, UPCOM]
+  min_history_days: 60
+  min_avg_value_20d: 5000000000   # VND/ngay (5 ty) - THAM SO, can phan tich do nhay
+  fallback_symbols: []
+
+collection:
+  backfill_days: 400           # so ngay lich lui ve
+  eod_recovery_calendar_days: 10 # cua so chong lan de tu bu ngay bi bo lo
+  timezone: "Asia/Ho_Chi_Minh"
+
+factors:
+  mom_windows: [20, 60]
+  liq_window: 20
+  foreign_windows: [5, 20]
+  foreign_streak_window: 10
+  supply_window: 5
+  foreign_zero_means_missing: true   # tat ca truong NN = 0 trong khi co khoi luong -> coi la THIEU
+
+scoring:
+  winsor: [0.01, 0.99]
+  min_groups: 2                # so nhom yeu to toi thieu de duoc xep hang
+  weights: {momentum: 0.25, liquidity: 0.25, foreign: 0.25, supply_demand: 0.25}
+
+validation:
+  horizons: [1, 5, 10]
+  quantiles: 5
+  min_names_per_day: 20
