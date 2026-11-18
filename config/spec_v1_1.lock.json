@@ -1,0 +1,65 @@
+{
+  "spec_version": "1.1",
+  "locked_at": "2026-11-18T10:57:32.865439+07:00",
+  "source": "config\\spec_v1.yaml",
+  "sha256": "2acd3e8dee5fab9538a287dc773f7766e0f614530dc7c7f1ec33f6a27f0ecff6",
+  "data": {
+    "database": "data\\screener.db",
+    "asof": "2026-11-17",
+    "rows": 62799,
+    "first_date": "2026-07-30",
+    "last_date": "2026-11-17",
+    "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+  },
+  "tag": "spec-v1.1-locked",
+  "git_commit": "64ed4029d246d318a5478feb200a0a526e3d83ee",
+  "evaluation": {
+    "primary": {
+      "horizon": 5,
+      "return_convention": "t1_to_t1h",
+      "hypothesis": "mean_ic_gt_0"
+    },
+    "horizons": [
+      1,
+      5
+    ],
+    "min_stocks_ic": 20,
+    "top_fraction": 0.2,
+    "primary_portfolio": "top20_q5",
+    "secondary_portfolio": "top10",
+    "non_overlapping_ic": {
+      "enabled": true,
+      "sampling_step": 5,
+      "test": "student_one_sample_t",
+      "is_primary": true
+    },
+    "quantile_rules": {
+      "q5_if_n_ge": 100,
+      "q3_if_n_ge": 60
+    },
+    "bootstrap": {
+      "n": 5000,
+      "block": "horizon",
+      "is_primary": false
+    },
+    "permutation": {
+      "n": 1500,
+      "scheme": "block_label_permutation",
+      "is_primary": false
+    },
+    "attrition": {
+      "enabled": true,
+      "penalty_return": -0.07,
+      "penalty_by_exchange": {
+        "HOSE": -0.07,
+        "HNX": -0.1,
+        "UPCOM": -0.15
+      },
+      "sensitivity_variant": "attrition_worst_case"
+    },
+    "stability_lags": [
+      1,
+      5
+    ]
+  }
+}
