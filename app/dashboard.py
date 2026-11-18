@@ -98,7 +98,7 @@ with t1:
     st.dataframe(show[["rank", "symbol", "score", "s_momentum", "s_liquidity", "s_foreign", "s_supply_demand", "n_groups", "explanation"]]
                  .rename(columns={"rank": "Hạng", "symbol": "Mã", "score": "Điểm", "s_momentum": "Động lượng", "s_liquidity": "Thanh khoản",
                                   "s_foreign": "NN", "s_supply_demand": "Cung–cầu", "n_groups": "Số nhóm", "explanation": "Giải thích"}),
-                 use_container_width=True, hide_index=True)
+                 width="stretch", hide_index=True)
     if len(excluded):
         with st.expander(f"{len(excluded)} mã bị loại"):
             st.dataframe(excluded[["symbol", "excluded_reason"]], hide_index=True)
@@ -106,9 +106,9 @@ with t1:
 with t2:   # trực quan hoá 1: cột chồng đóng góp; 2: tán xạ
     cc = ranked.head(15).melt(id_vars="symbol", value_vars=[f"c_{g}" for g in GROUPS], var_name="g", value_name="đóng góp")
     cc["g"] = cc["g"].str[2:].map(GROUPS)
-    st.plotly_chart(px.bar(cc, x="symbol", y="đóng góp", color="g", title="Đóng góp từng nhóm vào điểm tổng (Top 15)"), use_container_width=True)
+    st.plotly_chart(px.bar(cc, x="symbol", y="đóng góp", color="g", title="Đóng góp từng nhóm vào điểm tổng (Top 15)"), width="stretch")
     st.plotly_chart(px.scatter(ranked, x="s_momentum", y="s_liquidity", color="score", hover_name="symbol",
-                               title="Động lượng vs Thanh khoản (điểm nhóm)", color_continuous_scale="Viridis"), use_container_width=True)
+                               title="Động lượng vs Thanh khoản (điểm nhóm)", color_continuous_scale="Viridis"), width="stretch")
 
 with t3:
     sym = st.selectbox("Chọn mã", ranked["symbol"].tolist() or [""])
@@ -117,9 +117,9 @@ with t3:
         p = pd.DataFrame(d["prices"]); sc = pd.DataFrame(d["scores"])
         fig = go.Figure(go.Scatter(x=p["trade_date"], y=p["close_adj"].fillna(p["close"]), name="Giá (điều chỉnh)"))
         fig.update_layout(title=f"{sym} – giá đóng cửa", height=320)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         if len(sc):
-            st.plotly_chart(px.line(sc.dropna(subset=["rank"]), x="trade_date", y="rank", title="Thứ hạng theo thời gian (1 = tốt nhất)").update_yaxes(autorange="reversed"), use_container_width=True)
+            st.plotly_chart(px.line(sc.dropna(subset=["rank"]), x="trade_date", y="rank", title="Thứ hạng theo thời gian (1 = tốt nhất)").update_yaxes(autorange="reversed"), width="stretch")
             st.write(sc.sort_values("trade_date").iloc[-1]["explanation"])
         fl = pd.DataFrame(d["latest_factors"])
         if len(fl):
@@ -130,12 +130,19 @@ with t4:
     st.write("**IC** = tương quan hạng (Spearman) giữa điểm hôm nay và lợi suất N phiên sau. t Newey–West hiệu chỉnh chồng lấn.")
     st.dataframe(pd.DataFrame(v.get("ic_summary") or []), hide_index=True)
     ic = pd.DataFrame(v.get("ic_daily") or [])
-    if len(ic):
-        ic = ic.sort_values("trade_date"); ic["IC tích lũy"] = ic.groupby("horizon")["ic"].cumsum()
-        st.plotly_chart(px.line(ic, x="trade_date", y="IC tích lũy", color="horizon", title="IC tích lũy theo horizon"), use_container_width=True)
+    if {"trade_date", "ic"}.issubset(ic.columns) and not ic.empty:
+        if "horizon" not in ic.columns:
+            summary = v.get("ic_summary") or []
+            ic["horizon"] = summary[0].get("horizon", 5) if summary else 5
+        ic = ic.sort_values("trade_date")
+        ic["ic"] = pd.to_numeric(ic["ic"], errors="coerce")
+        ic["IC tích lũy"] = ic.groupby("horizon")["ic"].cumsum()
+        st.plotly_chart(px.line(ic, x="trade_date", y="IC tích lũy", color="horizon", title="IC tích lũy theo horizon"), width="stretch")
+    else:
+        st.info("Chưa có chuỗi IC theo ngày để hiển thị.")
     q = (v.get("quantiles") or {}).get("5")
     if q:
-        st.plotly_chart(px.bar(pd.DataFrame(q), x="quantile", y="mean_fwd", title="Lợi suất TB 5 phiên sau theo nhóm điểm (1=thấp, 5=cao) – chẩn đoán, KHÔNG phải kết quả đầu tư"), use_container_width=True)
+        st.plotly_chart(px.bar(pd.DataFrame(q), x="quantile", y="mean_fwd", title="Lợi suất TB 5 phiên sau theo nhóm điểm (1=thấp, 5=cao) – chẩn đoán, KHÔNG phải kết quả đầu tư"), width="stretch")
     st.write("**Độ nhạy theo trọng số**"); st.dataframe(pd.DataFrame(v.get("weight_sensitivity") or []), hide_index=True)
     st.caption(f"Độ ổn định thứ hạng giữa hai phiên liên tiếp: {v.get('rank_stability')}")
 

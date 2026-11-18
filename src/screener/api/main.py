@@ -163,7 +163,8 @@ def validation():
     if report.is_file():
         result = json.loads(report.read_text(encoding="utf-8"))
         return dict(spec_version="1.1", lock_tag=result["lock_tag"], data_sha256=result["data_sha256"],
-                    ic_summary=[result["primary"]], ic_daily=result["daily"],
+                    ic_summary=[result["primary"]],
+                    ic_daily=[{**row, "horizon": row.get("horizon", result["primary"]["horizon"])} for row in result["daily"]],
                     quantiles=None, rank_stability=None, weight_sensitivity=None)
     return dict(ic_summary=db().get_summary("ic_summary"), quantiles=db().get_summary("quantiles"), rank_stability=db().get_summary("rank_stability"),
                 weight_sensitivity=db().get_summary("weight_sensitivity"), ic_daily=_rec(db().query("SELECT * FROM ic_daily ORDER BY trade_date")))
