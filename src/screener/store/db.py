@@ -8,7 +8,7 @@ from typing import Iterable
 import pandas as pd
 
 TABLES = {"raw_responses", "universe", "symbols", "daily_stock", "index_daily", "collection_log", "quality_log",
-          "factor_values", "scores", "ic_daily", "validation_summary"}
+          "factor_values", "scores", "ic_daily", "validation_summary", "latest_scores"}
 
 
 class Database:
@@ -21,7 +21,14 @@ class Database:
         self._c.execute("PRAGMA journal_mode=WAL")
         self._c.executescript(resources.files("screener.store").joinpath("schema.sql").read_text(encoding="utf-8"))
         self._migrate_universe_columns()
+        self._migrate_latest_scores()
         self._refresh_symbols_table()
+
+    def _migrate_latest_scores(self) -> None:
+        existing = {r[1] for r in self._c.execute("PRAGMA table_info(latest_scores)")}
+        if "hist_days" not in existing:
+            self._c.execute("ALTER TABLE latest_scores ADD COLUMN hist_days INTEGER")
+            self._c.commit()
 
     def _migrate_universe_columns(self) -> None:
         existing = {r[1] for r in self._c.execute("PRAGMA table_info(universe)").fetchall()}

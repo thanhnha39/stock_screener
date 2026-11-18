@@ -28,6 +28,9 @@ def _rec(df: pd.DataFrame) -> list[dict]:
 
 
 def _latest_date() -> Optional[str]:
+    latest = db().query("SELECT MAX(trade_date) d FROM latest_scores").iloc[0, 0]
+    if latest:
+        return latest
     r = db().query("SELECT MAX(trade_date) d FROM scores").iloc[0, 0]
     return r
 
@@ -54,13 +57,46 @@ def universe():
 
 
 @app.get("/rank")
-def rank(date: Optional[str] = None, top: int = Query(50, le=500), w_momentum: Optional[float] = None, w_liquidity: Optional[float] = None,
+def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: Optional[float] = None, w_liquidity: Optional[float] = None,
          w_foreign: Optional[float] = None, w_supply_demand: Optional[float] = None, min_value: Optional[float] = None,
          min_history: Optional[int] = None, exchange: Optional[str] = None, include_excluded: bool = False):
     """Xep hang theo ngay; trong so/bo loc tuy chinh -> tinh lai tren cat ngang cua ngay do (khong doi du lieu goc)."""
     d = date or _latest_date()
     if not d:
         raise HTTPException(404, "Chua co du lieu cham diem. Chay scripts/compute_scores.py")
+    current = db().query("SELECT * FROM latest_scores WHERE trade_date=?", (d,))
+    if not current.empty:
+        weights = {"momentum": .25 if w_momentum is None else w_momentum,
+                   "liquidity": .25 if w_liquidity is None else w_liquidity,
+                   "foreign": .25 if w_foreign is None else w_foreign,
+                   "supply_demand": .25 if w_supply_demand is None else w_supply_demand}
+        if sum(weights.values()) <= 0:
+            raise HTTPException(400, "Tong trong so phai > 0")
+        groups = {g: f"g_{g}" for g in weights}
+        weighted = sum(current[col].fillna(0) * weights[g] for g, col in groups.items())
+        total = sum(current[col].notna() * weights[g] for g, col in groups.items())
+        current["score"] = weighted.div(total.replace(0, pd.NA)).where(current["eligible"].eq(1))
+        current["score"] = pd.to_numeric(current["score"], errors="coerce")
+        if min_value is not None:
+            current.loc[current["avg_value_20d"].fillna(0) < min_value, "score"] = float("nan")
+        if min_history is not None:
+            current.loc[current["hist_days"].fillna(0) < min_history, "score"] = float("nan")
+        if exchange and exchange.upper() != "ALL":
+            current = current[current["exchange"].eq(exchange.upper())]
+        current["rank"] = current["score"].rank(ascending=False, method="min")
+        current = current.sort_values(["rank", "symbol"], na_position="last")
+        current["s_momentum"] = current["g_momentum"]
+        current["s_liquidity"] = current["g_liquidity"]
+        current["s_foreign"] = current["g_foreign"]
+        current["s_supply_demand"] = current["g_supply_demand"]
+        for group, col in groups.items():
+            current[f"c_{group}"] = current[col].fillna(0) * weights[group]
+        current["ret_20"] = current["mom_20"]
+        current["n_groups"] = current[list(groups.values())].notna().sum(axis=1)
+        current["excluded_reason"] = current["exclusion_reason"]
+        if not include_excluded:
+            current = current[current["rank"].notna()]
+        return dict(date=d, weights=weights, n=int(current["rank"].notna().sum()), data=_rec(current.head(top)))
     long = db().query("SELECT symbol, trade_date, factor, value FROM factor_values WHERE trade_date=?", (d,))
     if long.empty:
         raise HTTPException(404, f"Khong co yeu to cho ngay {d}")
@@ -97,6 +133,11 @@ def stock(symbol: str, days: int = Query(250, le=1000)):
     if px.empty:
         raise HTTPException(404, f"Khong co du lieu cho {s}")
     sc = db().query("SELECT * FROM scores WHERE symbol=? ORDER BY trade_date DESC LIMIT ?", (s, days))
+    if sc.empty:
+        current = db().query("SELECT trade_date,composite AS score,explanation FROM latest_scores WHERE symbol=?", (s,))
+        if not current.empty:
+            current["rank"] = 1
+            sc = current
     fv = db().query("SELECT factor, value FROM factor_values WHERE symbol=? AND trade_date=?", (s, px["trade_date"].iloc[0]))
     return dict(symbol=s, prices=_rec(px.sort_values("trade_date")), scores=_rec(sc.sort_values("trade_date")), latest_factors=_rec(fv))
 

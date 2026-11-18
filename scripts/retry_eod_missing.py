@@ -37,6 +37,10 @@ def main(target: str | None = None) -> None:
             collector.fetch_index(index_id, target_date, target_date, "daily")
         recovered = sum(value > 0 for value in result.values())
         logging.info("Retry EOD %s: missing=%d recovered=%d", target_date, len(missing), recovered)
+        today_rows = int(db.query("SELECT COUNT(*) AS n FROM daily_stock WHERE source='ssi' AND trade_date=?", (target_date.isoformat(),)).iloc[0, 0])
+        if target_date == now_vn().date() and today_rows >= 500:
+            from compute_spec_scores import main as publish_scores
+            publish_scores()
         print(f"Retry hoàn tất: {recovered}/{len(missing)} mã đã có dữ liệu trả về.")
     finally:
         db.close()

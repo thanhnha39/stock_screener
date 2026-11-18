@@ -84,6 +84,7 @@ def score_spec_day(day: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     out["n_locked_20"] = df["n_locked_20"].values
     out["flag_exrights_suspect"] = df["flag_exrights_suspect"].values
     out["avg_value_20d"] = df["avg_value_20d"].values
+    out["hist_days"] = df["hist_days"].values
     out["explanation"] = [
         f"{row.symbol}: {row.label if pd.notna(row.label) else row.exclusion_reason}; "
         f"mom_20={row.mom_20 * 100:.1f}%" if pd.notna(row.mom_20) else f"{row.symbol}: {row.exclusion_reason}"

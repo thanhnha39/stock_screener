@@ -21,9 +21,6 @@ def get(path, **params):
 
 
 # ---------- Header + trạng thái dữ liệu ----------
-st.title("🔎 Bộ lọc cổ phiếu thông minh")
-st.caption("**Mục tiêu:** xếp hạng cổ phiếu theo 4 nhóm yếu tố (động lượng, thanh khoản, dòng tiền nước ngoài, cung–cầu) và giải thích vì sao. "
-           "**Người dùng:** nhà đầu tư cá nhân, môi giới, chuyên viên phân tích. Dữ liệu cuối phiên.")
 try:
     health = get("/health")
 except Exception as e:
@@ -41,7 +38,7 @@ c3.metric("Thu lần cuối", (health.get("last_collected_at") or "—")[:19])
 if state == "STALE":
     st.warning("Dữ liệu đã cũ hơn bình thường (quá cuối tuần/lễ). Hãy kiểm tra tab 'Dữ liệu & nguồn'.")
 if state == "NO_DATA" or not health.get("latest_scored_date"):
-    st.info("Chưa có điểm số. Chạy backfill → compute_scores (hoặc make_demo_db).")
+    st.info("Chưa có điểm số cho phiên mới. Chạy scripts/compute_scores.py sau khi thu EOD.")
     st.stop()
 
 # ---------- Sidebar: bộ lọc & trọng số ----------
@@ -50,14 +47,14 @@ w = {g: st.sidebar.slider(label, 0.0, 1.0, 0.25, 0.05) for g, label in GROUPS.it
 st.sidebar.header("Bộ lọc")
 exchange_filter = st.sidebar.selectbox("Sàn giao dịch", ["Tất cả", "HOSE", "HNX", "UPCOM"])
 min_val_bn = st.sidebar.number_input("GTGD TB 20 phiên tối thiểu (tỷ đồng)", 0.0, 1000.0, 5.0, 0.5)
-min_hist = st.sidebar.number_input("Số phiên lịch sử tối thiểu", 0, 500, 60, 10)
+min_hist = st.sidebar.number_input("Số phiên lịch sử tối thiểu", 0, 500, 25, 5)
 top_n = st.sidebar.slider("Số mã hiển thị", 5, 100, 30)
 if sum(w.values()) == 0:
     st.sidebar.error("Tổng trọng số phải > 0"); st.stop()
 try:
     rk = get("/rank", w_momentum=w["momentum"], w_liquidity=w["liquidity"], w_foreign=w["foreign"], w_supply_demand=w["supply_demand"],
              min_value=min_val_bn * 1e9, min_history=int(min_hist), exchange=None if exchange_filter == "Tất cả" else exchange_filter,
-             top=500, include_excluded=True)
+             top=2000, include_excluded=True)
 except Exception as e:
     st.error(f"Lỗi tải xếp hạng: {e}"); st.stop()
 df = pd.DataFrame(rk["data"])

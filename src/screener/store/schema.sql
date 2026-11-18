@@ -92,3 +92,22 @@ CREATE TABLE IF NOT EXISTS foreign_incident_days(
   method TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS latest_scores(
+  symbol TEXT PRIMARY KEY,
+  trade_date TEXT NOT NULL,
+  exchange TEXT,
+  sector TEXT,
+  eligible INTEGER NOT NULL,
+  exclusion_reason TEXT,
+  composite REAL,
+  pct REAL,
+  regime TEXT,
+  g_momentum REAL,
+  g_liquidity REAL,
+  g_foreign REAL,
+  g_supply_demand REAL,
+  avg_value_20d REAL,
+  hist_days INTEGER,
+  mom_20 REAL,
+  explanation TEXT
+);

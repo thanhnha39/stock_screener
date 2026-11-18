@@ -107,7 +107,7 @@ def ingest_today_eod(force: bool = False, limit: int | None = None) -> dict[str,
                 [symbol], index_ids=(), recovery_calendar_days=recovery_days
             ).get(symbol, 0)
 
-        for index_id in ("VNINDEX", "VN30"):
+        for index_id in ("VNINDEX", "HNXINDEX", "UPCOMINDEX"):
             result[f"index:{index_id}"] = collector.fetch_index(
                 index_id, now.date(), now.date(), "daily"
             )
@@ -120,6 +120,13 @@ def ingest_today_eod(force: bool = False, limit: int | None = None) -> dict[str,
             "=== KET THUC EOD %s: ok=%d empty=%d rows=%d ===",
             now.date().isoformat(), ok, empty, total_rows,
         )
+        today_rows = int(db.query("SELECT COUNT(*) AS n FROM daily_stock WHERE source='ssi' AND trade_date=?", (now.date().isoformat(),)).iloc[0, 0])
+        if limit is None and today_rows >= 500:
+            from compute_spec_scores import main as publish_scores
+            publish_scores()
+            logging.info("Published daily scores for %s with %d stock rows", now.date(), today_rows)
+        elif limit is None:
+            logging.warning("Scores not published: only %d stock rows for %s", today_rows, now.date())
         print(f"EOD hoàn tất: {ok} mã có dữ liệu, {empty} mã rỗng/lỗi, {total_rows:,} dòng cập nhật.")
         return result
     except Exception:
