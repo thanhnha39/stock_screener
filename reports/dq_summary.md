@@ -1,15 +1,15 @@
 # Data quality summary
 
-- Run: `20261118T100204+0700-8029ac23`
+- Run: `20261118T103736+0700-b4cfd265`
 - Database: `C:\Users\THANH NHA\Documents\stock-screener\stock-screener\data\screener.db`
-- Raw rows: **62,013**; issues: **40,128**; clean rows: **62,013**
-- Factors: **99,332**; scores: **99,332**
+- Raw rows: **62,799**; issues: **40,614**; clean rows: **62,799**
+- Factors: **99,408**; scores: **99,408**
 
 ## Automatic decisions
 
-- `rel_mom_dropped`: **1** (corr=0.9667 if available)
-- `foreign_group_enabled`: **1** (incident_days=0/75, share=0.00%)
-- `regime_normalization`: **0** (3G delta=-1.26% if available)
+- `rel_mom_dropped`: **1** (corr=0.9676 if available)
+- `foreign_group_enabled`: **1** (incident_days=0/76, share=0.00%)
+- `regime_normalization`: **0** (3G delta=-1.31% if available)
 
 ## Outputs
 
