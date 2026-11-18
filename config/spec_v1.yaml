@@ -1,4 +1,4 @@
-spec_version: 1
+spec_version: '1.1'
 seed: 12345
 calendar:
   source: index_daily
@@ -16,6 +16,7 @@ factors: {sharpe_eps: 0.0001, amihud_eps: 0.000000001, rel_mom_drop_corr: 0.90}
 standardize: {winsor: [0.01, 0.99], min_valid_per_factor: 20, min_groups: 3, group_min_valid_frac: 0.5}
 weights: {momentum: 0.25, liquidity: 0.25, foreign: 0.25, supply_demand: 0.25}
 foreign: {incident_top_n: 50, incident_share: 0.80, incident_min_stocks: 30, v10_min: 5, v5_min: 3, disable_if_incident_days_share_gt: 0.50}
+foreign_ratio: {denominator: match_value_plus_deal_value, rolling: sum_over_sum, clip: [-1, 1]}
 regime: {balance_threshold: 0.10}
 labels: {top: 90, upper: 70}
 compatibility:
@@ -23,6 +24,7 @@ compatibility:
   price_is_unadjusted: true
   order_imbalance: disabled_no_ssi_orderbook
   missing_ref_fallback: previous_close
+  unadjusted_price_event: {method: raw_return_above_board_limit, tolerance: 0.005, forward_window: exclude_flagged}
 evaluation:
   primary: {horizon: 5, return_convention: t1_to_t1h, hypothesis: mean_ic_gt_0}
   horizons: [1, 5]

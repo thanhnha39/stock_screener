@@ -60,9 +60,12 @@ def _one_symbol(g: pd.DataFrame, calendar: list[str], index_values: pd.Series, b
 
     valid_foreign = present & (pd.to_numeric(g["f_missing"], errors="coerce").fillna(1) == 0)
     fnet = pd.to_numeric(g["f_net_val"], errors="coerce").where(valid_foreign)
-    valid_value = value.where(valid_foreign)
+    deal = pd.to_numeric(g["deal_val"], errors="coerce") if "deal_val" in g else pd.Series(0.0, index=g.index)
+    valid_value = (value + deal.fillna(0)).where(valid_foreign)
     for window, minimum in ((5, 3), (10, 5)):
-        out[f"fnet_{window}"] = (_rolling_mean(fnet, window, minimum) * window / _rolling_mean(valid_value, window, minimum)).values
+        numerator = fnet.rolling(window, min_periods=minimum).sum()
+        denominator = valid_value.rolling(window, min_periods=minimum).sum()
+        out[f"fnet_{window}"] = (numerator / denominator.where(denominator > 0)).clip(-1, 1).values
     out["fbuy_days_10"] = _rolling_mean((fnet > 0).astype(float).where(fnet.notna()), 10, 5).values
 
     ref = pd.to_numeric(g["ref_price"], errors="coerce").where(present)

@@ -11,7 +11,7 @@ ALIASES = {
     "open": ["openprice", "open"], "high": ["highestprice", "high"], "low": ["lowestprice", "low"],
     "close": ["closeprice", "close"], "close_adj": ["closepriceadjusted", "closeadjusted"], "avg_price": ["averageprice", "average"],
     "volume": ["totalmatchvol", "totalmatch", "volume"], "value": ["totalmatchval", "totalmatchvalue", "value"],
-    "deal_vol": ["totaldealvol"], "deal_val": ["totaldealval"],
+    "deal_vol": ["totaldealvol", "totaldeal"], "deal_val": ["totaldealval", "totaldealvalue"],
     "f_buy_vol": ["foreignbuyvoltotal", "totalforeignbuy", "foreignbuyvol"],
     "f_sell_vol": ["foreignsellvoltotal", "totalforeignsell", "foreignsellvol"],
     "f_buy_val": ["foreignbuyvaltotal", "totalforeignbuyvalue", "foreignbuyval"],

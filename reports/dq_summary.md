@@ -1,6 +1,6 @@
 # Data quality summary
 
-- Run: `20261118T103736+0700-b4cfd265`
+- Run: `20261118T105359+0700-7e89477a`
 - Database: `C:\Users\THANH NHA\Documents\stock-screener\stock-screener\data\screener.db`
 - Raw rows: **62,799**; issues: **40,614**; clean rows: **62,799**
 - Factors: **99,408**; scores: **99,408**

@@ -19,6 +19,28 @@ REQUIRED = {
     "evaluation.attrition",
 }
 
+DATA_FIELDS = "symbol,trade_date,source,open,high,low,close,close_adj,ref_price,volume,value,deal_val,f_net_val,f_missing"
+
+
+def fingerprint(db_path: Path, asof: str) -> dict:
+    conn = sqlite3.connect(db_path)
+    try:
+        rows = conn.execute(
+            f"SELECT {DATA_FIELDS} FROM daily_stock WHERE source='ssi' AND trade_date<=? "
+            "ORDER BY symbol,trade_date,source", (asof,)
+        )
+        digest = hashlib.sha256()
+        count, first, last = 0, None, None
+        for row in rows:
+            digest.update((json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
+            count += 1
+            first = min(first, row[1]) if first else row[1]
+            last = max(last, row[1]) if last else row[1]
+        return {"database": str(db_path), "asof": asof, "rows": count,
+                "first_date": first, "last_date": last, "sha256": digest.hexdigest()}
+    finally:
+        conn.close()
+
 
 def _get(data: dict, dotted: str):
     value = data
@@ -27,16 +49,26 @@ def _get(data: dict, dotted: str):
     return value
 
 
-def require_lock(lock_path: Path = Path("config/spec_v1.lock.json"),
-                 source: Path = Path("config/spec_v1.yaml")) -> dict:
+def require_lock(lock_path: Path = Path("config/spec_v1_1.lock.json"),
+                 source: Path = Path("config/spec_v1.yaml"), *, verify_repository: bool = True) -> dict:
     """Reject evaluation when the configuration or data lock is missing/stale."""
     if not lock_path.is_file():
         raise RuntimeError("SPEC lock missing")
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     if lock.get("sha256") != hashlib.sha256(source.read_bytes()).hexdigest():
         raise RuntimeError("SPEC configuration differs from lock")
-    if not lock.get("data", {}).get("sha256"):
+    data = lock.get("data", {})
+    if not data.get("sha256"):
         raise RuntimeError("SPEC data fingerprint missing")
+    if fingerprint(Path(data["database"]), data["asof"]) != data:
+        raise RuntimeError("SPEC data differs from lock")
+    if verify_repository:
+        tag = lock.get("tag")
+        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        tagged = subprocess.run(["git", "rev-list", "-n", "1", tag], capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, check=True).stdout.strip()
+        if head != tagged or dirty:
+            raise RuntimeError("Evaluation requires clean Git HEAD at lock tag")
     return lock
 
 
@@ -51,29 +83,19 @@ def main() -> None:
     db_path = Path(os.getenv("SCREENER_DB") or "data/screener.db")
     if not db_path.exists():
         raise SystemExit(f"Database not found: {db_path}")
-    conn = sqlite3.connect(db_path)
-    try:
-        rows = conn.execute("SELECT symbol,trade_date,source,close,volume,value,f_net_val,f_missing FROM daily_stock WHERE source='ssi' ORDER BY symbol,trade_date,source")
-        data_hash = hashlib.sha256()
-        count, first, last = 0, None, None
-        for row in rows:
-            data_hash.update((json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
-            count += 1
-            first = min(first, row[1]) if first else row[1]
-            last = max(last, row[1]) if last else row[1]
-    finally:
-        conn.close()
+    asof = os.getenv("SCREENER_LOCK_ASOF") or "2026-11-17"
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     lock = {
         "spec_version": cfg.get("spec_version"),
         "locked_at": datetime.now().astimezone().isoformat(),
         "source": str(source),
         "sha256": digest,
-        "data": {"database": str(db_path), "rows": count, "first_date": first, "last_date": last, "sha256": data_hash.hexdigest()},
+        "data": fingerprint(db_path, asof),
+        "tag": "spec-v1.1-locked",
         "git_commit": commit.stdout.strip() if commit.returncode == 0 else None,
         "evaluation": cfg["evaluation"],
     }
-    Path("config/spec_v1.lock.json").write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    Path("config/spec_v1_1.lock.json").write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"SPEC v1 locked: {digest}")
 
 
