@@ -44,6 +44,17 @@ def main() -> None:
             ]]
             import sqlite3
             with sqlite3.connect(db.path) as conn:
+                selected_factors = factors[factors["trade_date"].eq(latest_date)]
+                factor_columns = ["symbol", "trade_date", "exchange", "sector", "row_present", "hist_days",
+                                  "avg_value_20d", "zero_vol_20", "n_locked_20", "flag_exrights_suspect",
+                                  "mom_20", "rel_mom_20", "sharpe_20", "liq_value_20", "vol_surge_20",
+                                  "amihud_20", "fnet_5", "fnet_10", "fbuy_days_10", "clv_5", "bp_5"]
+                conn.execute("DELETE FROM latest_factors")
+                conn.executemany(
+                    f"INSERT INTO latest_factors({','.join(factor_columns)}) VALUES ({','.join('?' for _ in factor_columns)})",
+                    [tuple(None if __import__('pandas').isna(x) else x for x in row)
+                     for row in selected_factors[factor_columns].itertuples(index=False, name=None)],
+                )
                 conn.execute("DELETE FROM latest_scores")
                 conn.executemany(
                     "INSERT INTO latest_scores(symbol,trade_date,exchange,sector,eligible,exclusion_reason,composite,pct,regime,g_momentum,g_liquidity,g_foreign,g_supply_demand,avg_value_20d,hist_days,mom_20,explanation) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",

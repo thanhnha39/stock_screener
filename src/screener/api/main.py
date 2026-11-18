@@ -1,14 +1,19 @@
 """Backend FastAPI (chi DOC tu SQLite). Chay: uvicorn screener.api.main:app --port 8000"""
 from __future__ import annotations
 import json
+from copy import deepcopy
 from functools import lru_cache
+from pathlib import Path
 from typing import Optional
 import pandas as pd
+import yaml
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from ..factors.factors import FACTOR_META, GROUPS, GROUP_VI, from_long
 from ..scoring.scoring import score_date
+from ..scoring.spec_v1 import score_spec_day
 from ..settings import Settings
+from ..settings import ROOT
 from ..store.db import Database
 from ..timeutil import today_vn
 
@@ -66,33 +71,33 @@ def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: 
         raise HTTPException(404, "Chua co du lieu cham diem. Chay scripts/compute_scores.py")
     current = db().query("SELECT * FROM latest_scores WHERE trade_date=?", (d,))
     if not current.empty:
-        weights = {"momentum": .25 if w_momentum is None else w_momentum,
-                   "liquidity": .25 if w_liquidity is None else w_liquidity,
-                   "foreign": .25 if w_foreign is None else w_foreign,
-                   "supply_demand": .25 if w_supply_demand is None else w_supply_demand}
+        factors = db().query("SELECT * FROM latest_factors WHERE trade_date=?", (d,))
+        if factors.empty:
+            raise HTTPException(503, "Chua co factors cho phien nay; chay scripts/compute_scores.py")
+        cfg = deepcopy(yaml.safe_load((ROOT / "config" / "spec_v1.yaml").read_text(encoding="utf-8")))
+        weights = {g: cfg["weights"][g] if value is None else value for g, value in {
+            "momentum": w_momentum, "liquidity": w_liquidity,
+            "foreign": w_foreign, "supply_demand": w_supply_demand,
+        }.items()}
         if sum(weights.values()) <= 0:
             raise HTTPException(400, "Tong trong so phai > 0")
-        groups = {g: f"g_{g}" for g in weights}
-        weighted = sum(current[col].fillna(0) * weights[g] for g, col in groups.items())
-        total = sum(current[col].notna() * weights[g] for g, col in groups.items())
-        current["score"] = weighted.div(total.replace(0, pd.NA)).where(current["eligible"].eq(1))
-        current["score"] = pd.to_numeric(current["score"], errors="coerce")
+        cfg["weights"] = weights
         if min_value is not None:
-            current.loc[current["avg_value_20d"].fillna(0) < min_value, "score"] = float("nan")
+            cfg["universe"]["min_avg_val"] = min_value
         if min_history is not None:
-            current.loc[current["hist_days"].fillna(0) < min_history, "score"] = float("nan")
+            cfg["universe"]["min_history"] = min_history
+        current = score_spec_day(factors, cfg)
         if exchange and exchange.upper() != "ALL":
             current = current[current["exchange"].eq(exchange.upper())]
-        current["rank"] = current["score"].rank(ascending=False, method="min")
-        current = current.sort_values(["rank", "symbol"], na_position="last")
-        current["s_momentum"] = current["g_momentum"]
-        current["s_liquidity"] = current["g_liquidity"]
-        current["s_foreign"] = current["g_foreign"]
-        current["s_supply_demand"] = current["g_supply_demand"]
-        for group, col in groups.items():
-            current[f"c_{group}"] = current[col].fillna(0) * weights[group]
+        current["score"] = current["composite"]
+        current["rank"] = current["composite"].rank(ascending=False, method="min")
+        current["s_momentum"] = current["G_momentum"]
+        current["s_liquidity"] = current["G_liquidity"]
+        current["s_foreign"] = current["G_foreign"]
+        current["s_supply_demand"] = current["G_supply_demand"]
+        for group in weights:
+            current[f"c_{group}"] = current[f"G_{group}"].fillna(0) * weights[group]
         current["ret_20"] = current["mom_20"]
-        current["n_groups"] = current[list(groups.values())].notna().sum(axis=1)
         current["excluded_reason"] = current["exclusion_reason"]
         if not include_excluded:
             current = current[current["rank"].notna()]
@@ -139,6 +144,11 @@ def stock(symbol: str, days: int = Query(250, le=1000)):
             current["rank"] = 1
             sc = current
     fv = db().query("SELECT factor, value FROM factor_values WHERE symbol=? AND trade_date=?", (s, px["trade_date"].iloc[0]))
+    if fv.empty:
+        latest = db().query("SELECT * FROM latest_factors WHERE symbol=?", (s,))
+        if not latest.empty:
+            names = ["mom_20", "rel_mom_20", "sharpe_20", "liq_value_20", "vol_surge_20", "amihud_20", "fnet_5", "fnet_10", "fbuy_days_10", "clv_5", "bp_5"]
+            fv = pd.DataFrame({"factor": names, "value": [latest.iloc[0][name] for name in names]})
     return dict(symbol=s, prices=_rec(px.sort_values("trade_date")), scores=_rec(sc.sort_values("trade_date")), latest_factors=_rec(fv))
 
 
@@ -149,6 +159,12 @@ def factors():
 
 @app.get("/validation")
 def validation():
+    report = ROOT / "reports" / "spec_v11_evaluation.json"
+    if report.is_file():
+        result = json.loads(report.read_text(encoding="utf-8"))
+        return dict(spec_version="1.1", lock_tag=result["lock_tag"], data_sha256=result["data_sha256"],
+                    ic_summary=[result["primary"]], ic_daily=result["daily"],
+                    quantiles=None, rank_stability=None, weight_sensitivity=None)
     return dict(ic_summary=db().get_summary("ic_summary"), quantiles=db().get_summary("quantiles"), rank_stability=db().get_summary("rank_stability"),
                 weight_sensitivity=db().get_summary("weight_sensitivity"), ic_daily=_rec(db().query("SELECT * FROM ic_daily ORDER BY trade_date")))
 
@@ -162,6 +178,17 @@ def quality():
 
 @app.get("/methodology")
 def methodology():
+    if db().query("SELECT COUNT(*) AS n FROM latest_scores").iloc[0, 0]:
+        return dict(method=[
+            "SSI FastConnect v3 cung cap du lieu EOD HOSE, HNX, UPCOM; diem duoc tinh lai sau moi phien.",
+            "SPEC v1.1: 11 yeu to trong 4 nhom dong luong, thanh khoan, dong tien ngoai, cung-cau.",
+            "Loc thanh khoan, winsor 1/99%, z-score cat ngang va chia lai trong so khi thieu nhom.",
+            "Gia close chua dieu chinh; ty le dong tien ngoai dung gia tri khop lenh cong thoa thuan neu co.",
+            "Danh gia hoc thuat duoc khoa tai 17/11/2026; bang xep hang EOD tiep tuc cap nhat hang ngay."
+        ], limitations=[
+            "Gia chua dieu chinh theo quyen; cua so danh gia co bien dong vuot bien do duoc gan co va loai.",
+            "Mot so ma thieu lich su hoac du lieu thoa thuan; khong phai khuyen nghi dau tu."
+        ], config=dict(spec_version="1.1"), disclaimer=DISCLAIMER)
     return dict(
         method=["Thu du lieu EOD qua REST SSI (chinh), NEO (backup); luu JSON goc de tai lap",
                 "12 yeu to trong 4 nhom; yeu to ngay t chi dung du lieu den het ngay t",

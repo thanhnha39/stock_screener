@@ -111,3 +111,26 @@ CREATE TABLE IF NOT EXISTS latest_scores(
   mom_20 REAL,
   explanation TEXT
 );
+CREATE TABLE IF NOT EXISTS latest_factors(
+  symbol TEXT PRIMARY KEY,
+  trade_date TEXT NOT NULL,
+  exchange TEXT,
+  sector TEXT,
+  row_present INTEGER,
+  hist_days INTEGER,
+  avg_value_20d REAL,
+  zero_vol_20 REAL,
+  n_locked_20 REAL,
+  flag_exrights_suspect INTEGER,
+  mom_20 REAL,
+  rel_mom_20 REAL,
+  sharpe_20 REAL,
+  liq_value_20 REAL,
+  vol_surge_20 REAL,
+  amihud_20 REAL,
+  fnet_5 REAL,
+  fnet_10 REAL,
+  fbuy_days_10 REAL,
+  clv_5 REAL,
+  bp_5 REAL
+);
