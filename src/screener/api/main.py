@@ -179,7 +179,11 @@ def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: 
 @app.get("/stock/{symbol}")
 def stock(symbol: str, days: int = Query(250, le=1000)):
     s = symbol.upper()
-    px = db().query("SELECT trade_date, close, close_adj, volume, value, f_net_val, f_missing, source FROM daily_stock WHERE symbol=? ORDER BY trade_date DESC LIMIT ?", (s, days))
+    px = db().query("""SELECT trade_date, open, high, low, close, close_adj, ref_price,
+                          volume, value, f_net_val, f_missing, source FROM (
+        SELECT *, ROW_NUMBER() OVER (PARTITION BY trade_date ORDER BY CASE source WHEN 'ssi' THEN 0 ELSE 1 END) AS priority
+        FROM daily_stock WHERE symbol=? AND source <> 'ssi_index'
+    ) WHERE priority=1 ORDER BY trade_date DESC LIMIT ?""", (s, days))
     if px.empty:
         raise HTTPException(404, f"Khong co du lieu cho {s}")
     sc = db().query("SELECT * FROM scores WHERE symbol=? ORDER BY trade_date DESC LIMIT ?", (s, days))
