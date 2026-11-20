@@ -3,6 +3,9 @@ Xếp hạng cổ phiếu theo 4 nhóm yếu tố — **động lượng, thanh 
 Nguồn: **SSI FastConnect Data API v3 (chính)** · **NEO API (backup)**. Universe mặc định quét toàn bộ mã trên **HOSE, HNX và UPCOM**. Công cụ phân tích học thuật, **không phải khuyến nghị đầu tư**.
 Dự án **chỉ đọc dữ liệu**; không có chức năng đặt/sửa/hủy lệnh.
 
+## Dashboard
+Dashboard có 5 tab: **Xếp hạng**, **Chi tiết các mã**, **Thị trường và cơ cấu**, **Dữ liệu và nguồn**, **Phương pháp và giới hạn**. Bộ lọc xếp hạng gồm sàn, ngành, GTGD trung bình 20 phiên, lịch sử tối thiểu, mã tìm kiếm và trọng số 4 nhóm yếu tố. Số liệu được lấy từ backend EOD; không dùng dữ liệu minh họa nếu backend đang chạy dữ liệu thật. Tab thị trường đọc chuỗi chỉ số từ API `/market`.
+
 ## Cài đặt
 ```bash
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate

@@ -1,160 +1,690 @@
-"""Frontend Streamlit: Bo loc co phieu thong minh.  Chay: streamlit run app/dashboard.py   (can backend: uvicorn screener.api.main:app)"""
+"""Streamlit dashboard for the Vietnamese stock screener."""
 import os
+
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import requests
 import streamlit as st
 
 API = os.getenv("SCREENER_API_URL", "http://127.0.0.1:8000")
-GROUPS = {"momentum": "Động lượng", "liquidity": "Thanh khoản", "foreign": "Dòng tiền NN", "supply_demand": "Cung–cầu"}
-st.set_page_config(page_title="Bộ lọc cổ phiếu thông minh", layout="wide")
+GROUPS = {
+    "momentum": "Động lượng",
+    "liquidity": "Thanh khoản",
+    "foreign": "Dòng tiền nước ngoài",
+    "supply_demand": "Cung – cầu",
+}
+EXCHANGES = ["HOSE", "HNX", "UPCOM"]
+INDEX_LABELS = {
+    "VNINDEX": "VN-Index",
+    "VN30": "VN30",
+    "HNXINDEX": "HNX-Index",
+    "UPCOMINDEX": "UPCoM-Index",
+}
 
-st.title("VN-QuantScreener — Hệ thống Sàng lọc & Xếp hạng Cổ phiếu Đa yếu tố Thị trường Việt Nam")
-st.caption("Mục tiêu: hỗ trợ sinh viên tài chính, nhà nghiên cứu và nhà đầu tư cá nhân sàng lọc cổ phiếu phổ thông trên HOSE, HNX, UPCOM bằng dữ liệu cuối ngày (EOD).")
+st.set_page_config(
+    page_title="StockPulse | Xếp hạng cổ phiếu",
+    page_icon=":material/monitoring:",
+    layout="wide",
+)
+
+st.html(
+    """
+    <style>
+      .stockpulse-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 1.65rem 2rem;
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 1.2rem;
+        color: #fff;
+        background:
+          radial-gradient(ellipse at 82% 18%, rgba(52,164,255,.48), transparent 35%),
+          linear-gradient(115deg, #102b57 0%, #124b91 58%, #0879b8 100%);
+        box-shadow: 0 14px 36px rgba(20, 72, 140, .16);
+      }
+      .stockpulse-hero::after {
+        position: absolute;
+        right: 4%;
+        bottom: -3.2rem;
+        width: 17rem;
+        height: 7rem;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 50%;
+        content: "";
+        transform: rotate(-17deg);
+      }
+      .stockpulse-hero .eyebrow {
+        margin: 0 0 .45rem;
+        color: #b7dcff;
+        font-size: .76rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .stockpulse-hero h2 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(1.55rem, 3vw, 2.25rem);
+        font-weight: 750;
+      }
+      .stockpulse-hero p {
+        max-width: 40rem;
+        margin: .55rem 0 0;
+        color: #e0efff;
+        font-size: .98rem;
+      }
+    </style>
+    <section class="stockpulse-hero">
+      <p class="eyebrow">StockPulse · Thị trường EOD</p>
+      <h2>Bộ lọc cổ phiếu thông minh</h2>
+      <p>Xếp hạng từ dữ liệu cuối ngày, cùng độ phủ dữ liệu và giới hạn được công khai.</p>
+    </section>
+    """
+)
+st.caption("Dữ liệu EOD, không phải giá thời gian thực · Công cụ phân tích học thuật, không phải khuyến nghị đầu tư.")
 
 
-def get(path, **params):
-    r = requests.get(f"{API}{path}", params={k: v for k, v in params.items() if v is not None}, timeout=10)
-    r.raise_for_status()
-    return r.json()
+@st.cache_data(ttl=120, show_spinner=False)
+def get(path: str, **params):
+    response = requests.get(
+        f"{API}{path}",
+        params={key: value for key, value in params.items() if value is not None},
+        timeout=15,
+    )
+    response.raise_for_status()
+    return response.json()
 
 
-# ---------- Header + trạng thái dữ liệu ----------
+if st.sidebar.button("Làm mới dữ liệu", icon=":material/refresh:", width="stretch"):
+    get.clear()
+    st.rerun()
+
 try:
     health = get("/health")
-except Exception as e:
-    st.error(f"Không kết nối được backend ({e}). Chạy `uvicorn screener.api.main:app --port 8000` rồi tải lại trang.")
+except requests.RequestException as exc:
+    st.error(
+        f"Không kết nối được backend tại {API}: {exc}. "
+        "Hãy chạy `uvicorn screener.api.main:app --port 8000` rồi tải lại trang."
+    )
     st.stop()
 
-if any(s["source"] == "sim" for s in health.get("sources", [])):
-    st.warning("ĐANG DÙNG DỮ LIỆU MÔ PHỎNG – kết quả không phản ánh thị trường thật.")
-state = health["state"]
-badge = {"OK": "🟢 Dữ liệu mới", "STALE": "🟠 Dữ liệu cũ", "NO_DATA": "⚪ Chưa có dữ liệu"}.get(state, state)
-c1, c2, c3 = st.columns(3)
-c1.metric("Trạng thái", badge)
-c2.metric("Phiên dữ liệu mới nhất", health.get("latest_trade_date") or "—")
-c3.metric("Thu lần cuối", (health.get("last_collected_at") or "—")[:19])
-if state == "STALE":
-    st.warning("Dữ liệu đã cũ hơn bình thường (quá cuối tuần/lễ). Hãy kiểm tra tab 'Dữ liệu & nguồn'.")
-if state == "NO_DATA" or not health.get("latest_scored_date"):
-    st.info("Chưa có điểm số cho phiên mới. Chạy scripts/compute_scores.py sau khi thu EOD.")
+if any(source["source"] == "sim" for source in health.get("sources", [])):
+    st.warning(
+        "Backend đang dùng dữ liệu mô phỏng; kết quả không phản ánh thị trường thật.",
+        icon=":material/warning:",
+    )
+
+if health.get("state") == "STALE":
+    st.warning(
+        "Dữ liệu đã cũ so với phiên gần nhất. Kiểm tra tab “Dữ liệu và nguồn”.",
+        icon=":material/schedule:",
+    )
+
+if health.get("state") == "NO_DATA" or not health.get("latest_scored_date"):
+    st.info("Chưa có dữ liệu đã chấm điểm. Hãy chạy pipeline EOD trước.")
     st.stop()
 
-# ---------- Sidebar: bộ lọc & trọng số ----------
-st.sidebar.header("Trọng số nhóm yếu tố")
-w = {g: st.sidebar.slider(label, 0.0, 1.0, 0.25, 0.05) for g, label in GROUPS.items()}
-st.sidebar.header("Bộ lọc")
-exchange_filter = st.sidebar.selectbox("Sàn giao dịch", ["Tất cả", "HOSE", "HNX", "UPCOM"])
-min_val_bn = st.sidebar.number_input("GTGD TB 20 phiên tối thiểu (tỷ đồng)", 0.0, 1000.0, 5.0, 0.5)
-min_hist = st.sidebar.number_input("Số phiên lịch sử tối thiểu", 0, 500, 25, 5)
-top_n = st.sidebar.slider("Số mã hiển thị", 5, 100, 30)
-if sum(w.values()) == 0:
-    st.sidebar.error("Tổng trọng số phải > 0"); st.stop()
 try:
-    rk = get("/rank", w_momentum=w["momentum"], w_liquidity=w["liquidity"], w_foreign=w["foreign"], w_supply_demand=w["supply_demand"],
-             min_value=min_val_bn * 1e9, min_history=int(min_hist), exchange=None if exchange_filter == "Tất cả" else exchange_filter,
-             top=2000, include_excluded=True)
-except Exception as e:
-    st.error(f"Lỗi tải xếp hạng: {e}"); st.stop()
-df = pd.DataFrame(rk["data"])
-ranked, excluded = df[df["rank"].notna()].copy(), df[df["rank"].isna()]
+    universe = pd.DataFrame(get("/universe"))
+except requests.RequestException as exc:
+    st.error(f"Không tải được danh mục mã từ backend: {exc}")
+    st.stop()
 
-# KPI rubric: quy mo thi truong, dong thuan dong tien, va thanh khoan Top 20%.
-if len(ranked):
-    ranked["pct"] = ranked["score"].rank(method="average", pct=True) * 100
-    top20 = ranked[ranked["pct"] >= 80]
-    high10 = ranked[ranked["pct"] >= 90]
-    exchange_mix = ranked["exchange"].value_counts(normalize=True).mul(100).round(1).to_dict() if "exchange" in ranked else {}
-    mix_text = ", ".join(f"{k} {v:.1f}%" for k, v in exchange_mix.items()) or "chua co du lieu san"
-    foreign_available = ranked["s_foreign"].notna().mean() * 100 if "s_foreign" in ranked else float("nan")
-    avg_val = top20["avg_value_20d"].mean() / 1e9 if "avg_value_20d" in top20 else float("nan")
-    avg_ret = top20["ret_20"].mean() * 100 if "ret_20" in top20 else float("nan")
+sectors = (
+    sorted(universe["sector"].dropna().astype(str).unique())
+    if "sector" in universe
+    else []
+)
+with st.sidebar:
+    st.header("Bộ lọc xếp hạng", divider="blue")
+    with st.form("ranking_filters"):
+        exchange = st.selectbox("Sàn giao dịch", ["Tất cả", *EXCHANGES])
+        sector = st.selectbox("Ngành", ["Tất cả", *sectors])
+        min_value_bn = st.number_input(
+            "GTGD trung bình 20 phiên tối thiểu (tỷ đồng)",
+            min_value=0.0,
+            max_value=1000.0,
+            value=5.0,
+            step=1.0,
+        )
+        min_history = st.number_input(
+            "Số phiên lịch sử tối thiểu",
+            min_value=0,
+            max_value=500,
+            value=25,
+            step=5,
+        )
+        symbol_search = st.text_input(
+            "Tìm mã",
+            placeholder="Ví dụ: HPG, FPT, VCB",
+            help="Tìm trong danh sách mã thỏa bộ lọc.",
+        )
+        st.subheader("Trọng số nhóm yếu tố")
+        weights = {
+            group: st.slider(label, 0.0, 1.0, 0.25, 0.05, key=f"weight_{group}")
+            for group, label in GROUPS.items()
+        }
+        st.form_submit_button(
+            "Áp dụng bộ lọc",
+            type="primary",
+            icon=":material/filter_alt:",
+            width="stretch",
+        )
+
+if sum(weights.values()) <= 0:
+    st.sidebar.error("Tổng trọng số phải lớn hơn 0.")
+    st.stop()
+
+params = {
+    "top": 2000,
+    "include_excluded": True,
+    "min_value": min_value_bn * 1_000_000_000,
+    "min_history": int(min_history),
+    "exchange": None if exchange == "Tất cả" else exchange,
+    "sector": None if sector == "Tất cả" else sector,
+    "w_momentum": weights["momentum"],
+    "w_liquidity": weights["liquidity"],
+    "w_foreign": weights["foreign"],
+    "w_supply_demand": weights["supply_demand"],
+}
+try:
+    rank_response = get("/rank", **params)
+except requests.RequestException as exc:
+    st.error(f"Không tải được bảng xếp hạng: {exc}")
+    st.stop()
+
+all_scores = pd.DataFrame(rank_response.get("data") or [])
+if all_scores.empty:
+    ranked = all_scores.copy()
+    excluded = all_scores.copy()
 else:
-    top20 = high10 = ranked
-    mix_text = "chua co du lieu"
-    foreign_available = avg_val = avg_ret = float("nan")
+    ranked = all_scores[all_scores["rank"].notna()].copy()
+    excluded = all_scores[all_scores["rank"].isna()].copy()
 
-kpi_a, kpi_b, kpi_c = st.columns(3)
-kpi_a.metric("Quy mo du dieu kien E_t", f"{len(ranked)}/{len(df)} ({len(ranked) / len(df) * 100:.1f}%)" if len(df) else "0/0")
-kpi_a.caption(f"Phan bo 3 san: {mix_text}")
-kpi_b.metric("Dong thuan dong tien", f"{len(high10) / len(ranked) * 100:.1f}% Top 10" if len(ranked) else "—")
-kpi_b.caption(f"Che do 4G/proxy co du lieu ngoai: {foreign_available:.1f}%" if pd.notna(foreign_available) else "Chua co cot regime tu backend")
-kpi_c.metric("Thanh khoan Top 20%", f"{avg_val:.2f} ty/phien" if pd.notna(avg_val) else "—")
-kpi_c.caption(f"Loi suat TB 20 phien: {avg_ret:+.2f}%" if pd.notna(avg_ret) else "Backend chua tra avg_value_20d/ret_20")
+if symbol_search.strip():
+    ranked = ranked[
+        ranked["symbol"].astype(str).str.contains(
+            symbol_search.strip(), case=False, regex=False
+        )
+    ].copy()
+    ranked["rank"] = ranked["score"].rank(ascending=False, method="first")
 
-# ---------- KPI tổng hợp ----------
-val = {s["horizon"]: s for s in (get("/validation").get("ic_summary") or [])}
-k1, k2, k3, k4 = st.columns(4)
-k1.metric("Mã được xếp hạng", len(ranked))
-k2.metric("Mã bị loại (bộ lọc/thiếu dữ liệu)", len(excluded))
-k3.metric("IC trung bình (5 phiên)", f"{val[5]['mean_ic']:+.3f}" if 5 in val and "mean_ic" in val[5] else "—")
-k4.metric("Mã đứng đầu", ranked.iloc[0]["symbol"] if len(ranked) else "—")
+latest_date = health.get("latest_trade_date") or rank_response.get("date") or "—"
+status_label = {
+    "OK": "Dữ liệu mới",
+    "STALE": "Dữ liệu cũ",
+    "NO_DATA": "Chưa có dữ liệu",
+}.get(health.get("state"), health.get("state", "Không rõ trạng thái"))
+st.caption(
+    f":green-badge[{status_label}]  ·  Phiên dữ liệu: **{latest_date}**  ·  "
+    f"Universe: **{len(universe):,} mã**"
+)
 
-t1, t2, t3, t4, t5 = st.tabs(["🏆 Xếp hạng", "📊 Phân tích", "🔍 Chi tiết mã", "✅ Kiểm chứng", "🔌 Dữ liệu & nguồn"])
+tab_ranking, tab_detail, tab_market, tab_data, tab_method = st.tabs(
+    [
+        "Xếp hạng",
+        "Chi tiết các mã",
+        "Thị trường và cơ cấu",
+        "Dữ liệu và nguồn",
+        "Phương pháp và giới hạn",
+    ],
+    on_change="rerun",
+)
 
-with t1:
-    show = ranked.head(top_n)
-    st.dataframe(show[["rank", "symbol", "score", "s_momentum", "s_liquidity", "s_foreign", "s_supply_demand", "n_groups", "explanation"]]
-                 .rename(columns={"rank": "Hạng", "symbol": "Mã", "score": "Điểm", "s_momentum": "Động lượng", "s_liquidity": "Thanh khoản",
-                                  "s_foreign": "NN", "s_supply_demand": "Cung–cầu", "n_groups": "Số nhóm", "explanation": "Giải thích"}),
-                 width="stretch", hide_index=True)
-    if len(excluded):
-        with st.expander(f"{len(excluded)} mã bị loại"):
-            st.dataframe(excluded[["symbol", "excluded_reason"]], hide_index=True)
+if tab_ranking.open:
+    eligible_count = len(ranked)
+    coverage = (
+        ranked["s_foreign"].notna().mean() * 100
+        if eligible_count and "s_foreign" in ranked
+        else 0.0
+    )
+    median_value = (
+        pd.to_numeric(ranked["avg_value_20d"], errors="coerce").median() / 1e9
+        if eligible_count and "avg_value_20d" in ranked
+        else float("nan")
+    )
+    metric_a, metric_b, metric_c, metric_d = st.columns(4)
+    metric_a.metric("Mã đủ điều kiện", f"{eligible_count:,}")
+    metric_b.metric(
+        "Mã xếp hạng cao nhất",
+        ranked.iloc[0]["symbol"] if eligible_count else "—",
+        f"Điểm {ranked.iloc[0]['score']:.2f}" if eligible_count else None,
+    )
+    metric_c.metric("Độ phủ dữ liệu nước ngoài", f"{coverage:.1f}%")
+    metric_d.metric(
+        "GTGD trung vị 20 phiên",
+        f"{median_value:,.1f} tỷ" if pd.notna(median_value) else "—",
+    )
 
-with t2:   # trực quan hoá 1: cột chồng đóng góp; 2: tán xạ
-    cc = ranked.head(15).melt(id_vars="symbol", value_vars=[f"c_{g}" for g in GROUPS], var_name="g", value_name="đóng góp")
-    cc["g"] = cc["g"].str[2:].map(GROUPS)
-    st.plotly_chart(px.bar(cc, x="symbol", y="đóng góp", color="g", title="Đóng góp từng nhóm vào điểm tổng (Top 15)"), width="stretch")
-    st.plotly_chart(px.scatter(ranked, x="s_momentum", y="s_liquidity", color="score", hover_name="symbol",
-                               title="Động lượng vs Thanh khoản (điểm nhóm)", color_continuous_scale="Viridis"), width="stretch")
+    left, right = st.columns([1.8, 1], gap="large")
+    with left:
+        with st.container(border=True):
+            st.subheader("Bảng xếp hạng")
+            st.caption(
+                f"Phiên {rank_response.get('date', latest_date)} · "
+                f"Điểm tổng là điểm tổng hợp cắt ngang, không phải xác suất sinh lời."
+            )
+            if ranked.empty:
+                st.info("Không có mã nào phù hợp với bộ lọc hiện tại.")
+            else:
+                display = ranked.head(30).copy()
+                if "avg_value_20d" in display:
+                    display["avg_value_bn"] = (
+                        pd.to_numeric(display["avg_value_20d"], errors="coerce") / 1e9
+                    )
+                columns = {
+                    "rank": "Hạng",
+                    "symbol": "Mã",
+                    "exchange": "Sàn",
+                    "sector": "Ngành",
+                    "score": "Điểm tổng",
+                    "s_momentum": "Động lượng",
+                    "s_liquidity": "Thanh khoản",
+                    "s_foreign": "Dòng tiền NN",
+                    "s_supply_demand": "Cung – cầu",
+                    "avg_value_bn": "GTGD TB (tỷ)",
+                    "regime": "Độ phủ nhóm",
+                }
+                visible_columns = [
+                    key for key in columns if key in display.columns
+                ]
+                st.dataframe(
+                    display[visible_columns].rename(columns=columns),
+                    hide_index=True,
+                    width="stretch",
+                    height=430,
+                    alt="Xếp hạng cổ phiếu theo điểm tổng hợp và bốn nhóm yếu tố",
+                    column_config={
+                        "Hạng": st.column_config.NumberColumn(format="%d"),
+                        "Điểm tổng": st.column_config.NumberColumn(format="%.2f"),
+                        "Động lượng": st.column_config.NumberColumn(format="%+.2f"),
+                        "Thanh khoản": st.column_config.NumberColumn(format="%+.2f"),
+                        "Dòng tiền NN": st.column_config.NumberColumn(format="%+.2f"),
+                        "Cung – cầu": st.column_config.NumberColumn(format="%+.2f"),
+                        "GTGD TB (tỷ)": st.column_config.NumberColumn(format="%.1f"),
+                    },
+                )
+    with right:
+        with st.container(border=True):
+            st.subheader("Điểm nhóm · Top 10")
+            if ranked.empty:
+                st.caption("Chưa có dữ liệu để vẽ biểu đồ.")
+            else:
+                contribution_columns = [
+                    f"c_{group}" for group in GROUPS if f"c_{group}" in ranked
+                ]
+                contributions = ranked.head(10)[
+                    ["symbol", *contribution_columns]
+                ].melt(
+                    id_vars="symbol",
+                    var_name="group",
+                    value_name="contribution",
+                )
+                contributions["group"] = (
+                    contributions["group"].str.removeprefix("c_").map(GROUPS)
+                )
+                figure = px.bar(
+                    contributions,
+                    x="contribution",
+                    y="symbol",
+                    color="group",
+                    orientation="h",
+                    barmode="relative",
+                    labels={
+                        "contribution": "Đóng góp vào điểm tổng",
+                        "symbol": "Mã",
+                        "group": "Nhóm yếu tố",
+                    },
+                    color_discrete_sequence=[
+                        "#2878E3",
+                        "#10A7A1",
+                        "#40B77A",
+                        "#F2A640",
+                    ],
+                )
+                figure.update_layout(
+                    height=430,
+                    margin=dict(l=8, r=8, t=18, b=8),
+                    legend_title_text="",
+                )
+                st.plotly_chart(
+                    figure,
+                    width="stretch",
+                    config={"displayModeBar": False},
+                    alt="Biểu đồ đóng góp của bốn nhóm yếu tố vào điểm tổng Top 10",
+                )
+    if not excluded.empty:
+        excluded_details = st.expander(
+            f"{len(excluded):,} mã không đủ điều kiện",
+            on_change="rerun",
+        )
+        if excluded_details.open:
+            with excluded_details:
+                reason_columns = [
+                    column
+                    for column in ["symbol", "exchange", "excluded_reason"]
+                    if column in excluded
+                ]
+                st.dataframe(
+                    excluded[reason_columns].rename(
+                        columns={
+                            "symbol": "Mã",
+                            "exchange": "Sàn",
+                            "excluded_reason": "Lý do",
+                        }
+                    ),
+                    hide_index=True,
+                    width="stretch",
+                    alt="Mã bị loại khỏi xếp hạng và lý do",
+                )
 
-with t3:
-    sym = st.selectbox("Chọn mã", ranked["symbol"].tolist() or [""])
-    if sym:
-        d = get(f"/stock/{sym}")
-        p = pd.DataFrame(d["prices"]); sc = pd.DataFrame(d["scores"])
-        fig = go.Figure(go.Scatter(x=p["trade_date"], y=p["close_adj"].fillna(p["close"]), name="Giá (điều chỉnh)"))
-        fig.update_layout(title=f"{sym} – giá đóng cửa", height=320)
-        st.plotly_chart(fig, width="stretch")
-        if len(sc):
-            st.plotly_chart(px.line(sc.dropna(subset=["rank"]), x="trade_date", y="rank", title="Thứ hạng theo thời gian (1 = tốt nhất)").update_yaxes(autorange="reversed"), width="stretch")
-            st.write(sc.sort_values("trade_date").iloc[-1]["explanation"])
-        fl = pd.DataFrame(d["latest_factors"])
-        if len(fl):
-            st.dataframe(fl.rename(columns={"factor": "Yếu tố", "value": "Giá trị"}), hide_index=True)
-
-with t4:
-    v = get("/validation")
-    st.write("**IC** = tương quan hạng (Spearman) giữa điểm hôm nay và lợi suất N phiên sau. t Newey–West hiệu chỉnh chồng lấn.")
-    st.dataframe(pd.DataFrame(v.get("ic_summary") or []), hide_index=True)
-    ic = pd.DataFrame(v.get("ic_daily") or [])
-    if {"trade_date", "ic"}.issubset(ic.columns) and not ic.empty:
-        if "horizon" not in ic.columns:
-            summary = v.get("ic_summary") or []
-            ic["horizon"] = summary[0].get("horizon", 5) if summary else 5
-        ic = ic.sort_values("trade_date")
-        ic["ic"] = pd.to_numeric(ic["ic"], errors="coerce")
-        ic["IC tích lũy"] = ic.groupby("horizon")["ic"].cumsum()
-        st.plotly_chart(px.line(ic, x="trade_date", y="IC tích lũy", color="horizon", title="IC tích lũy theo horizon"), width="stretch")
+if tab_detail.open:
+    st.header("Chi tiết các mã", icon=":material/query_stats:")
+    detail_symbols = sorted(ranked["symbol"].astype(str).unique()) if not ranked.empty else []
+    if not detail_symbols:
+        st.info("Không có mã để xem chi tiết theo bộ lọc hiện tại.")
     else:
-        st.info("Chưa có chuỗi IC theo ngày để hiển thị.")
-    q = (v.get("quantiles") or {}).get("5")
-    if q:
-        st.plotly_chart(px.bar(pd.DataFrame(q), x="quantile", y="mean_fwd", title="Lợi suất TB 5 phiên sau theo nhóm điểm (1=thấp, 5=cao) – chẩn đoán, KHÔNG phải kết quả đầu tư"), width="stretch")
-    st.write("**Độ nhạy theo trọng số**"); st.dataframe(pd.DataFrame(v.get("weight_sensitivity") or []), hide_index=True)
-    st.caption(f"Độ ổn định thứ hạng giữa hai phiên liên tiếp: {v.get('rank_stability')}")
+        preferred = detail_symbols.index("HPG") if "HPG" in detail_symbols else 0
+        symbol = st.selectbox("Chọn mã cổ phiếu", detail_symbols, index=preferred)
+        try:
+            detail = get(f"/stock/{symbol}", days=250)
+        except requests.RequestException as exc:
+            st.error(f"Không tải được dữ liệu {symbol}: {exc}")
+        else:
+            prices = pd.DataFrame(detail.get("prices") or [])
+            stock_scores = pd.DataFrame(detail.get("scores") or [])
+            factors = pd.DataFrame(detail.get("latest_factors") or [])
+            current = ranked[ranked["symbol"].eq(symbol)]
+            current = current.iloc[0] if not current.empty else None
+            if current is not None:
+                info_a, info_b, info_c, info_d = st.columns(4)
+                info_a.metric("Hạng hiện tại", f"{int(current['rank'])}")
+                info_b.metric("Điểm tổng", f"{current['score']:.2f}")
+                info_c.metric("Ngành", str(current.get("sector") or "—"))
+                info_d.metric("Sàn", str(current.get("exchange") or "—"))
+                st.caption(str(current.get("explanation") or ""))
 
-with t5:
-    qd = get("/quality")
-    st.write("**Nguồn dữ liệu trong kho**"); st.dataframe(pd.DataFrame(health["sources"]), hide_index=True)
-    st.write("**Nhật ký thu thập**"); st.dataframe(pd.DataFrame(qd["collection"]), hide_index=True)
-    st.write("**Bản ghi bị loại/gắn cờ**"); st.dataframe(pd.DataFrame(qd["issues"]), hide_index=True)
-    st.write("**Sự kiện chuyển sang nguồn dự phòng / lỗi**"); st.dataframe(pd.DataFrame(qd["fallback_events"]), hide_index=True)
-    m = get("/methodology")
-    with st.expander("Phương pháp & giới hạn"):
-        for x in m["method"]: st.write("• " + x)
-        st.markdown("**Giới hạn**")
-        for x in m["limitations"]: st.write("• " + x)
-st.info(health.get("disclaimer") or "Công cụ phân tích học thuật, không phải khuyến nghị đầu tư.")
+            if not prices.empty:
+                prices = prices.sort_values("trade_date").copy()
+                close = pd.to_numeric(prices.get("close"), errors="coerce")
+                adjusted = pd.to_numeric(
+                    prices.get("close_adj", pd.Series(index=prices.index, dtype=float)),
+                    errors="coerce",
+                )
+                prices["price"] = adjusted.fillna(close)
+                price_figure = px.line(
+                    prices,
+                    x="trade_date",
+                    y="price",
+                    labels={"trade_date": "Phiên", "price": "Giá đóng cửa (VND)"},
+                    title=f"{symbol} · Giá đóng cửa",
+                )
+                price_figure.update_layout(height=340, margin=dict(t=48, b=8))
+                st.plotly_chart(
+                    price_figure,
+                    width="stretch",
+                    alt=f"Diễn biến giá đóng cửa của {symbol}",
+                )
+            else:
+                st.info("Chưa có chuỗi giá cho mã này.")
+
+            if not stock_scores.empty and "rank" in stock_scores:
+                stock_scores = stock_scores.dropna(subset=["rank"]).sort_values(
+                    "trade_date"
+                )
+                if not stock_scores.empty:
+                    rank_figure = px.line(
+                        stock_scores,
+                        x="trade_date",
+                        y="rank",
+                        labels={"trade_date": "Phiên", "rank": "Thứ hạng"},
+                        title="Thứ hạng theo thời gian (1 là cao nhất)",
+                    )
+                    rank_figure.update_yaxes(autorange="reversed")
+                    rank_figure.update_layout(height=280, margin=dict(t=48, b=8))
+                    st.plotly_chart(
+                        rank_figure,
+                        width="stretch",
+                        alt=f"Lịch sử thứ hạng của {symbol}",
+                    )
+            if not factors.empty:
+                st.subheader("Yếu tố mới nhất")
+                st.dataframe(
+                    factors.rename(columns={"factor": "Yếu tố", "value": "Giá trị"}),
+                    hide_index=True,
+                    width="stretch",
+                    alt=f"Các yếu tố đầu vào mới nhất của {symbol}",
+                )
+
+if tab_market.open:
+    st.header("Thị trường và cơ cấu", icon=":material/monitoring:")
+    try:
+        market = pd.DataFrame(get("/market", days=90))
+    except requests.RequestException as exc:
+        st.error(f"Không tải được chuỗi chỉ số thị trường: {exc}")
+    else:
+        if market.empty:
+            st.info("Backend chưa có dữ liệu chỉ số thị trường.")
+        else:
+            market["trade_date"] = pd.to_datetime(market["trade_date"])
+            market["index_value"] = pd.to_numeric(
+                market["index_value"], errors="coerce"
+            )
+            market = market.dropna(subset=["index_value"]).sort_values("trade_date")
+            latest_indices = market.groupby("index_id", as_index=False).tail(1)
+            index_columns = st.columns(4)
+            for column, index_id in zip(
+                index_columns, ["VNINDEX", "VN30", "HNXINDEX", "UPCOMINDEX"]
+            ):
+                row = latest_indices[latest_indices["index_id"].eq(index_id)]
+                with column:
+                    if row.empty:
+                        st.metric(INDEX_LABELS[index_id], "—")
+                    else:
+                        values = row.iloc[0]
+                        change = pd.to_numeric(
+                            pd.Series([values.get("ratio_change")]), errors="coerce"
+                        ).iloc[0]
+                        st.metric(
+                            INDEX_LABELS[index_id],
+                            f"{values['index_value']:,.2f}",
+                            f"{change:+.2f}%" if pd.notna(change) else None,
+                        )
+
+            with st.container(border=True):
+                st.subheader("Diễn biến chỉ số · quy đổi phiên đầu = 100")
+                market["rebased"] = market.groupby("index_id")[
+                    "index_value"
+                ].transform(lambda values: values / values.iloc[0] * 100)
+                market["index_label"] = market["index_id"].map(INDEX_LABELS).fillna(
+                    market["index_id"]
+                )
+                index_figure = px.line(
+                    market,
+                    x="trade_date",
+                    y="rebased",
+                    color="index_label",
+                    labels={
+                        "trade_date": "Phiên",
+                        "rebased": "Chỉ số (phiên đầu = 100)",
+                        "index_label": "Chỉ số",
+                    },
+                )
+                st.plotly_chart(
+                    index_figure,
+                    width="stretch",
+                    alt="Diễn biến tương đối của VN-Index, VN30, HNX-Index và UPCoM-Index",
+                )
+                st.caption("Nguồn SSI EOD; quy đổi về cùng mốc để so sánh xu hướng.")
+
+    if not ranked.empty:
+        st.subheader("Cơ cấu nhóm đủ điều kiện xếp hạng")
+        st.caption("Số liệu theo các bộ lọc hiện đang áp dụng.")
+        structure_a, structure_b = st.columns(2)
+        if "exchange" in ranked:
+            exchange_counts = (
+                ranked.groupby("exchange", dropna=False)
+                .size()
+                .rename("Số mã")
+                .reset_index()
+            )
+            with structure_a:
+                exchange_figure = px.bar(
+                    exchange_counts,
+                    x="Số mã",
+                    y="exchange",
+                    orientation="h",
+                    labels={"exchange": "Sàn"},
+                )
+                exchange_figure.update_layout(
+                    height=280, margin=dict(l=8, r=8, t=8, b=8)
+                )
+                st.plotly_chart(
+                    exchange_figure,
+                    width="stretch",
+                    alt="Số mã đủ điều kiện xếp hạng theo sàn",
+                )
+        if "sector" in ranked:
+            sector_counts = (
+                ranked.groupby("sector", dropna=True)
+                .size()
+                .sort_values(ascending=False)
+                .head(15)
+                .rename("Số mã")
+                .reset_index()
+            )
+            with structure_b:
+                sector_figure = px.bar(
+                    sector_counts,
+                    x="Số mã",
+                    y="sector",
+                    orientation="h",
+                    labels={"sector": "Ngành"},
+                )
+                sector_figure.update_layout(
+                    height=420, margin=dict(l=8, r=8, t=8, b=8)
+                )
+                st.plotly_chart(
+                    sector_figure,
+                    width="stretch",
+                    alt="Mười lăm ngành có nhiều mã đủ điều kiện xếp hạng nhất",
+                )
+        if "ret_20" in ranked:
+            positive = pd.to_numeric(ranked["ret_20"], errors="coerce")
+            breadth_a, breadth_b = st.columns(2)
+            breadth_a.metric(
+                "Mã tăng trong 20 phiên",
+                f"{(positive > 0).sum():,}",
+            )
+            breadth_b.metric(
+                "Mã giảm hoặc đi ngang",
+                f"{positive.notna().sum() - (positive > 0).sum():,}",
+            )
+    else:
+        st.info("Chưa có mã đủ điều kiện theo bộ lọc hiện tại để tổng hợp cơ cấu.")
+
+if tab_data.open:
+    st.header("Dữ liệu và nguồn", icon=":material/database:")
+    source_a, source_b, source_c = st.columns(3)
+    source_a.metric("Trạng thái", status_label)
+    source_b.metric("Phiên EOD mới nhất", latest_date)
+    source_c.metric("Thu thập lần cuối", (health.get("last_collected_at") or "—")[:19])
+    st.caption(
+        "Backend chỉ đọc dữ liệu EOD. Số bản ghi theo nguồn được lấy trực tiếp từ API health."
+    )
+    sources = pd.DataFrame(health.get("sources") or [])
+    if not sources.empty:
+        sources["source"] = sources["source"].replace(
+            {"ssi": "SSI FastConnect", "neo": "NEO backup", "ssi_index": "SSI chỉ số"}
+        )
+        st.subheader("Bản ghi đang lưu theo nguồn")
+        st.dataframe(
+            sources.rename(columns={"source": "Nguồn", "n": "Số bản ghi"}),
+            hide_index=True,
+            width="stretch",
+            alt="Số bản ghi EOD đang lưu theo nguồn dữ liệu",
+        )
+
+    try:
+        quality = get("/quality")
+    except requests.RequestException as exc:
+        st.error(f"Không tải được báo cáo chất lượng dữ liệu: {exc}")
+    else:
+        collection = pd.DataFrame(quality.get("collection") or [])
+        if not collection.empty:
+            st.subheader("Nhật ký thu thập")
+            st.dataframe(
+                collection,
+                hide_index=True,
+                width="stretch",
+                alt="Kết quả thu thập dữ liệu theo nguồn",
+            )
+        issues = pd.DataFrame(quality.get("issues") or [])
+        if not issues.empty:
+            st.subheader("Bản ghi bị loại hoặc gắn cờ")
+            st.dataframe(
+                issues,
+                hide_index=True,
+                width="stretch",
+                alt="Số lượng vấn đề chất lượng dữ liệu theo loại",
+            )
+        fallback = pd.DataFrame(quality.get("fallback_events") or [])
+        fallback_details = st.expander(
+            f"Sự kiện nguồn dự phòng và lỗi ({len(fallback):,})",
+            on_change="rerun",
+        )
+        if fallback_details.open:
+            with fallback_details:
+                if fallback.empty:
+                    st.caption("Không có sự kiện dự phòng hoặc lỗi trong nhật ký.")
+                else:
+                    st.dataframe(
+                        fallback,
+                        hide_index=True,
+                        width="stretch",
+                        alt="Lịch sử chuyển nguồn dự phòng và lỗi thu thập",
+                    )
+
+if tab_method.open:
+    st.header("Phương pháp và giới hạn", icon=":material/science:")
+    try:
+        methodology = get("/methodology")
+        validation = get("/validation")
+    except requests.RequestException as exc:
+        st.error(f"Không tải được thông tin phương pháp: {exc}")
+    else:
+        st.subheader("Quy trình chấm điểm")
+        for item in methodology.get("method", []):
+            st.markdown(f"- {item}")
+
+        st.subheader("Độ tin cậy và kiểm chứng")
+        summary = pd.DataFrame(validation.get("ic_summary") or [])
+        if summary.empty:
+            st.info("Chưa có kết quả kiểm chứng IC.")
+        else:
+            st.dataframe(
+                summary,
+                hide_index=True,
+                width="stretch",
+                alt="Tóm tắt kiểm chứng IC theo kỳ hạn",
+            )
+        if validation.get("lock_tag"):
+            st.caption(
+                f"Phiên bản kiểm chứng: {validation['lock_tag']} · "
+                f"Spec: {validation.get('spec_version', '—')}"
+            )
+
+        st.subheader("Giới hạn cần lưu ý")
+        for item in methodology.get("limitations", []):
+            st.markdown(f"- {item}")
+        st.warning(
+            methodology.get("disclaimer")
+            or health.get("disclaimer")
+            or "Công cụ phân tích học thuật, không phải khuyến nghị đầu tư.",
+            icon=":material/info:",
+        )
+        if methodology.get("config"):
+            config_details = st.expander("Cấu hình phiên bản", on_change="rerun")
+            if config_details.open:
+                with config_details:
+                    st.json(methodology["config"])

@@ -61,10 +61,34 @@ def universe():
     return _rec(db().query("SELECT * FROM universe ORDER BY asof_date DESC, symbol"))
 
 
+@app.get("/market")
+def market(days: int = Query(60, ge=1, le=250)):
+    """Return recent EOD index observations for the market dashboard."""
+    data = db().query(
+        """
+        SELECT index_id, trade_date, index_value, change, ratio_change,
+               total_match_val, advances, declines, no_changes, source
+        FROM (
+            SELECT index_id, trade_date, index_value, change, ratio_change,
+                   total_match_val, advances, declines, no_changes, source,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY index_id ORDER BY trade_date DESC
+                   ) AS row_number
+            FROM index_daily
+        )
+        WHERE row_number <= ?
+        ORDER BY index_id, trade_date
+        """,
+        (days,),
+    )
+    return _rec(data)
+
+
 @app.get("/rank")
 def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: Optional[float] = None, w_liquidity: Optional[float] = None,
          w_foreign: Optional[float] = None, w_supply_demand: Optional[float] = None, min_value: Optional[float] = None,
-         min_history: Optional[int] = None, exchange: Optional[str] = None, include_excluded: bool = False):
+         min_history: Optional[int] = None, exchange: Optional[str] = None, sector: Optional[str] = None,
+         include_excluded: bool = False):
     """Xep hang theo ngay; trong so/bo loc tuy chinh -> tinh lai tren cat ngang cua ngay do (khong doi du lieu goc)."""
     d = date or _latest_date()
     if not d:
@@ -89,6 +113,8 @@ def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: 
         current = score_spec_day(factors, cfg)
         if exchange and exchange.upper() != "ALL":
             current = current[current["exchange"].eq(exchange.upper())]
+        if sector:
+            current = current[current["sector"].eq(sector)]
         current["score"] = current["composite"]
         current["rank"] = current["composite"].rank(ascending=False, method="min")
         current["s_momentum"] = current["G_momentum"]
@@ -125,7 +151,9 @@ def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: 
         latest_px = px[px["trade_date"].eq(d)][["symbol", "ret_20", "avg_value_20d"]]
         sc = sc.merge(latest_px, on="symbol", how="left")
     if exchange and exchange.upper() != "ALL":
-        sc = sc[sc["exchange"].eq(exchange.upper())]
+        sc = sc[sc["exchange"].eq(exchange.upper())] if "exchange" in sc else sc.iloc[0:0]
+    if sector:
+        sc = sc[sc["sector"].eq(sector)] if "sector" in sc else sc.iloc[0:0]
     if not include_excluded:
         sc = sc[sc["rank"].notna()]
     return dict(date=d, weights=weights, n=int(sc["rank"].notna().sum()), data=_rec(sc.head(top)))
@@ -181,22 +209,22 @@ def quality():
 def methodology():
     if db().query("SELECT COUNT(*) AS n FROM latest_scores").iloc[0, 0]:
         return dict(method=[
-            "SSI FastConnect v3 cung cap du lieu EOD HOSE, HNX, UPCOM; diem duoc tinh lai sau moi phien.",
-            "SPEC v1.1: 11 yeu to trong 4 nhom dong luong, thanh khoan, dong tien ngoai, cung-cau.",
-            "Loc thanh khoan, winsor 1/99%, z-score cat ngang va chia lai trong so khi thieu nhom.",
-            "Gia close chua dieu chinh; ty le dong tien ngoai dung gia tri khop lenh cong thoa thuan neu co.",
-            "Danh gia hoc thuat duoc khoa tai 17/11/2026; bang xep hang EOD tiep tuc cap nhat hang ngay."
+            "SSI FastConnect v3 cung cấp dữ liệu EOD HOSE, HNX, UPCOM; điểm được tính lại sau mỗi phiên.",
+            "SPEC v1.1: 11 yếu tố trong 4 nhóm động lượng, thanh khoản, dòng tiền nước ngoài, cung – cầu.",
+            "Lọc thanh khoản, winsor 1/99%, z-score cắt ngang và chia lại trọng số khi thiếu nhóm.",
+            "Giá đóng cửa chưa điều chỉnh; tỷ lệ dòng tiền nước ngoài dùng giá trị khớp lệnh cộng thỏa thuận nếu có.",
+            "Đánh giá học thuật được khóa tại 17/11/2026; bảng xếp hạng EOD tiếp tục cập nhật hàng ngày."
         ], limitations=[
-            "Gia chua dieu chinh theo quyen; cua so danh gia co bien dong vuot bien do duoc gan co va loai.",
-            "Mot so ma thieu lich su hoac du lieu thoa thuan; khong phai khuyen nghi dau tu."
+            "Giá chưa điều chỉnh theo quyền; cửa sổ đánh giá có biến động vượt biên độ được gắn cờ và loại.",
+            "Một số mã thiếu lịch sử hoặc dữ liệu thỏa thuận; không phải khuyến nghị đầu tư."
         ], config=dict(spec_version="1.1"), disclaimer=DISCLAIMER)
     return dict(
-        method=["Thu du lieu EOD qua REST SSI (chinh), NEO (backup); luu JSON goc de tai lap",
-                "12 yeu to trong 4 nhom; yeu to ngay t chi dung du lieu den het ngay t",
-                "Cat cuc doan 1%/99%, z-score cat ngang tren tap ma du dieu kien, doi dau chi so 'cang thap cang tot'",
-                "Diem nhom = TB yeu to; diem tong = tong co trong so (chia lai khi thieu nhom)",
-                "Kiem chung: IC Spearman voi loi suat 1/5/10 phien sau, t-stat Newey-West, chia nhom phan vi, do on dinh, do nhay trong so"],
-        limitations=["Lich su gioi han boi API; it phien thi IC kem tin cay", "Thieu/0 du lieu nuoc ngoai duoc coi la THIEU, khong phai 0",
-                     "Nghia cua truong mua/ban (lenh dat hay khop) can xac minh", "Rổ lay tai mot thoi diem -> sai lech nguoi song sot",
-                     "IC chong lan khi horizon > 1 phien", "Khong phai khuyen nghi dau tu; khong du bao gia"],
+        method=["Thu thập dữ liệu EOD qua REST SSI (chính), NEO (dự phòng); lưu JSON gốc để tái lập",
+                "12 yếu tố trong 4 nhóm; yếu tố ngày t chỉ dùng dữ liệu đến hết ngày t",
+                "Cắt cực đoan 1%/99%, z-score cắt ngang trên tập mã đủ điều kiện, đổi dấu chỉ số “càng thấp càng tốt”",
+                "Điểm nhóm = trung bình yếu tố; điểm tổng = tổng có trọng số (chia lại khi thiếu nhóm)",
+                "Kiểm chứng: IC Spearman với lợi suất 1/5/10 phiên sau, t-stat Newey–West, chia nhóm phân vị, độ ổn định, độ nhạy trọng số"],
+        limitations=["Lịch sử giới hạn bởi API; ít phiên thì IC kém tin cậy", "Thiếu/0 dữ liệu nước ngoài được coi là THIẾU, không phải 0",
+                     "Nghĩa của trường mua/bán (lệnh đặt hay khớp) cần xác minh", "Rổ lấy tại một thời điểm -> sai lệch người sống sót",
+                     "IC chồng lấn khi horizon > 1 phiên", "Không phải khuyến nghị đầu tư; không dự báo giá"],
         config=dict(weights=S.get("scoring.weights"), universe=S.get("universe"), factors=S.get("factors")), disclaimer=DISCLAIMER)

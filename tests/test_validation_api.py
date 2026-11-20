@@ -56,6 +56,14 @@ def client(tmp_path_factory):
     db = Database(path)
     rows = p.drop(columns=["is_simulated", "listed_shares"]).assign(collection_mode="sim", collected_at="SIM")
     db.upsert("daily_stock", rows.astype(object).where(rows.notna(), None).to_dict("records"))
+    db.upsert("index_daily", [
+        {"index_id": "VNINDEX", "trade_date": "2024-01-02", "source": "ssi",
+         "index_value": 1100.0, "change": 2.0, "ratio_change": 0.18},
+        {"index_id": "VNINDEX", "trade_date": "2024-01-03", "source": "ssi",
+         "index_value": 1110.0, "change": 10.0, "ratio_change": 0.91},
+        {"index_id": "HNXINDEX", "trade_date": "2024-01-03", "source": "ssi",
+         "index_value": 230.0, "change": 1.0, "ratio_change": 0.44},
+    ])
     wide = compute_and_store(db, p, idx, cfg)
     validate_and_store(db, wide, p, cfg)
     db.close()
@@ -70,12 +78,18 @@ def test_api_endpoints(client):
     assert h["latest_trade_date"] and "disclaimer" in h and any(s["source"] == "sim" for s in h["sources"])
     r = client.get("/rank", params={"top": 10}).json()
     assert r["n"] > 0 and len(r["data"]) == 10 and r["data"][0]["rank"] == 1 and r["data"][0]["explanation"]
+    assert client.get("/rank", params={"sector": "No such sector"}).json()["data"] == []
     # doi trong so -> thu tu co the doi, tong trong so 0 -> 400
     r2 = client.get("/rank", params={"w_momentum": 0, "w_liquidity": 0, "w_supply_demand": 0, "w_foreign": 1, "top": 5}).json()
     assert r2["weights"]["foreign"] == 1 and r2["data"][0]["s_foreign"] >= r2["data"][-1]["s_foreign"]
     assert client.get("/rank", params={"w_momentum": 0, "w_liquidity": 0, "w_supply_demand": 0, "w_foreign": 0}).status_code == 400
     assert client.get("/stock/S001").json()["symbol"] == "S001" and client.get("/stock/NOPE").status_code == 404
     assert len(client.get("/factors").json()) == 12
+    market = client.get("/market", params={"days": 1})
+    assert market.status_code == 200
+    assert {row["index_id"] for row in market.json()} == {"VNINDEX", "HNXINDEX"}
+    assert all(row["trade_date"] == "2024-01-03" for row in market.json())
+    assert client.get("/market", params={"days": 0}).status_code == 422
     v = client.get("/validation").json()
     assert v["ic_summary"] and v["ic_daily"] and "limitations" in client.get("/methodology").json()
     assert client.get("/quality").status_code == 200 and client.get("/universe").status_code == 200

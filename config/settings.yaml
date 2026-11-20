@@ -1,6 +1,6 @@
 project:
   name: "Bo loc co phieu thong minh"
-  disclaimer: "Cong cu phan tich hoc thuat. Khong phai khuyen nghi dau tu."
+  disclaimer: "Công cụ phân tích học thuật. Không phải khuyến nghị đầu tư."
 
 sources:
   primary: ssi          # SSI FastConnect Data (REST)
