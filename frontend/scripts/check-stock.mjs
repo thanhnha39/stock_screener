@@ -1,0 +1,15 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1720,height:1100}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:5173/stock');
+await page.locator('.detail-price').waitFor({timeout:30000});
+await page.locator('.factor-table tbody tr').nth(10).waitFor();
+await page.screenshot({path:'docs/screenshots/stock-desktop.png',fullPage:true});
+await page.getByRole('button',{name:/So sánh thêm mã/}).click();
+if(await page.locator('.stock-column').first().locator('table').last().locator('tbody tr').count()!==1)throw Error('Comparison missing');
+await page.getByRole('button',{name:'20 phiên',exact:true}).click();
+await page.setViewportSize({width:390,height:844});
+await page.screenshot({path:'docs/screenshots/stock-mobile.png',fullPage:true});
+const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+console.log({errors,overflow,factors:await page.locator('.factor-table tbody tr').count()});
+await browser.close();if(errors.length||overflow)process.exit(1);

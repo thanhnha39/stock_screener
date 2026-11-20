@@ -5,4 +5,6 @@ import App from './App';
 import './styles/global.css';
 import './styles/backgrounds.css';
 import './styles/ranking.css';
+import './styles/kpis.css';
+import './styles/stock-detail.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
