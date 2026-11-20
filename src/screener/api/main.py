@@ -1,6 +1,7 @@
 """Backend FastAPI (chi DOC tu SQLite). Chay: uvicorn screener.api.main:app --port 8000"""
 from __future__ import annotations
 import json
+import os
 from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
@@ -19,7 +20,7 @@ from ..timeutil import today_vn
 
 S = Settings.load()
 app = FastAPI(title=S.get("project.name"), version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()], allow_methods=["GET"], allow_headers=["*"])
 DISCLAIMER = S.get("project.disclaimer")
 
 
@@ -59,6 +60,21 @@ def health():
 @app.get("/universe")
 def universe():
     return _rec(db().query("SELECT * FROM universe ORDER BY asof_date DESC, symbol"))
+
+
+@app.get("/quotes")
+def quotes(date: Optional[str] = None):
+    """Read price context for the ranking page without changing any factors."""
+    day = date or _latest_date()
+    dates = db().query("SELECT DISTINCT trade_date FROM latest_scores ORDER BY trade_date DESC")
+    prices = db().query("""
+        SELECT symbol, close, previous_close FROM (
+            SELECT symbol, trade_date, close,
+                   LAG(close) OVER (PARTITION BY symbol ORDER BY trade_date) AS previous_close
+            FROM daily_stock WHERE source='ssi' AND trade_date <= ?
+        ) WHERE trade_date = ?
+    """, (day, day))
+    return dict(dates=dates["trade_date"].tolist(), data=_rec(prices))
 
 
 @app.get("/market")
@@ -121,8 +137,9 @@ def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: 
         current["s_liquidity"] = current["G_liquidity"]
         current["s_foreign"] = current["G_foreign"]
         current["s_supply_demand"] = current["G_supply_demand"]
+        available_weight = sum(current[f"G_{group}"].notna() * weights[group] for group in weights)
         for group in weights:
-            current[f"c_{group}"] = current[f"G_{group}"].fillna(0) * weights[group]
+            current[f"c_{group}"] = (current[f"G_{group}"].fillna(0) * weights[group]).div(available_weight.replace(0, float("nan")))
         current["ret_20"] = current["mom_20"]
         current["excluded_reason"] = current["exclusion_reason"]
         if not include_excluded:
