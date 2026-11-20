@@ -24,7 +24,10 @@ def main() -> None:
         panel = load_panel(db)
         if panel.empty:
             raise SystemExit("Chua co daily_stock; chay backfill truoc.")
-        calendar = db.query("SELECT DISTINCT trade_date FROM index_daily ORDER BY trade_date")["trade_date"].tolist()
+        # Stock observations can arrive before the corresponding index row.
+        # Keep those sessions in the operational panel; index factors stay null
+        # until their source data arrives rather than crashing publication.
+        calendar = sorted(set(db.query("SELECT DISTINCT trade_date FROM index_daily")["trade_date"]) | set(panel["trade_date"]))
         indices = {}
         for exchange, index_id in spec["board_index"].items():
             rows = db.query("SELECT trade_date,index_value FROM index_daily WHERE index_id=? ORDER BY trade_date", (index_id,))
