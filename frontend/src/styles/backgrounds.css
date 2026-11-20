@@ -1,0 +1,61 @@
+/* User-provided artwork, bundled locally for deployment. */
+.market-chips {
+  gap: 8px;
+  align-items: center;
+}
+.market-chips .index-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid rgba(180, 208, 255, .28);
+  border-radius: 999px;
+  background: rgba(13, 47, 111, .64);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+.market-chips .index-name {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  font-weight: 700;
+  color: #c4d9fc;
+}
+.market-chips .index-chip strong { color: #fff; font-weight: 800; }
+.market-chips .index-change { margin-left: 2px; font-weight: 800; }
+.market-chips .index-change.up { color: #63e6bd; }
+.market-chips .index-change.down { color: #ff9cae; }
+.market-chips .index-change.flat,
+.market-chips .index-change.unknown { color: #c4d9fc; }
+@media (max-width: 550px) {
+  .market-chips { gap: 6px; }
+  .market-chips .index-chip { font-size: 10px; padding: 5px 8px; gap: 5px; }
+}
+
+body {
+  background: #e6edf8 url('/images/page-background.png') center center / cover no-repeat fixed;
+}
+
+.hero {
+  background-image: linear-gradient(90deg, rgba(17, 54, 119, .82), rgba(21, 67, 137, .5) 48%, rgba(21, 67, 137, .08)), url('/images/header-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero::after,
+.hero-art {
+  display: none;
+}
+
+.hero h1 {
+  text-shadow: 0 2px 8px rgba(10, 35, 80, .2);
+}
+
+@media (max-width: 550px) {
+  body { background-attachment: scroll; }
+  .hero { background-position: 65% center; }
+}
