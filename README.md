@@ -51,3 +51,7 @@ scripts/  tests/  docs/  report/
 - Nghĩa trường `TotalBuyTrade*/TotalSellTrade*` (lệnh đặt hay lệnh khớp) chưa xác minh → yếu tố `order_imb_5` cần kiểm tra.
 - Rổ lấy tại một thời điểm → sai lệch người sống sót khi kiểm chứng trên quá khứ.
 - Kết quả trên dữ liệu mô phỏng chỉ để kiểm tra pipeline, **không** đưa vào báo cáo.
+
+## Chạy frontend
+
+Frontend React trong `frontend/` gọi backend qua HTTP API. Xem [hướng dẫn chạy và build](frontend/README.md). Tab Xếp hạng được triển khai trước; Streamlit cũ vẫn được giữ nguyên.
