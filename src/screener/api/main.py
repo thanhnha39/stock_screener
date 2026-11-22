@@ -83,10 +83,10 @@ def market(days: int = Query(60, ge=1, le=250)):
     data = db().query(
         """
         SELECT index_id, trade_date, index_value, change, ratio_change,
-               total_match_val, advances, declines, no_changes, source
+               total_match_val, advances, declines, no_changes, ceilings, floors, source
         FROM (
             SELECT index_id, trade_date, index_value, change, ratio_change,
-                   total_match_val, advances, declines, no_changes, source,
+                   total_match_val, advances, declines, no_changes, ceilings, floors, source,
                    ROW_NUMBER() OVER (
                        PARTITION BY index_id ORDER BY trade_date DESC
                    ) AS row_number
