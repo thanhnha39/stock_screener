@@ -13,4 +13,5 @@ import './styles/validation.css';
 import './styles/validation-compact.css';
 import './styles/validation-reference.css';
 import './styles/data-sources.css';
+import './styles/methodology.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
