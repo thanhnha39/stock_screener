@@ -245,6 +245,37 @@ def quality():
                 fallback_events=_rec(db().query("SELECT ts, job, symbol, source, status, detail FROM collection_log WHERE status IN ('fallback_used','error','failed') ORDER BY ts DESC LIMIT 100")))
 
 
+@app.get("/data-sources")
+def data_sources():
+    """Read stored ingestion evidence; never probe providers or expose raw logs/secrets."""
+    d = db()
+    counts = d.query("SELECT exchange,COUNT(*) AS universe_count FROM symbols WHERE lower(status)='active' GROUP BY exchange")
+    panel = d.query("""SELECT p.*,s.exchange FROM (
+        SELECT *,ROW_NUMBER() OVER(PARTITION BY symbol,trade_date ORDER BY CASE source WHEN 'ssi' THEN 0 ELSE 1 END) priority
+        FROM daily_stock WHERE source IN ('ssi','neo')
+    ) p JOIN symbols s ON s.ticker=p.symbol WHERE priority=1""")
+    cov = panel.groupby(["trade_date","exchange"]).agg(present=("symbol","nunique"), foreign_missing=("f_missing",lambda x:int(x.fillna(1).sum()))).reset_index() if not panel.empty else pd.DataFrame(columns=["trade_date","exchange","present","foreign_missing"])
+    cov = cov.merge(counts,on="exchange",how="left")
+    rates = panel.groupby("exchange").agg(rows=("symbol","size"),missing=("f_missing",lambda x:int(x.fillna(1).sum()))).reset_index() if not panel.empty else pd.DataFrame()
+    stats = dict(rows=len(panel), sessions=int(panel.trade_date.nunique()) if len(panel) else 0,
+                 first_date=panel.trade_date.min() if len(panel) else None,
+                 last_date=panel.trade_date.max() if len(panel) else None,
+                 no_history=int(d.query("SELECT COUNT(*) n FROM symbols s WHERE NOT EXISTS(SELECT 1 FROM daily_stock p WHERE p.symbol=s.ticker AND p.source IN ('ssi','neo'))").iloc[0,0]),
+                 deal_rows=int(panel.deal_val.notna().sum()) if len(panel) else 0,
+                 adjusted_rows=int((panel.close_adj.notna() & panel.close_adj.gt(0)).sum()) if len(panel) else 0)
+    daily = d.query("""SELECT substr(collected_at,1,10) collected_date,collection_mode,source,
+        COUNT(DISTINCT symbol) symbols,COUNT(*) rows FROM daily_stock
+        WHERE source IN ('ssi','neo') GROUP BY 1,2,3 ORDER BY 1 DESC LIMIT 12""")
+    logs = d.query("""SELECT substr(ts,1,10) day,source,job,status,COUNT(*) requests,SUM(n_rows) rows,MAX(ts) latest_at
+        FROM collection_log GROUP BY 1,2,3,4 ORDER BY 1 DESC,latest_at DESC LIMIT 30""")
+    issues = d.query("SELECT kind,detail,COUNT(*) events,COUNT(DISTINCT symbol||'|'||trade_date) observations FROM quality_log GROUP BY kind,detail ORDER BY events DESC")
+    fallback = d.query("SELECT ts,job,symbol,source,status FROM collection_log WHERE status='fallback_used' ORDER BY ts DESC LIMIT 20")
+    incidents = d.query("SELECT trade_date,missing_share,incident,top_count FROM foreign_incident_days ORDER BY trade_date DESC")
+    return dict(health=health(),stats=stats,universe=_rec(counts),coverage=_rec(cov),foreign_missing=_rec(rates),
+                collection=_rec(daily),logs=_rec(logs),issues=_rec(issues),fallback=_rec(fallback),incidents=_rec(incidents),
+                cross_source=None,primary=S.get("sources.primary"),backup=S.get("sources.backup"))
+
+
 @app.get("/methodology")
 def methodology():
     if db().query("SELECT COUNT(*) AS n FROM latest_scores").iloc[0, 0]:
