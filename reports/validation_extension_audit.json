@@ -1,0 +1,39 @@
+{
+  "primary_unchanged": true,
+  "before": {
+    "report": "60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce",
+    "ic_daily": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "validation_summary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "after": {
+    "report": "60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce",
+    "ic_daily": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "validation_summary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "checks": {
+    "config_matches": true,
+    "data_matches": false,
+    "locked_scope_matches": false,
+    "head_at_tag": false,
+    "tree_clean": false,
+    "commit": "b2cb6d0242e290d03938f956a25885b27a57db31",
+    "passed": false
+  },
+  "expected_data": {
+    "database": "data\\screener.db",
+    "asof": "2026-11-17",
+    "rows": 62799,
+    "first_date": "2026-07-30",
+    "last_date": "2026-11-17",
+    "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+  },
+  "actual_data": {
+    "database": "data\\screener.db",
+    "asof": "2026-11-17",
+    "rows": 62800,
+    "first_date": "2026-07-28",
+    "last_date": "2026-11-17",
+    "sha256": "673f86249f33851f0a15d7d467722bfb2d87bc091293abfd1641164831428dc8"
+  },
+  "supplementary_computation": "blocked: original locked data/scope no longer match"
+}

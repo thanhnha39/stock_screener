@@ -13,3 +13,16 @@
 - `abs(fnet_10) >= 5` là ngưỡng của **tỷ lệ giá trị mua ròng trên giá trị giao dịch**, không phải số ngày dữ liệu ngoại hợp lệ. Điều kiện `foreign.v10_min: 5` trong SPEC là số quan sát hợp lệ; cần đếm riêng từ `f_missing`.
 - Khóa dữ liệu được tạo lại sau khi chạy bù EOD 17/11, trước lần đánh giá lợi suất đầu tiên. Việc cập nhật khóa dựa trên chất lượng và độ phủ dữ liệu, không dựa trên lợi suất tương lai.
 - HNX và UPCOM chỉ có khoảng 17 và 14 mã đủ điều kiện mỗi ngày. Xếp hạng riêng từng sàn hoặc phân tích phơi nhiễm theo sàn sẽ nhiễu do ô mẫu nhỏ. Q5 có khoảng 33 mã/ngày; kết quả danh mục nhạy với một số mã biến động mạnh.
+# 2026-11-22 — Mở rộng kiểm chứng và sửa cổng vận hành
+
+Theo yêu cầu người dùng, kiểm kê kết quả bổ sung trước khi tính. `validation_summary` và `ic_daily` rỗng; báo cáo JSON chỉ có primary/daily. Chi tiết công sức và nơi lưu trong `docs/validation_extension_inventory.md`.
+
+Không chạy lại đánh giá chính. Không sửa config, công thức, file khóa hoặc tag. SHA-256 báo cáo chính trước/sau: `60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce`. Hash bảng ic_daily/validation_summary trước và sau bằng nhau; bằng chứng đầy đủ trong `reports/validation_extension_audit.json`.
+
+Fingerprint hiện tại không khớp: 62.800 dòng, bắt đầu 28/07, trong khi khóa 62.799 dòng, bắt đầu 30/07. Không có snapshot DB gốc ở data/. Phạm vi scoring còn có thay đổi đầu ra hist_days so với tag. Vì vậy không tạo kết quả phụ gắn nhãn bản khóa từ dữ liệu hiện tại; không tự loại dòng để khớp băm. Cần snapshot khớp SHA-256 gốc trước khi tính phụ.
+
+Cổng đánh giá chuyển từ HEAD tại tag + cây sạch sang config khớp khóa + dữ liệu khớp fingerprint + toàn bộ tệp thuộc LOCKED_SCOPE không đổi so tag. LOCKED_SCOPE gồm config/spec_v1.yaml, factors/spec_v1.py, scoring/spec_v1.py, validation/spec_v11.py, validation/ic.py, store/loaders.py. Không coi frontend là phạm vi luật khóa.
+
+Lần đánh giá tương lai lưu bốn cờ config/data/head/tree và cờ locked_scope_matches/passed, commit, exploratory vào bảng runs. Việc đọc API không chạy Git hoặc băm database; chỉ trả metadata đã lưu. Lần cũ không có run/checks được giữ nguyên, không hồi tố dấu đạt. Chặn ghi đè báo cáo chính vẫn giữ nguyên.
+
+GET /validation/supplementary chỉ đọc file bổ sung nếu có và primary_report_sha256 khớp báo cáo chính. Hiện trả not_available và các trường null; frontend có schema tùy chọn và ẩn phần thiếu. Không sử dụng summary legacy có quy ước lợi suất khác.

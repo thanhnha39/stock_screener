@@ -214,6 +214,7 @@ def validation():
         lock_path = ROOT / "config" / "spec_v1_1.lock.json"
         lock = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.is_file() else {}
         return dict(spec_version="1.1", lock_tag=result["lock_tag"], data_sha256=result["data_sha256"],
+                    run=result.get("run"),
                     evidence=dict(locked_at=lock.get("locked_at"), git_commit=lock.get("git_commit"),
                                   data=lock.get("data"), evaluation=lock.get("evaluation")),
                     ic_summary=[result["primary"]],
@@ -221,6 +222,20 @@ def validation():
                     quantiles=None, rank_stability=None, weight_sensitivity=None)
     return dict(ic_summary=db().get_summary("ic_summary"), quantiles=db().get_summary("quantiles"), rank_stability=db().get_summary("rank_stability"),
                 weight_sensitivity=db().get_summary("weight_sensitivity"), ic_daily=_rec(db().query("SELECT * FROM ic_daily ORDER BY trade_date")))
+
+
+@app.get("/validation/supplementary")
+def validation_supplementary():
+    """Only expose supplementary outputs explicitly bound to the saved primary report."""
+    import hashlib
+    primary = ROOT / "reports" / "spec_v11_evaluation.json"
+    supplement = ROOT / "reports" / "spec_v11_supplementary.json"
+    if not primary.is_file() or not supplement.is_file():
+        return dict(status="not_available", quantiles=None, groups=None, stability=None, sensitivity=None)
+    data = json.loads(supplement.read_text(encoding="utf-8"))
+    if data.get("primary_report_sha256") != hashlib.sha256(primary.read_bytes()).hexdigest():
+        raise HTTPException(409, "Supplementary output does not match the recorded primary report")
+    return dict(status="available", **{key: data.get(key) for key in ("quantiles", "groups", "stability", "sensitivity")})
 
 
 @app.get("/quality")

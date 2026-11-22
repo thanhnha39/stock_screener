@@ -20,6 +20,29 @@ REQUIRED = {
 }
 
 DATA_FIELDS = "symbol,trade_date,source,open,high,low,close,close_adj,ref_price,volume,value,deal_val,f_net_val,f_missing"
+LOCKED_SCOPE = ("config/spec_v1.yaml", "src/screener/factors/spec_v1.py",
+                "src/screener/scoring/spec_v1.py", "src/screener/validation/spec_v11.py",
+                "src/screener/validation/ic.py", "src/screener/store/loaders.py")
+
+
+def recorded_gate_checks(lock: dict, source: Path) -> dict:
+    """Execute at evaluation time only, never while serving a dashboard."""
+    config_matches = lock.get("sha256") == hashlib.sha256(source.read_bytes()).hexdigest()
+    data = lock.get("data", {})
+    data_matches = bool(data.get("sha256")) and fingerprint(Path(data["database"]), data["asof"]) == data
+    scope_matches = True
+    for name in LOCKED_SCOPE:
+        tagged = subprocess.run(["git", "show", f"{lock['tag']}:{name}"], capture_output=True, check=False)
+        if tagged.returncode or not Path(name).exists() or tagged.stdout != Path(name).read_bytes().replace(b"\r\n", b"\n"):
+            scope_matches = False
+    # Historical HEAD/tree facts are recorded for audit, not used as the gate.
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    tagged_head = subprocess.run(["git", "rev-list", "-n", "1", lock["tag"]], capture_output=True, text=True, check=True).stdout.strip()
+    clean = not subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, check=True).stdout.strip()
+    return dict(config_matches=config_matches, data_matches=data_matches,
+                locked_scope_matches=scope_matches, head_at_tag=head == tagged_head,
+                tree_clean=clean, commit=head,
+                passed=bool(config_matches and data_matches and scope_matches))
 
 
 def fingerprint(db_path: Path, asof: str) -> dict:
@@ -63,12 +86,9 @@ def require_lock(lock_path: Path = Path("config/spec_v1_1.lock.json"),
     if fingerprint(Path(data["database"]), data["asof"]) != data:
         raise RuntimeError("SPEC data differs from lock")
     if verify_repository:
-        tag = lock.get("tag")
-        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-        tagged = subprocess.run(["git", "rev-list", "-n", "1", tag], capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, check=True).stdout.strip()
-        if head != tagged or dirty:
-            raise RuntimeError("Evaluation requires clean Git HEAD at lock tag")
+        checks = recorded_gate_checks(lock, source)
+        if not checks["passed"]:
+            raise RuntimeError("Evaluation requires unchanged locked-scope files and matching data fingerprint")
     return lock
 
 
