@@ -211,7 +211,11 @@ def validation():
     report = ROOT / "reports" / "spec_v11_evaluation.json"
     if report.is_file():
         result = json.loads(report.read_text(encoding="utf-8"))
+        lock_path = ROOT / "config" / "spec_v1_1.lock.json"
+        lock = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.is_file() else {}
         return dict(spec_version="1.1", lock_tag=result["lock_tag"], data_sha256=result["data_sha256"],
+                    evidence=dict(locked_at=lock.get("locked_at"), git_commit=lock.get("git_commit"),
+                                  data=lock.get("data"), evaluation=lock.get("evaluation")),
                     ic_summary=[result["primary"]],
                     ic_daily=[{**row, "horizon": row.get("horizon", result["primary"]["horizon"])} for row in result["daily"]],
                     quantiles=None, rank_stability=None, weight_sensitivity=None)
