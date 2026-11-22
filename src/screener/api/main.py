@@ -276,6 +276,21 @@ def data_sources():
                 cross_source=None,primary=S.get("sources.primary"),backup=S.get("sources.backup"))
 
 
+@app.get("/methodology/details")
+def methodology_details():
+    from ..factors.spec_v1 import SPEC_FACTOR_META
+    cfg = yaml.safe_load((ROOT / "config" / "spec_v1.yaml").read_text(encoding="utf-8"))
+    lock_path = ROOT / "config" / "spec_v1_1.lock.json"
+    lock = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.is_file() else {}
+    return dict(spec_version=str(cfg["spec_version"]), universe=cfg["universe"],
+                standardize=cfg["standardize"], weights=cfg["weights"], foreign=cfg["foreign"],
+                min_obs=cfg["min_obs"], labels=cfg["labels"], compatibility=cfg["compatibility"],
+                factors=[dict(key=k,group=g,sign=s) for k,(g,s) in SPEC_FACTOR_META.items()],
+                lock=dict(tag=lock.get("tag"),commit=lock.get("git_commit"),locked_at=lock.get("locked_at")),
+                implementation=dict(group_restandardized=False,relative_momentum_active=True,
+                                    incident_mask_applied_in_operational_factors=False,trend_filter_applied=False))
+
+
 @app.get("/methodology")
 def methodology():
     if db().query("SELECT COUNT(*) AS n FROM latest_scores").iloc[0, 0]:
