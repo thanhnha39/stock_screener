@@ -1,5 +1,13 @@
 # Phần API còn thiếu cho tab Xếp hạng
 
+## Tab Kiểm chứng
+
+- `/validation` bổ sung metadata đọc từ `config/spec_v1_1.lock.json`: ngày khóa, commit ghi trong khóa, dấu vân tay và phạm vi dữ liệu. Không xác nhận Git sạch hoặc thời điểm đánh giá khi không có bằng chứng lưu.
+- Sử dụng báo cáo `spec_v11_evaluation.json` đã có, không chạy lại đánh giá.
+- Chưa có: KTC, IC TB mẫu không chồng lấn, offset lấy mẫu, phân vị lợi suất, IC bỏ nhóm, ma trận trung bình mẫu khóa, ổn định hạng, độ nhạy và theo dõi sau khóa. UI giữ trạng thái thiếu.
+- Tổng n/attrition/event_excluded là tổng các dòng báo cáo; chưa suy ra attrition_rate khi mẫu số trước lọc không được lưu.
+- Chênh lệch Top 20% so benchmark là phép trừ hai chuỗi đã lưu; trung bình và tỷ lệ dương chỉ là mô tả, không có KTC tự dựng.
+
 ## Tab Thị trường & cơ cấu
 
 - `/market` trả chuỗi chỉ số mới nhất, bổ sung ceilings/floors vốn có trong index_daily. Nguồn đang trả null độ rộng (tăng/giảm/đứng/trần/sàn): UI giữ dấu gạch.

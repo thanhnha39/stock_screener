@@ -9,4 +9,5 @@ import './styles/kpis.css';
 import './styles/stock-detail.css';
 import './styles/stock-polish.css';
 import './styles/market.css';
+import './styles/validation.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
