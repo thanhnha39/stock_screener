@@ -1,5 +1,17 @@
 # Hợp đồng API dùng trong tab Xếp hạng
 
+## Khảo sát tab Kiểm chứng theo tài liệu bổ sung
+
+Đã gọi GET `/validation` trên backend local, HTTP 200.
+
+- `ic_summary[0]`: horizon, n_days, mean_ic, std_ic, hit_rate, non_overlapping_n/t/p, non_overlapping_is_primary, t_naive, t_newey_west.
+- `ic_daily`: 45 dòng gồm trade_date, horizon, ic, n, attrition_count, event_excluded, top20_return, equal_weight_return.
+- `evidence`: locked_at, git_commit, data (rows, first_date, last_date, asof, sha256), evaluation (cấu hình kiểm định đã khóa).
+- Metadata cấp đầu: spec_version, lock_tag, data_sha256.
+- `quantiles`, `rank_stability`, `weight_sensitivity` là null. Không có run_id, created_at, lock.checks, groups, group_corr, sensitivity, post_lock.
+
+Không coi commit lưu trong khóa là bằng chứng HEAD tại tag, không coi thời điểm khóa là thời điểm chạy đánh giá. Chưa có đủ trường xác nhận bốn cổng khóa theo hợp đồng mục tiêu.
+
 Đã gọi HTTP thật trên backend local. Tất cả request là GET.
 
 | Route | Tham số | Phản hồi | Mục đích |
