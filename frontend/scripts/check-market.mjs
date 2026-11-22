@@ -1,0 +1,10 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:1720,height:1100}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:5173/market');
+await page.waitForResponse(r=>r.url().includes('/rank?')&&r.status()===200,{timeout:30000});
+await page.locator('.index-body strong').first().filter({hasText:/\d/}).waitFor();
+await page.locator('.correlation-table tbody tr').nth(3).waitFor();
+await page.screenshot({path:'docs/screenshots/market-desktop.png',fullPage:true});
+const alert=await page.locator('[role=alert]').allTextContents();
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:'docs/screenshots/market-mobile.png',fullPage:true});const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+console.log({errors,alert,overflow});await browser.close();if(errors.length||alert.length||overflow)process.exit(1);

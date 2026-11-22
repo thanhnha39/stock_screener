@@ -5,6 +5,7 @@ export type RankRow=z.infer<typeof rowSchema>;
 export const rankSchema=z.object({date:z.string(),n:z.number(),weights:z.record(z.number()),data:z.array(rowSchema)});
 export const healthSchema=z.object({state:z.string(),latest_trade_date:z.string().nullable(),latest_scored_date:z.string().nullable(),last_collected_at:z.string().nullable(),sources:z.array(z.object({source:z.string(),n:z.number()}))});
 export const marketSchema=z.array(z.object({index_id:z.string(),trade_date:z.string(),index_value:n,ratio_change:n}));
+export const marketOverviewSchema=z.array(z.object({index_id:z.string(),trade_date:z.string(),index_value:n,ratio_change:n,advances:n,declines:n,no_changes:n,ceilings:n,floors:n}));
 export const stockSchema=z.object({symbol:z.string(),prices:z.array(z.object({trade_date:z.string(),close:n,volume:n,f_net_val:n,f_missing:n})),scores:z.array(z.unknown()),latest_factors:z.array(z.unknown())});
 export const quotesSchema=z.object({dates:z.array(z.string()),data:z.array(z.object({symbol:z.string(),close:n,previous_close:n}))});
 export const detailSchema=z.object({symbol:z.string(),prices:z.array(z.object({trade_date:z.string(),open:n,high:n,low:n,close:n,ref_price:n,volume:n,value:n,f_net_val:n,f_missing:n,source:z.string()}))});

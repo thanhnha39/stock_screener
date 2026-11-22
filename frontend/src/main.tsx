@@ -7,4 +7,6 @@ import './styles/backgrounds.css';
 import './styles/ranking.css';
 import './styles/kpis.css';
 import './styles/stock-detail.css';
+import './styles/stock-polish.css';
+import './styles/market.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
