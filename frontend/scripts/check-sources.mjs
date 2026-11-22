@@ -1,0 +1,4 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:1600,height:1100}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:5173/data');await page.locator('.coverage-grid').waitFor({timeout:30000});
+const alerts=await page.locator('[role=alert]').allTextContents();await page.screenshot({path:'docs/screenshots/sources-desktop.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.screenshot({path:'docs/screenshots/sources-mobile.png',fullPage:true});const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);console.log({errors,alerts,overflow});await browser.close();if(errors.length||alerts.length||overflow)process.exit(1);

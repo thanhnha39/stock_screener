@@ -1,5 +1,11 @@
 # Hợp đồng API dùng trong tab Xếp hạng
 
+## Dữ liệu & nguồn
+
+GET `/data-sources` đọc SQLite, trả health/stats/universe/coverage/foreign_missing/collection/logs/issues/fallback/incidents/cross_source/primary/backup. Không gọi API nhà cung cấp khi mở trang. Một mã-ngày chọn nguồn SSI trước NEO. coverage.present chia cho universe_count của danh mục active hiện tại; không diễn giải là danh mục lịch sử.
+
+collection tổng hợp ngày collected_at của bản ghi hiện tại; logs tổng hợp ngày/nguồn/job/status, không phải một phiên giao dịch. issues trả cả số sự kiện log và số mã-ngày phân biệt. incidents trả nguyên phạm vi đã đánh giá. Không công khai raw payload, endpoint hoặc detail lỗi có thể chứa thông tin nhạy cảm. cross_source hiện null vì chưa có kết quả đối chiếu lưu.
+
 ## Khảo sát tab Kiểm chứng theo tài liệu bổ sung
 
 Đã gọi GET `/validation` trên backend local, HTTP 200.
