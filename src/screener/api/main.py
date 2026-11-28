@@ -16,6 +16,7 @@ from ..scoring.spec_v1 import score_spec_day
 from ..settings import Settings
 from ..settings import ROOT
 from ..store.db import Database
+from ..audit.readonly import ReadOnlyDatabase
 from ..timeutil import today_vn
 
 S = Settings.load()
@@ -26,7 +27,7 @@ DISCLAIMER = S.get("project.disclaimer")
 
 @lru_cache(maxsize=1)
 def db() -> Database:
-    return Database(S.db_path)
+    return ReadOnlyDatabase(S.db_path)
 
 
 def _rec(df: pd.DataFrame) -> list[dict]:
@@ -66,7 +67,12 @@ def universe():
 def quotes(date: Optional[str] = None):
     """Read price context for the ranking page without changing any factors."""
     day = date or _latest_date()
-    dates = db().query("SELECT DISTINCT trade_date FROM latest_scores ORDER BY trade_date DESC")
+    dates = db().query("""
+        SELECT trade_date FROM latest_scores
+        UNION SELECT trade_date FROM historical_factors WHERE row_present=1
+        UNION SELECT trade_date FROM scores
+        ORDER BY trade_date DESC
+    """)
     prices = db().query("""
         SELECT symbol, close, previous_close FROM (
             SELECT symbol, trade_date, close,
@@ -78,7 +84,7 @@ def quotes(date: Optional[str] = None):
 
 
 @app.get("/market")
-def market(days: int = Query(60, ge=1, le=250)):
+def market(days: int = Query(60, ge=1, le=250), date: Optional[str] = None):
     """Return recent EOD index observations for the market dashboard."""
     data = db().query(
         """
@@ -91,11 +97,12 @@ def market(days: int = Query(60, ge=1, le=250)):
                        PARTITION BY index_id ORDER BY trade_date DESC
                    ) AS row_number
             FROM index_daily
+            WHERE (? IS NULL OR trade_date <= ?)
         )
         WHERE row_number <= ?
         ORDER BY index_id, trade_date
         """,
-        (days,),
+        (date, date, days),
     )
     return _rec(data)
 
@@ -114,6 +121,9 @@ def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: 
         factors = db().query("SELECT * FROM latest_factors WHERE trade_date=?", (d,))
         if factors.empty:
             raise HTTPException(503, "Chua co factors cho phien nay; chay scripts/compute_scores.py")
+    else:
+        factors = db().query("SELECT * FROM historical_factors WHERE trade_date=?", (d,))
+    if not factors.empty:
         cfg = deepcopy(yaml.safe_load((ROOT / "config" / "spec_v1.yaml").read_text(encoding="utf-8")))
         weights = {g: cfg["weights"][g] if value is None else value for g, value in {
             "momentum": w_momentum, "liquidity": w_liquidity,
@@ -177,24 +187,26 @@ def rank(date: Optional[str] = None, top: int = Query(50, le=2000), w_momentum: 
 
 
 @app.get("/stock/{symbol}")
-def stock(symbol: str, days: int = Query(250, le=1000)):
+def stock(symbol: str, days: int = Query(250, le=1000), date: Optional[str] = None):
     s = symbol.upper()
     px = db().query("""SELECT trade_date, open, high, low, close, close_adj, ref_price,
                           volume, value, f_net_val, f_missing, source FROM (
         SELECT *, ROW_NUMBER() OVER (PARTITION BY trade_date ORDER BY CASE source WHEN 'ssi' THEN 0 ELSE 1 END) AS priority
-        FROM daily_stock WHERE symbol=? AND source <> 'ssi_index'
-    ) WHERE priority=1 ORDER BY trade_date DESC LIMIT ?""", (s, days))
+        FROM daily_stock WHERE symbol=? AND source <> 'ssi_index' AND (? IS NULL OR trade_date <= ?)
+    ) WHERE priority=1 ORDER BY trade_date DESC LIMIT ?""", (s, date, date, days))
     if px.empty:
         raise HTTPException(404, f"Khong co du lieu cho {s}")
-    sc = db().query("SELECT * FROM scores WHERE symbol=? ORDER BY trade_date DESC LIMIT ?", (s, days))
+    sc = db().query("SELECT * FROM scores WHERE symbol=? AND (? IS NULL OR trade_date <= ?) ORDER BY trade_date DESC LIMIT ?", (s, date, date, days))
     if sc.empty:
-        current = db().query("SELECT trade_date,composite AS score,explanation FROM latest_scores WHERE symbol=?", (s,))
+        current = db().query("SELECT trade_date,composite AS score,explanation FROM latest_scores WHERE symbol=? AND (? IS NULL OR trade_date <= ?)", (s, date, date))
         if not current.empty:
             current["rank"] = 1
             sc = current
     fv = db().query("SELECT factor, value FROM factor_values WHERE symbol=? AND trade_date=?", (s, px["trade_date"].iloc[0]))
     if fv.empty:
-        latest = db().query("SELECT * FROM latest_factors WHERE symbol=?", (s,))
+        latest = db().query("SELECT * FROM latest_factors WHERE symbol=? AND trade_date=?", (s, px["trade_date"].iloc[0]))
+        if latest.empty:
+            latest = db().query("SELECT * FROM historical_factors WHERE symbol=? AND trade_date=?", (s, px["trade_date"].iloc[0]))
         if not latest.empty:
             names = ["mom_20", "rel_mom_20", "sharpe_20", "liq_value_20", "vol_surge_20", "amihud_20", "fnet_5", "fnet_10", "fbuy_days_10", "clv_5", "bp_5"]
             fv = pd.DataFrame({"factor": names, "value": [latest.iloc[0][name] for name in names]})
@@ -213,13 +225,24 @@ def validation():
         result = json.loads(report.read_text(encoding="utf-8"))
         lock_path = ROOT / "config" / "spec_v1_1.lock.json"
         lock = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.is_file() else {}
+        # Keep the locked primary report authoritative, but expose supplementary
+        # outputs only when they were actually persisted by the validation run.
+        # This prevents the frontend from filling missing evidence with guesses.
+        import hashlib
+        supplementary = dict.fromkeys(("quantiles","rank_stability","weight_sensitivity","groups","correlation","bootstrap","nonoverlap"))
+        supplement_path = ROOT / "reports" / "spec_v11_supplementary.json"
+        if supplement_path.is_file():
+            saved = json.loads(supplement_path.read_text(encoding="utf-8"))
+            if saved.get("primary_report_sha256") == hashlib.sha256(report.read_bytes()).hexdigest():
+                supplementary.update({k:saved.get(k) for k in supplementary})
         return dict(spec_version="1.1", lock_tag=result["lock_tag"], data_sha256=result["data_sha256"],
                     run=result.get("run"),
                     evidence=dict(locked_at=lock.get("locked_at"), git_commit=lock.get("git_commit"),
                                   data=lock.get("data"), evaluation=lock.get("evaluation")),
                     ic_summary=[result["primary"]],
                     ic_daily=[{**row, "horizon": row.get("horizon", result["primary"]["horizon"])} for row in result["daily"]],
-                    quantiles=None, rank_stability=None, weight_sensitivity=None)
+                    quantiles=supplementary["quantiles"], rank_stability=supplementary["rank_stability"],
+                    weight_sensitivity=supplementary["weight_sensitivity"], supplementary=supplementary)
     return dict(ic_summary=db().get_summary("ic_summary"), quantiles=db().get_summary("quantiles"), rank_stability=db().get_summary("rank_stability"),
                 weight_sensitivity=db().get_summary("weight_sensitivity"), ic_daily=_rec(db().query("SELECT * FROM ic_daily ORDER BY trade_date")))
 
@@ -236,6 +259,20 @@ def validation_supplementary():
     if data.get("primary_report_sha256") != hashlib.sha256(primary.read_bytes()).hexdigest():
         raise HTTPException(409, "Supplementary output does not match the recorded primary report")
     return dict(status="available", **{key: data.get(key) for key in ("quantiles", "groups", "stability", "sensitivity")})
+
+
+@app.get("/validation/diagnostics")
+def validation_diagnostics():
+    """Separate exploratory outputs; never replace locked primary statistics."""
+    import hashlib
+    path = ROOT / "reports" / "validation_exploratory_diagnostics.json"
+    if not path.is_file():
+        raise HTTPException(404, "Exploratory diagnostics have not been computed")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    primary = ROOT / "reports" / "spec_v11_evaluation.json"
+    if data.get("primary_report_sha256") != hashlib.sha256(primary.read_bytes()).hexdigest():
+        raise HTTPException(409, "Diagnostics refer to a different primary report")
+    return data
 
 
 @app.get("/quality")
@@ -314,3 +351,24 @@ def methodology():
                      "Nghĩa của trường mua/bán (lệnh đặt hay khớp) cần xác minh", "Rổ lấy tại một thời điểm -> sai lệch người sống sót",
                      "IC chồng lấn khi horizon > 1 phiên", "Không phải khuyến nghị đầu tư; không dự báo giá"],
         config=dict(weights=S.get("scoring.weights"), universe=S.get("universe"), factors=S.get("factors")), disclaimer=DISCLAIMER)
+
+
+@app.get("/market-summary")
+def market_summary(date: Optional[str] = None):
+    """SPEC cross-section, always before UI filters or pagination."""
+    from .market_summary import summarize
+    result = rank(date=date, top=2000, include_excluded=True)
+    day = result["date"]
+    dates = db().query("""SELECT trade_date FROM latest_scores
+        UNION SELECT trade_date FROM historical_factors WHERE row_present=1
+        UNION SELECT trade_date FROM scores ORDER BY trade_date DESC""")["trade_date"].tolist()
+    prior = next((d for d in dates if d < day), None)
+    previous = rank(date=prior, top=2000, include_excluded=True)["data"] if prior else None
+    cfg = yaml.safe_load((ROOT / "config" / "spec_v1.yaml").read_text(encoding="utf-8"))
+    return dict(date=day, dates=dates, previous_date=prior, weights=result["weights"],
+                limits=cfg["universe"], disclaimer=DISCLAIMER, **summarize(result["data"], previous))
+
+
+# Audit routes only read prebuilt evidence; they never run evaluations.
+from ..audit.routes import router as audit_router
+app.include_router(audit_router)

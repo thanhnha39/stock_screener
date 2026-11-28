@@ -116,7 +116,7 @@ class Collector:
         return sorted(set(symbols))
 
     # ---------- 1 ma ----------
-    def fetch_symbol(self, symbol: str, d_from: date, d_to: date, mode: str) -> int:
+    def fetch_symbol(self, symbol: str, d_from: date, d_to: date, mode: str, *, missing_only: bool = False) -> int:
         try:
             src, raw = self.chain.call("daily_stock_price", symbol, d_from, d_to, expect_rows=(mode == "backfill"))
         except ProviderError as e:
@@ -131,11 +131,25 @@ class Collector:
             clean, issues = check_daily(pd.DataFrame(rows))
             if len(issues):
                 self.db.insert("quality_log", [dict(ts=ts, **i) for i in issues.to_dict("records")])
+            if missing_only:
+                existing = set(self.db.query(
+                    "SELECT trade_date FROM daily_stock WHERE symbol=? AND source=? AND trade_date BETWEEN ? AND ?",
+                    (symbol, src, d_from.isoformat(), d_to.isoformat()),
+                )["trade_date"].astype(str))
+                clean = clean.loc[~clean["trade_date"].astype(str).isin(existing)]
             self.db.upsert("daily_stock", clean.astype(object).where(clean.notna(), None).to_dict("records"))
             n = len(clean)
         else:
             n = 0
-        self._log(mode, symbol, src, "ok" if n else "empty", n)
+        status = "ok" if n else "empty"
+        detail = ""
+        if mode == "daily" and n:
+            latest = max(clean["trade_date"].astype(str))
+            target = d_to.isoformat()
+            if target not in set(clean["trade_date"].astype(str)):
+                status = "stale"
+                detail = f"target={target}; latest={latest}; historical_rows={n}"
+        self._log(mode, symbol, src, status, n, detail)
         return n
 
     def fetch_index(self, index_id: str, d_from: date, d_to: date, mode: str) -> int:

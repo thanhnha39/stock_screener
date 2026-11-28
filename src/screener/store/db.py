@@ -8,7 +8,7 @@ from typing import Iterable
 import pandas as pd
 
 TABLES = {"raw_responses", "universe", "symbols", "daily_stock", "index_daily", "collection_log", "quality_log",
-          "factor_values", "scores", "ic_daily", "validation_summary", "latest_scores", "latest_factors"}
+          "factor_values", "scores", "ic_daily", "validation_summary", "latest_scores", "latest_factors", "historical_factors"}
 
 
 class Database:
