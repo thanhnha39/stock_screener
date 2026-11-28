@@ -1,0 +1,39 @@
+
+.stock-page .stock-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;align-items:start;gap:16px}
+.stock-page .stock-column{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stock-page .stock-column>.card{grid-area:auto;margin:0;min-width:0}
+.stock-page .stock-price-card .stock-chart{height:260px;min-height:260px;flex:none}
+.stock-page .chart-legend{flex-wrap:wrap;gap:10px}
+.legend-ma20{display:inline-block;width:18px;border-top:2px dashed #f59a32}
+.stock-insight-list{list-style:none;padding:12px 14px;margin:12px 0 0;background:#eaf8f3;border:1px solid #d6efe5;border-radius:12px;font-size:13px;line-height:1.6;color:#25446c}
+.stock-insight-list li{position:relative;padding-left:14px;margin:0 0 8px}.stock-insight-list li:last-child{margin-bottom:0}.stock-insight-list li:before{content:'•';position:absolute;left:0;color:#27885f}
+.factor-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}.factor-title-row h2{margin:0!important;white-space:nowrap}
+.z-reference{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:10px}.z-reference small{font-weight:700}.z-reference>span{padding:4px 7px;border-radius:8px}.z-weak{background:#ffe6ea;color:#bb2941}.z-fair{background:#e6efff;color:#245cb0}.z-strong{background:#d9f6e8;color:#14794e}
+.factor-help{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;font-size:10px;line-height:1;margin-left:4px;cursor:help;vertical-align:middle;color:#3576df}
+.factor-help>span{display:none;position:absolute;bottom:calc(100% + 7px);left:0;width:230px;padding:10px;border-radius:8px;background:#17335d;color:white;font-size:12px;line-height:1.5;font-weight:400;text-align:left;z-index:20;box-shadow:0 5px 16px #17335d33;white-space:normal}
+.factor-help:hover>span,.factor-help:focus>span{display:block}.factor-help:focus{outline:2px solid #438cff;outline-offset:2px}
+.stock-page .factor-card .table-scroll{overflow:visible}.stock-page .grouped-factor-table{min-width:0;table-layout:fixed;width:100%;font-size:12px}
+.stock-page .grouped-factor-table th,.stock-page .grouped-factor-table td{padding:9px 5px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.stock-page .grouped-factor-table .factor-name{min-width:0}.stock-page .factor-name b,.stock-page .factor-name>span{display:block;font-size:12px}.stock-page .factor-group-cell>span{padding:8px 4px;font-size:11px;gap:4px;flex-wrap:wrap}.stock-page .factor-group-cell>b{font-size:11px}.stock-page .factor-percentile{gap:4px;font-size:11px}.stock-page .factor-percentile>i{width:40px;max-width:55%}.stock-page .factor-status{font-size:10px}
+@media(max-width:1250px){.stock-page .stock-grid{grid-template-columns:1fr}.stock-page .grouped-factor-table th,.stock-page .grouped-factor-table td,.stock-page .factor-name b,.stock-page .factor-name>span{font-size:13px}}
+@media(max-width:600px){.stock-page .factor-card .table-scroll{overflow-x:auto}.stock-page .grouped-factor-table{min-width:580px}.stock-page .stock-price-card .stock-chart{height:220px;min-height:220px}.stock-insight-list{font-size:12px}.factor-help>span{width:180px}}
+
+/* A full-width factor table keeps the longer Vietnamese descriptions readable
+   and avoids the empty column beside eleven factor rows. */
+.stock-page .stock-grid{align-items:stretch;margin-bottom:16px}
+.stock-page .stock-column:first-child>.stock-price-card{flex:1}
+.stock-page .stock-price-card .stock-chart{height:auto;min-height:280px;flex:1 1 280px}
+.stock-page>.factor-card{margin-bottom:16px}
+.stock-page .grouped-factor-table th,.stock-page .grouped-factor-table td{padding:9px 10px;font-size:13px}
+.stock-page .factor-name b,.stock-page .factor-name>span{display:inline;font-size:13px}
+.stock-page .factor-group-cell>span{font-size:13px;padding:12px 8px;flex-wrap:nowrap}
+.stock-page .factor-percentile>i{width:100px}
+@media(max-width:1250px){.stock-page .stock-price-card .stock-chart{height:280px;flex:none}}
+
+.stock-page .stock-exclusion-card{border:1px solid #d6e4ff;background:linear-gradient(135deg,#f9fcff,#edf4ff);padding:20px;color:#29476e}
+.stock-exclusion-card h2{display:flex;align-items:center;gap:9px;line-height:1.4;font-size:17px;margin:0 0 12px}.stock-exclusion-card h2 svg{color:#3978dc;flex-shrink:0}
+.exclusion-badge{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0d6;color:#886020;font-size:12px;font-weight:700}
+.exclusion-main{font-size:14px;line-height:1.75;margin:14px 0}
+.exclusion-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.exclusion-facts>div{padding:12px;border-radius:10px;background:#ffffffb3;border:1px solid #dfe9fa}.exclusion-facts dt{font-size:12px;color:#617898;margin-bottom:5px}.exclusion-facts dd{margin:0;font-size:13px;font-weight:600;line-height:1.6}
+.exclusion-explainer{background:#e6effe;border-radius:10px;padding:13px 15px;font-size:13px;line-height:1.7}.exclusion-explainer p{margin:6px 0 0}
+@media(max-width:600px){.exclusion-facts{grid-template-columns:1fr}.stock-page .stock-exclusion-card{padding:16px}}

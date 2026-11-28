@@ -1,2 +1,52 @@
 .sources-header h1{font-size:27px;color:#183974;margin:0 0 5px}.sources-header p{font-size:12px;color:#5c78a2;margin-bottom:18px}.sources-page .card{background:linear-gradient(130deg,#fcfdfff5,#edf3fff0);border:1px solid #dce7ff;border-radius:19px;padding:17px;box-shadow:0 5px 14px #4165a520;margin-bottom:15px;min-width:0}.sources-page h2{font-size:15px;color:#223c77;margin-bottom:15px;display:flex;gap:9px}.sources-page h2 svg{color:#2876ff}.source-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.source-kpis>.card{display:flex;align-items:flex-start;gap:12px;min-height:145px}.source-kpis svg{color:#2976ff;flex-shrink:0}.source-kpis h3{font-size:11px;color:#44618f;margin:0 0 10px}.source-kpis strong{font-size:18px;color:#1d3a72;display:block;line-height:1.4;margin-bottom:8px}.sources-page small{display:block;font-size:10px;color:#7f95b5;line-height:1.6}.source-overview{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.coverage-scroll{overflow-x:auto;padding:10px 0}.coverage-grid{display:grid;min-width:550px;gap:2px;align-items:center}.coverage-grid>small{font-size:8px;text-align:center}.coverage-row{display:contents}.coverage-row>b{font-size:10px;color:#34578b}.coverage-row>span{height:31px;border-radius:2px}.coverage-row>span:focus{outline:2px solid #234c9a}.coverage-legend{display:flex;gap:15px;justify-content:space-between;align-items:center;margin-top:10px}.coverage-legend>span{display:flex;align-items:center;gap:6px;font-size:9px;color:#5477b1}.coverage-legend i{display:inline-block;width:100px;height:8px;background:linear-gradient(90deg,#e7efff,#2371f2);border-radius:9px}.foreign-rate{display:flex;align-items:center;gap:12px;margin:17px 0;font-size:11px}.foreign-rate>b{width:50px;color:#3a5a88}.foreign-rate>span{flex:1;height:15px;background:#e5ebfa;border-radius:12px;overflow:hidden}.foreign-rate i{height:100%;display:block;background:linear-gradient(90deg,#508bff,#a887ef);border-radius:12px}.foreign-rate strong{width:47px;color:#395e9c}.incident-box{display:flex;gap:10px;background:#e7f1ff;border:1px solid #dce7fa;border-radius:12px;padding:12px;margin-top:18px}.incident-box svg{color:#4b7cc6;flex-shrink:0}.incident-box b{font-size:11px;color:#34588a}.source-tables{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.sources-page .table-scroll{min-height:0;max-height:390px;overflow:auto}.sources-page table{white-space:normal}.sources-page th{background:#e5edff;color:#314d7d;font-size:10px;padding:9px}.sources-page td{font-size:10px;padding:10px 7px;border-bottom:1px solid #e5ecf9}.sources-page td small{font-size:9px}.source-chip,.source-status{display:inline-block;padding:4px 6px;background:#e8efff;border-radius:7px;color:#4769a1;font-size:9px}.source-status.recorded{background:#dceeff;color:#2765a8}.source-comparison{display:grid;grid-template-columns:1fr 1.4fr;gap:20px}.source-comparison>div:nth-child(2){border-left:1px solid #d4dff7;padding-left:20px}.source-comparison h3{font-size:13px;color:#3b598d}.source-empty{background:#e9f0fe;border-radius:13px;min-height:110px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8b9fc2;text-align:center}.source-empty p{font-size:11px;margin:8px 0}.sources-page .source-limitations{background:linear-gradient(120deg,#fffaf0,#fff5ea);border-color:#f4d5a7}.source-limitations summary{display:flex;gap:10px;align-items:center;color:#976a34;font-weight:750;font-size:14px;cursor:pointer}.source-limitations ul{padding-left:22px;margin-bottom:0}.source-limitations li{font-size:11px;color:#7e704f;line-height:1.8;margin:7px 0}
 @media(max-width:1100px){.source-kpis{grid-template-columns:repeat(2,1fr)}.source-overview,.source-tables{grid-template-columns:1fr}}@media(max-width:550px){.source-kpis{gap:9px}.source-kpis>.card{display:block;padding:13px;min-height:155px}.source-kpis h3{margin-top:9px}.source-kpis strong{font-size:15px}.source-comparison{grid-template-columns:1fr}.source-comparison>div:nth-child(2){border-left:0;padding-left:0}.sources-page .card{padding:13px}.coverage-legend{display:block}.coverage-legend>span{margin-top:10px}.sources-header h1{font-size:24px}}
+/* Compact source summary cards. */
+.sources-page .source-kpis{gap:11px}
+.sources-page .source-kpis>.card{min-height:100px;padding:13px 15px;gap:10px;border-radius:16px;box-sizing:border-box;margin-bottom:11px}
+.sources-page .source-kpis h3{margin:0 0 6px}
+.sources-page .source-kpis strong{font-size:17px;margin-bottom:5px;line-height:1.3}
+.sources-page .source-kpis svg{width:23px;height:23px}
+.sources-page .source-kpis small{line-height:1.4}
+@media(max-width:550px){.sources-page .source-kpis>.card{min-height:120px;padding:11px}.sources-page .source-kpis h3{margin-top:6px}.sources-page .source-kpis strong{font-size:15px}}
+/* Data provenance dashboard: compact paired panels and collection controls. */
+.sources-page .source-overview{grid-template-columns:1.2fr 1fr;gap:10px}
+.sources-page .card{padding:12px 14px;border-radius:15px;margin-bottom:10px}
+.sources-page h2{font-size:13px;margin:0 0 10px;align-items:center;line-height:1.4}
+.sources-page h2 svg{width:17px;height:17px;flex-shrink:0}
+.sources-page .coverage-card,.sources-page .collection-card{position:relative}
+.sources-page .coverage-card h2{padding-right:165px}
+.source-segments{display:flex;gap:4px;padding:3px;border:1px solid #dce6fa;background:#eaf0ff;border-radius:18px;width:max-content;max-width:100%;flex-wrap:wrap}
+.source-segments button{border:0;border-radius:14px;background:transparent;color:#35518a;padding:4px 10px;font-size:10px;cursor:pointer}
+.source-segments button.active{background:linear-gradient(120deg,#3988ff,#0868f8);color:white;box-shadow:0 2px 5px #327aff30}
+.coverage-controls{position:absolute;right:12px;top:9px}
+.sources-page .coverage-scroll{padding:5px 0;max-height:150px}
+.sources-page .coverage-grid{min-width:430px}
+.sources-page .coverage-grid>small{font-size:8px}
+.sources-page .coverage-row>span{height:22px;border-radius:3px}
+.sources-page .coverage-row>b{font-size:10px}
+.sources-page .coverage-legend{margin-top:7px}
+.sources-page .foreign-rate{margin:9px 0;font-size:11px;gap:9px}
+.sources-page .foreign-rate>span{height:10px}
+.sources-page .incident-box{margin-top:10px;padding:8px 10px;background:#e1f5ea;border-color:#ccebdc}
+.sources-page .incident-box svg{color:#2bb777}
+.sources-page .incident-box small{font-size:9px}
+.sources-page .collection-card h2{padding-right:320px}
+.collection-controls{position:absolute;right:12px;top:9px}
+.sources-page .collection-card>.table-scroll{max-height:180px}
+.sources-page .source-tables{grid-template-columns:1.05fr 1fr;gap:10px;align-items:stretch}
+.sources-page .source-tables>.card{margin-bottom:0}
+.source-right-stack{display:flex;flex-direction:column;min-width:0;gap:10px}
+.sources-page .source-right-stack>.card{margin:0}
+.sources-page .source-tables>.card .table-scroll{max-height:280px}
+.sources-page .source-right-stack .table-scroll{max-height:145px}
+.sources-page th{font-size:10px;padding:6px 7px}
+.sources-page td{font-size:10px;padding:6px 7px}
+.sources-page .source-switch-card .source-comparison{gap:10px;grid-template-columns:1fr 1fr}
+.sources-page .source-switch-card .source-comparison>div:nth-child(2){padding-left:10px}
+.sources-page .source-switch-card .source-empty{min-height:65px;padding:8px;border-radius:9px}
+.sources-page .source-switch-card .source-empty p{font-size:10px;margin:4px 0}
+.sources-page .source-switch-card h3{font-size:11px;margin:0 0 6px}
+.sources-page .source-switch-card .source-empty svg{width:20px;height:20px}
+.sources-page .source-limitations{margin-top:10px}
+@media(max-width:1000px){.sources-page .source-overview,.sources-page .source-tables{grid-template-columns:1fr}.sources-page .collection-card h2{padding-right:0}.collection-controls{position:static;margin:0 0 10px}}
+@media(max-width:550px){.coverage-controls{position:static;margin-bottom:8px}.sources-page .coverage-card h2{padding-right:0}.sources-page .source-switch-card .source-comparison{grid-template-columns:1fr}.sources-page .source-switch-card .source-comparison>div:nth-child(2){border:0;padding-left:0}}

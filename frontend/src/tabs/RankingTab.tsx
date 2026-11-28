@@ -14,11 +14,11 @@ export default function RankingTab(){
  const weights=groups.map(g=>Number(query.get('w_'+g)??.25)), minimum=Number(query.get('min_value')??5e9);
  const [draftMin,setDraftMin]=useState(minimum/1e9),[draftWeights,setDraftWeights]=useState(weights.map(w=>w*100));
  const [label,setLabel]=useState('all'),[excluded,setExcluded]=useState(false),[page,setPage]=useState(1),[size]=useState(10),[sort,setSort]=useState('pct');
- const health=useApi('/health',healthSchema),market=useApi('/market?days=1',marketSchema);
+ const health=useApi('/health',healthSchema),market=useApi('/market?days=1'+(day?'&date='+day:''),marketSchema);
  const param=new URLSearchParams({top:'2000',include_excluded:'true',min_value:String(minimum)});if(day)param.set('date',day);groups.forEach((g,i)=>param.set('w_'+g,String(weights[i])));
  const rank=useApi('/rank?'+param,rankSchema),quotes=useApi('/quotes'+(day?'?date='+day:''),quotesSchema);
  const selected=query.get('symbol')||rank.data?.data.find(r=>r.rank!=null)?.symbol;
- const stock=useApi(selected?'/stock/'+encodeURIComponent(selected)+'?days=100':null,stockSchema);
+ const stock=useApi(selected?'/stock/'+encodeURIComponent(selected)+'?days=100'+(day?'&date='+day:''):null,stockSchema);
  function update(values:Record<string,string>){const p=new URLSearchParams(query);Object.entries(values).forEach(([k,v])=>v?p.set(k,v):p.delete(k));setQuery(p);setPage(1);}
  const custom=minimum!==5e9||weights.some(w=>Math.abs(w-.25)>.00001);
  const eligible=rank.data?.data.filter(r=>r.rank!=null)??[],top=eligible.filter(r=>(r.pct??0)>=80),withForeign=top.filter(r=>r.G_foreign!=null),positive=withForeign.filter(r=>(r.fnet_10??0)>0);
@@ -31,10 +31,10 @@ export default function RankingTab(){
  function exportCsv(){const lines=[disclaimer,['Mã','Sàn','Phân vị','Điểm tổng','GTGD TB 20 phiên','Giá đóng cửa chưa điều chỉnh quyền'].map(csvCell).join(','),...rows.map(r=>[r.symbol,r.exchange,r.pct,r.composite,r.avg_value_20d,priceMap.get(r.symbol)?.close].map(csvCell).join(','))];const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='xep-hang-'+rank.data?.date+'.csv';a.click();URL.revokeObjectURL(url);}
  const ratio=(a:number,b:number)=>b?num(a/b*100,0)+'%':'—';
  return <>
- <header className="hero"><MarketChips data={market.data}/><div className="meta"><span>Dữ liệu đến {dateLabel(health.data?.latest_trade_date)}</span><span>Thu lúc {health.data?.last_collected_at?new Date(health.data.last_collected_at).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'}):'—'}</span><span>Nguồn: {health.data?.sources.map(s=>s.source.toUpperCase()).join(', ')||'—'}</span><span>Dữ liệu cuối phiên</span><span>{health.data?.state==='OK'?'Dữ liệu mới':health.data?.state==='STALE'?'Dữ liệu trễ':'Chưa xác nhận dữ liệu'}</span></div><h1>Sàng lọc & Xếp hạng<br/>Cổ phiếu Định lượng Đa yếu tố</h1><div className="hero-art" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></div></header>
+ <header className="hero"><MarketChips data={market.data}/><div className="meta"><span>Dữ liệu đến {dateLabel(day||health.data?.latest_trade_date)}</span><span>Thu lúc {health.data?.last_collected_at?new Date(health.data.last_collected_at).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'}):'—'}</span><span>Nguồn: {health.data?.sources.map(s=>s.source.toUpperCase()).join(', ')||'—'}</span><span>Dữ liệu cuối phiên</span><span>{health.data?.state==='OK'?'Dữ liệu EOD • Chốt sau phiên':health.data?.state==='STALE'?'Dữ liệu trễ':'Chưa xác nhận dữ liệu'}</span></div><h1>Sàng lọc & Xếp hạng<br/>Cổ phiếu Định lượng Đa yếu tố</h1><div className="hero-art" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></div></header>
  {health.data?.state==='STALE'&&<div className="notice">Dữ liệu trễ — kiểm tra phiên cập nhật trước khi sử dụng.</div>}{day&&day!==health.data?.latest_scored_date&&<div className="notice">Đang xem phiên lịch sử {dateLabel(day)}.</div>}{custom&&<div className="notice">Cấu hình tùy chỉnh, khác kiểm chứng đã khóa.</div>}
  {rank.data&&<div className="score-date">Bảng xếp hạng: phiên {dateLabel(rank.data.date)}</div>}
- {health.data?.latest_trade_date && rank.data && health.data.latest_trade_date!==rank.data.date && <div className="notice">Điểm số chưa cập nhật tới phiên dữ liệu mới nhất. Bảng đang hiển thị phiên {dateLabel(rank.data.date)}.</div>}
+ {!day && health.data?.latest_trade_date && rank.data && health.data.latest_trade_date!==rank.data.date && <div className="notice">Điểm số chưa cập nhật tới phiên dữ liệu mới nhất. Bảng đang hiển thị phiên {dateLabel(rank.data.date)}.</div>}
  <div className="kpis">{[
  ['Quy mô đủ điều kiện',num(rank.data?.n,0),rank.data?['HOSE','HNX','UPCOM'].map(e=>e+' '+eligible.filter(r=>r.exchange===e).length).join(' · '):'Chờ dữ liệu'],
  ['Top 20% có dữ liệu nước ngoài',rank.data?ratio(withForeign.length,top.length):'—',rank.data?`${withForeign.length}/${top.length} mã`:'Chờ dữ liệu'],

@@ -1,0 +1,85 @@
+/* EOD price context and source-grounded quality summary. */
+.stock-page .redesigned-bottom{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:stretch}
+.stock-page .redesigned-bottom>.card{padding:22px 20px;border-radius:24px;background:linear-gradient(130deg,#fffefa,#f5f8fff2);border:1px solid #dfe8ff;box-shadow:0 10px 25px #4166a31c;min-width:0}
+.stock-page .redesigned-bottom h2{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.5px;color:#102c66;margin:0 0 18px;line-height:1.35}
+.bottom-heading-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:14px;background:#eaf1ff;color:#216bff;flex-shrink:0}
+.bottom-heading-icon.plain{background:transparent;width:32px}
+.stock-page .redesigned-bottom h2 svg{width:24px;height:24px}
+.recent-price-scroll{overflow-x:auto;border:1px solid #e7edfb;border-radius:15px;scrollbar-width:thin}
+.stock-page .recent-price-table{border-collapse:separate;border-spacing:0;width:100%;min-width:595px;table-layout:auto;white-space:nowrap}
+.stock-page .recent-price-table th{font-size:12px;font-weight:750;text-align:right;vertical-align:middle;padding:12px 8px;background:#e8eeff;color:#14306b;line-height:1.5;border-bottom:1px solid #e4eafa}
+.stock-page .recent-price-table th small{display:block;font-size:10px;line-height:1.4;font-weight:500;color:#45618e}
+.stock-page .recent-price-table td{font-size:13px;padding:13px 8px;text-align:right;font-variant-numeric:tabular-nums;color:#1b386b;border-bottom:1px solid #e7edfa}
+.stock-page .recent-price-table th:first-child,.stock-page .recent-price-table td:first-child{text-align:left;padding-left:12px}
+.stock-page .recent-price-table td:first-child{font-weight:750}
+.stock-page .recent-price-table tbody tr:last-child td{border-bottom:0}
+.stock-page .recent-price-table tbody tr:nth-child(even){background:#f5f8ff90}
+.stock-page .recent-price-table tbody tr{cursor:default}
+.data-value-pill{display:inline-block;min-width:60px;text-align:center;border-radius:999px;padding:4px 7px;font-weight:750;font-size:12px;line-height:1.4}
+.data-value-pill.is-positive{color:#118b37;background:#ddf8e7}
+.data-value-pill.is-negative{color:#dc263c;background:#ffe6ec}
+.data-value-pill.is-neutral{color:#587099;background:#e9eef9}
+.data-value-pill.is-missing{color:#91a1bc;background:#f0f3f9}
+.recent-price-note{font-size:11px!important;line-height:1.7;color:#7a8daa;margin:14px 2px 0}
+.quality-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.quality-metric{--tile-accent:#2474f5;--tile-icon:#e1efff;display:flex;align-items:flex-start;gap:10px;min-height:111px;padding:15px 12px;border-radius:17px;border:1px solid #e0eaff;background:linear-gradient(125deg,#fbfdff,#edf5ff);box-shadow:0 4px 10px #516a9b09}
+.quality-metric.tone-violet{--tile-accent:#8145ed;--tile-icon:#eee5ff;background:linear-gradient(125deg,#fdfcff,#f2edff);border-color:#e8dfff}
+.quality-metric.tone-orange{--tile-accent:#f77b27;--tile-icon:#fff0e2;background:linear-gradient(125deg,#fffdfa,#fff5f0);border-color:#ffebe1}
+.quality-metric.tone-green{--tile-accent:#168f2e;--tile-icon:#def8e2;background:linear-gradient(125deg,#f9fffb,#ecfaf4);border-color:#ddf4e8}
+.quality-metric-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:37px;height:40px;border-radius:13px;background:var(--tile-icon);color:var(--tile-accent)}
+.quality-metric>div{min-width:0}
+.quality-metric strong{display:block;color:#102d70;font-size:28px;line-height:1.1;letter-spacing:-.6px;font-weight:800;margin:1px 0 9px;font-variant-numeric:tabular-nums}
+.quality-metric.tone-green strong{color:#128528;font-size:22px}
+.quality-metric>div>span{display:block;font-size:12px;line-height:1.55;color:#526f9b}
+.quality-metric small{display:block;font-size:10px;line-height:1.55;color:#7187a6;margin-top:3px}
+.quality-verdict{display:flex;gap:14px;align-items:flex-start;margin-top:15px;padding:16px;border:1px solid #d7f1e7;background:linear-gradient(110deg,#e8faf2,#f1fafc);border-radius:17px}
+.quality-verdict-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:48px;border-radius:14px;background:#d8f7e4;color:#158f3e}
+.quality-verdict p{font-size:12px;line-height:1.8;margin:0;color:#2b4a6c}.quality-verdict b{color:#18584c;font-weight:800}
+.quality-verdict.verdict-review{border-color:#f4dfb9;background:linear-gradient(110deg,#fff8e9,#fffaf4)}
+.quality-verdict.verdict-review .quality-verdict-icon{background:#fff0d3;color:#b8791c}.quality-verdict.verdict-review b{color:#8e6228}
+.quality-verdict.verdict-unknown{border-color:#e0e7f2;background:#f3f6fb}.quality-verdict.verdict-unknown .quality-verdict-icon{background:#e6edf8;color:#6c83a6}.quality-verdict.verdict-unknown b{color:#526b8e}
+@media(min-width:1800px){.stock-page .redesigned-bottom>.card{padding:25px 23px}.stock-page .redesigned-bottom h2{font-size:23px}.stock-page .recent-price-table th{font-size:14px;padding:14px 10px}.stock-page .recent-price-table td{font-size:16px;padding:16px 10px}.data-value-pill{font-size:14px;min-width:74px}.quality-metric{padding:18px 14px;gap:12px;min-height:126px}.quality-metric strong{font-size:32px}.quality-metric>div>span{font-size:14px}.quality-metric small{font-size:11px}.quality-verdict p{font-size:14px}}
+@media(max-width:1450px){.stock-page .redesigned-bottom{grid-template-columns:1fr}.quality-metric{min-height:110px}.stock-page .recent-price-table{min-width:650px}.stock-page .redesigned-bottom h2{font-size:19px}}
+@media(max-width:550px){.stock-page .redesigned-bottom{gap:13px}.stock-page .redesigned-bottom>.card{padding:16px 12px;border-radius:19px}.stock-page .redesigned-bottom h2{font-size:17px;gap:8px;margin-bottom:14px}.bottom-heading-icon{width:34px;height:34px;border-radius:11px}.quality-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quality-metric{padding:12px 9px;gap:7px;border-radius:14px;min-height:126px}.quality-metric-icon{width:29px;height:33px;border-radius:10px}.quality-metric-icon svg{width:20px}.quality-metric strong{font-size:24px}.quality-metric.tone-green strong{font-size:19px}.quality-metric>div>span{font-size:11px}.quality-metric small{font-size:9px}.quality-verdict{padding:13px 11px;gap:9px}.quality-verdict-icon{width:32px;height:37px}.quality-verdict p{font-size:11px}}
+
+/* Slightly denser bottom cards, keeping the existing responsive layout. */
+.stock-page .redesigned-bottom{gap:14px;margin-top:15px}
+.stock-page .redesigned-bottom>.card{padding:17px 16px;border-radius:20px}
+.stock-page .redesigned-bottom h2{font-size:18px;gap:10px;margin-bottom:13px}
+.bottom-heading-icon{width:34px;height:34px;border-radius:11px}
+.stock-page .recent-price-table th{font-size:11px;padding:10px 7px}
+.stock-page .recent-price-table td{font-size:12px;padding:10px 7px}
+.data-value-pill{min-width:54px;padding:3px 6px;font-size:11px}
+.recent-price-note{font-size:10px!important;margin-top:10px}
+.quality-metric-grid{gap:9px}
+.quality-metric{min-height:95px;padding:12px 10px;gap:8px;border-radius:14px}
+.quality-metric-icon{width:31px;height:34px;border-radius:10px}
+.quality-metric-icon svg{width:21px;height:21px}
+.quality-metric strong{font-size:25px;margin-bottom:6px}
+.quality-metric.tone-green strong{font-size:20px}
+.quality-metric>div>span{font-size:11px;line-height:1.45}
+.quality-metric small{font-size:9px;line-height:1.45}
+.quality-verdict{margin-top:11px;padding:12px;gap:10px;border-radius:14px}
+.quality-verdict-icon{width:36px;height:40px;border-radius:11px}
+.quality-verdict p{font-size:11px;line-height:1.65}
+@media(min-width:1800px){
+ .stock-page .redesigned-bottom>.card{padding:19px 18px}
+ .stock-page .redesigned-bottom h2{font-size:20px}
+ .stock-page .recent-price-table th{font-size:12px;padding:11px 8px}
+ .stock-page .recent-price-table td{font-size:14px;padding:12px 8px}
+ .data-value-pill{font-size:12px;min-width:64px}
+ .quality-metric{min-height:105px;padding:13px 11px}
+ .quality-metric strong{font-size:28px}
+ .quality-metric>div>span{font-size:12px}
+ .quality-metric small{font-size:10px}
+ .quality-verdict p{font-size:12px}
+}
+@media(max-width:550px){
+ .stock-page .redesigned-bottom>.card{padding:14px 11px}
+ .stock-page .redesigned-bottom h2{font-size:16px}
+ .quality-metric{min-height:110px;padding:10px 8px;gap:6px}
+ .quality-metric-icon{width:27px;height:30px}
+ .quality-metric strong{font-size:23px}
+ .quality-metric.tone-green strong{font-size:18px}
+ .quality-verdict p{font-size:11px}
+}

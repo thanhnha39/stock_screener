@@ -1,0 +1,52 @@
+.validation-redesign .validation-chart-grid{gap:11px}.validation-redesign .chart-card{padding:12px 13px 7px!important;border-radius:17px!important;background:linear-gradient(125deg,#fcfdfff7,#f1f5fff2);border:1px solid #e1e9ff;box-shadow:0 4px 9px #5474bb21}.validation-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:25px;margin-bottom:4px}.validation-redesign .chart-card .validation-chart-heading h3{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:750;color:#203b76;margin:0;line-height:1.5}.validation-chart-heading h3 svg{color:#3077ff;flex-shrink:0}.validation-chart-badge{display:inline-flex;align-items:center;background:#dff5eb;border:1px solid #d2eedf;color:#3b8069;padding:5px 11px;border-radius:20px;font-size:9px;font-weight:750;line-height:1.4}.validation-redesign .chart-card .validation-chart{height:165px;margin:4px 0 0}.ic-chart-legend{display:flex;align-items:center;gap:12px;font-size:8px;font-weight:550;color:#6580a7;flex-wrap:wrap}.ic-chart-legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}.ic-chart-legend i{display:inline-block;width:16px;border-top:2px solid #347aff;position:relative}.ic-chart-legend span:first-child i:after{content:'';position:absolute;left:6px;top:-4px;width:5px;height:5px;border:1.5px solid #347aff;border-radius:50%;background:white}.ic-chart-legend span:nth-child(2) i{border-color:#eda14e;border-top-style:dashed}.ic-chart-legend span:nth-child(3) i{border-color:#8fa3c4;border-top-style:dashed}.chart-accessible-note{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.validation-redesign .inner-card{border-radius:17px!important;box-shadow:0 4px 9px #5474bb21}.validation-redesign .inner-card h3{font-size:12px;color:#234478}.validation-redesign .inner-card th{background:#dfe9ff;font-size:10px;padding:7px;border-bottom:1px solid #d5e1fa}.validation-redesign .inner-card td{font-size:10px;padding:7px 9px;border-bottom:1px solid #e1e9fb}.validation-redesign .inner-card tr:nth-child(even){background:#edf3ff80}.validation-redesign .reading-guide{padding:14px!important;background:linear-gradient(110deg,#f9fcff,#eaf0ff)}.validation-redesign .reading-grid{gap:20px}.validation-redesign .reading-grid>p{border-left:1px solid #d4dff8;padding-left:14px}.validation-redesign .reading-grid b{font-size:11px;color:#365991}.validation-redesign .reading-grid p{font-size:10px;line-height:1.65}
+@media(max-width:900px){.validation-redesign .chart-card .validation-chart{height:195px}.validation-chart-heading{gap:8px}.ic-chart-legend{gap:9px}}@media(max-width:550px){.validation-redesign .chart-card .validation-chart{height:185px}.validation-chart-badge{font-size:8px}.validation-redesign .chart-card .validation-chart-heading h3{font-size:11px}}
+
+.validation-redesign .chart-card:has(.heatmap) .validation-chart {
+  height: auto;
+  min-height: 190px;
+  margin-top: 12px;
+  padding-bottom: 5px;
+}
+.validation-redesign .heatmap {
+  height: auto;
+  width: 100%;
+  grid-template-columns: minmax(75px, 1.1fr) repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(32px, auto) repeat(4, 37px);
+  gap: 5px;
+  align-items: stretch;
+}
+.validation-redesign .heatmap-labels span {
+  writing-mode: horizontal-tb;
+  transform: none;
+  height: auto;
+  align-self: center;
+  justify-self: stretch;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.validation-redesign .heatmap-row > b {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  white-space: normal;
+  font-size: 10px;
+  line-height: 1.4;
+  padding-right: 4px;
+}
+.validation-redesign .heatmap-row > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  min-width: 0;
+  font-size: 11px;
+  color: #244773;
+}
+@media(max-width:550px) {
+  .validation-redesign .heatmap { grid-template-columns: 65px repeat(4,minmax(0,1fr)); gap: 3px; }
+  .validation-redesign .heatmap-labels span,
+  .validation-redesign .heatmap-row > b { font-size: 8px; }
+  .validation-redesign .heatmap-row > span { font-size: 10px; }
+}

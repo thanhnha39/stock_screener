@@ -1,0 +1,107 @@
+.validation-redesign .validation-header{margin-bottom:10px}.validation-redesign .validation-header h1{font-size:25px;margin-bottom:4px}.validation-redesign .validation-header p{font-size:10px}.validation-redesign .validation-header>span{font-size:9px;padding:7px 10px}
+.validation-redesign .lock-banner{padding:10px 13px;gap:10px;min-height:0;border-radius:15px;margin-bottom:12px}.validation-redesign .lock-title{font-size:11px;gap:7px}.lock-title>svg{box-sizing:content-box;padding:7px;background:#e3eeff;border-radius:50%;width:17px;height:17px}.validation-redesign .lock-facts{gap:7px}.validation-redesign .lock-facts>span,.validation-redesign .lock-facts>strong{padding:5px 8px;font-size:9px;border-radius:8px;line-height:1.5}.validation-redesign .lock-facts>strong{background:linear-gradient(120deg,#ddd4ff,#dfe8ff);color:#6751d4;box-shadow:0 2px 4px #7660c318}.validation-redesign .lock-facts small{font-size:8px}.validation-redesign .lock-note{font-size:8px;padding:7px 8px;max-width:205px;border:1px solid #d9e6ff;line-height:1.5}
+.validation-redesign>.validation-section>.section-title{font-size:12px;margin:8px 0}.validation-redesign .validation-summary{gap:11px;margin:0 0 12px}.validation-redesign .validation-summary>div{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:10px;row-gap:3px;align-content:center;min-height:96px;padding:12px 14px;border-radius:15px;border:1px solid #ffffffbd;background:linear-gradient(120deg,#fcfdff,#e9efff);box-shadow:0 4px 10px #5a7bb51a}.validation-redesign .validation-summary>div:nth-child(2){background:linear-gradient(120deg,#fafffd,#e4f5ee)}.validation-redesign .validation-summary>div:nth-child(3){background:linear-gradient(120deg,#fcfdff,#e5efff)}.validation-redesign .validation-summary>div:nth-child(4){background:linear-gradient(120deg,#fdfaff,#eee5ff)}
+.validation-redesign .validation-summary .kpi-icon{grid-column:1;grid-row:1/4;align-self:start;display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:#dfebff;color:#3577f2;border-radius:50%;margin-top:2px}.validation-redesign .validation-summary>div:nth-child(2) .kpi-icon{background:#d8f1e6;color:#32a282}.validation-redesign .validation-summary>div:nth-child(4) .kpi-icon{background:#e6d9ff;color:#8e54e5}.validation-redesign .validation-summary .kpi-icon svg{width:18px;height:18px}.validation-redesign .validation-summary strong{grid-column:2;grid-row:2;font-size:24px;line-height:1.15;margin:0;letter-spacing:-.6px}.validation-redesign .validation-summary small{grid-column:2;grid-row:1;color:#304c7e;font-size:10px;font-weight:700;line-height:1.4}.validation-redesign .validation-summary em{grid-column:2;grid-row:3;font-size:8px;line-height:1.5;margin:0;color:#738bad}.validation-redesign .validation-summary>div:nth-child(1) strong,.validation-redesign .validation-summary>div:nth-child(2) strong{color:#32866c}
+.validation-redesign .validation-test-grid{padding:13px 15px;gap:16px;border-radius:16px;grid-template-columns:1.4fr 1fr}.validation-test-grid .section-title{font-size:12px;margin:0 0 9px}.validation-redesign .stat-table{border:1px solid #dce6fc;border-radius:10px}.validation-redesign .stat-table>div{padding:7px 11px;font-size:10px;line-height:1.4}.validation-redesign .stat-table b{font-size:12px;font-weight:750;color:#31558c}.validation-redesign .stat-table>div:nth-child(2) b{background:#dcefe7;color:#2e7664;border-radius:10px;padding:1px 7px}.validation-redesign .validation-test-grid .interpretation{padding:11px 13px;border-radius:13px;background:linear-gradient(120deg,#f5f8ff,#e8efff);align-self:stretch}.validation-redesign .validation-test-grid .status-pill{padding:6px 9px;font-size:10px;background:linear-gradient(90deg,#fff1d8,#ffe9d4);color:#a97537}.validation-redesign .validation-test-grid .interpretation p{font-size:10px;line-height:1.6;margin:9px 0 5px}.validation-redesign .validation-test-grid .interpretation small{font-size:9px;line-height:1.5}
+@media(max-width:1000px){.validation-redesign .validation-test-grid{grid-template-columns:1fr}.validation-redesign .lock-note{max-width:none}.validation-redesign .validation-summary{grid-template-columns:1fr 1fr}.validation-redesign .validation-summary>div{min-height:96px}}@media(max-width:550px){.validation-redesign .validation-summary>div{padding:10px;column-gap:7px;grid-template-columns:27px minmax(0,1fr);min-height:115px}.validation-redesign .validation-summary .kpi-icon{width:27px;height:27px}.validation-redesign .validation-summary strong{font-size:21px}.validation-redesign .validation-summary small{font-size:9px}.validation-redesign .validation-summary em{font-size:8px;grid-column:2}.validation-redesign .lock-facts>span{font-size:8px}}
+.validation-redesign .validation-summary>div{min-height:80px;padding:9px 12px;column-gap:8px;border-radius:13px}
+.validation-redesign .validation-summary strong{font-size:22px}
+.validation-redesign .lock-banner{padding:7px 11px;margin-bottom:8px}
+.validation-redesign .validation-test-grid{padding:10px 13px;gap:12px}
+.validation-redesign .stat-table>div{padding:5px 10px}
+.validation-redesign .validation-header{margin-bottom:7px}
+.validation-redesign .quantile-chart-block{min-width:0;display:flex;flex-direction:column;gap:8px}
+.validation-redesign .quantile-chart-block .validation-warning{margin:0;padding:9px 11px;font-size:10px;line-height:1.5;border-radius:12px;display:flex;align-items:flex-start;gap:8px}
+.validation-redesign .quantile-chart-block .validation-warning>svg{flex-shrink:0;margin-top:2px}
+.validation-redesign .chart-card:has(.heatmap){display:flex;flex-direction:column;min-width:0}
+.validation-redesign .chart-card:has(.heatmap) .validation-chart{flex:1;display:flex;align-items:center;justify-content:center;min-height:210px;margin:8px 0;padding:0}
+.validation-redesign .heatmap{max-width:620px;margin:auto;grid-template-rows:minmax(28px,auto) repeat(4,34px)}
+.validation-redesign .sensitivity-card h3{display:flex;align-items:center;gap:8px;margin:0 0 7px}.sensitivity-card h3 svg{color:#347aff}.validation-redesign .sensitivity-card table{width:100%;border-collapse:collapse;table-layout:fixed}.validation-redesign .sensitivity-card th,.validation-redesign .sensitivity-card td{padding:4px 9px;line-height:1.3;font-size:10px;text-align:center}.validation-redesign .sensitivity-card th:first-child{width:48%;text-align:left}.validation-redesign .sensitivity-card td:first-child{text-align:left;padding-left:23px;position:relative}.sensitivity-card td:first-child svg{position:absolute;left:5px;top:50%;transform:translateY(-50%);color:#20ae76}.validation-redesign .sensitivity-card td:last-child{color:#268557;font-weight:700}.validation-redesign .sensitivity-card .sensitivity-baseline{background:#dff5e9;color:#236644;font-weight:750}.validation-redesign .sensitivity-card .sensitivity-baseline td{border-color:#c9ebd9}
+.validation-page.validation-redesign{gap:8px}
+.validation-redesign .validation-section{margin:0 0 7px}
+.validation-redesign>.validation-section>.section-title{margin:4px 0 6px}
+.validation-redesign .validation-header{margin-bottom:5px}
+.validation-redesign .lock-banner{margin-bottom:6px}
+.validation-redesign .validation-summary{margin-bottom:0;gap:9px}
+.validation-redesign .validation-test-grid{margin-top:0;margin-bottom:7px}
+.validation-redesign .stat-table{gap:3px}
+.validation-redesign .validation-chart-grid{row-gap:9px;column-gap:11px;align-items:start}
+.validation-redesign .quantile-chart-block{gap:6px}
+.validation-redesign .quantile-chart-block>.chart-card,
+.validation-redesign .chart-card:has(.heatmap){height:250px;box-sizing:border-box;display:flex;flex-direction:column}
+.validation-redesign .quantile-chart-block>.chart-card>.validation-chart{flex:1;min-height:0;height:auto}
+.validation-redesign .chart-card:has(.heatmap) .validation-chart{flex:1;min-height:0;height:auto;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+.validation-redesign .heatmap{width:100%;max-width:620px;margin:auto;flex-shrink:0;grid-template-rows:28px repeat(4,32px)}
+.validation-redesign .validation-pair{gap:10px}
+.validation-redesign .reading-guide{margin-top:0}
+@media(max-width:600px){.validation-redesign .quantile-chart-block>.chart-card,.validation-redesign .chart-card:has(.heatmap){height:270px}}
+/* Improve card readability while preserving sample KPI values. */
+.validation-redesign .card .lock-title{font-size:12px}
+.validation-redesign .lock-facts>span,.validation-redesign .lock-facts>strong{font-size:10px}
+.validation-redesign .lock-facts small,.validation-redesign .lock-note{font-size:9px}
+.validation-redesign .validation-summary small{font-size:11px}
+.validation-redesign .validation-summary em{font-size:9px}
+.validation-redesign .validation-test-grid .section-title{font-size:13px}
+.validation-redesign .stat-table>div{font-size:11px}
+.validation-redesign .stat-table b{font-size:13px}
+.validation-redesign .validation-test-grid .status-pill{font-size:11px}
+.validation-redesign .validation-test-grid .interpretation p{font-size:11px}
+.validation-redesign .validation-test-grid .interpretation small{font-size:10px}
+.validation-redesign .chart-card .validation-chart-heading h3,.validation-redesign .inner-card h3{font-size:13px}
+.validation-redesign .validation-chart-badge{font-size:10px}
+.validation-redesign .ic-chart-legend{font-size:9px}
+.validation-redesign .validation-chart .recharts-cartesian-axis-tick-value{font-size:11px}
+.validation-redesign .heatmap-labels span,.validation-redesign .heatmap-row>b{font-size:11px}
+.validation-redesign .heatmap-row>span{font-size:12px}
+.validation-redesign .inner-card th,.validation-redesign .inner-card td,
+.validation-redesign .sensitivity-card th,.validation-redesign .sensitivity-card td{font-size:11px}
+.validation-redesign .quantile-chart-block .validation-warning{font-size:11px}
+.validation-redesign .reading-grid b{font-size:12px}
+.validation-redesign .reading-grid p{font-size:11px}
+/* Balanced validation overview: compact header, paired charts and tables. */
+.validation-page.validation-redesign{gap:6px}
+.validation-redesign>.validation-section>.section-title{display:none}
+.validation-redesign .validation-header h1{font-size:24px;margin:0 0 3px}
+.validation-redesign .validation-header p{margin:0}
+.validation-redesign .validation-section{margin-bottom:6px}
+.validation-redesign .lock-banner{padding:6px 10px;margin-bottom:5px;gap:8px}
+.validation-redesign .lock-facts{gap:5px}
+.validation-redesign .lock-facts>span,.validation-redesign .lock-facts>strong{padding:4px 6px}
+.validation-redesign .validation-summary>div{min-height:78px;padding:9px 11px}
+.validation-redesign .validation-test-grid{padding:9px 12px;margin-bottom:6px}
+.validation-redesign .stat-table>div{padding:4px 9px;border-radius:4px}
+.validation-redesign .validation-test-grid .interpretation{padding:8px 11px}
+.validation-redesign .validation-test-grid .interpretation p{margin:5px 0;line-height:1.4}
+.validation-redesign .chart-card{padding:9px 11px 6px!important;border-radius:14px!important}
+.validation-redesign .validation-chart-heading{gap:7px;margin-bottom:3px;min-height:23px}
+.validation-redesign .chart-card .validation-chart{height:138px;margin-top:2px}
+.validation-redesign .validation-chart-grid{gap:8px}
+.validation-redesign .quantile-chart-block>.chart-card,.validation-redesign .chart-card:has(.heatmap){height:200px}
+.validation-redesign .heatmap{max-width:560px;grid-template-rows:24px repeat(4,25px);gap:4px}
+.validation-redesign .heatmap-labels span,.validation-redesign .heatmap-row>b{font-size:10px}
+.validation-redesign .heatmap-row>span{font-size:11px}
+.validation-redesign .quantile-chart-block .validation-warning{padding:7px 9px;font-size:10px;line-height:1.4}
+.validation-redesign .inner-card{padding:10px 12px!important}
+.validation-redesign .inner-card td,.validation-redesign .inner-card th{padding:4px 8px}
+.validation-redesign .validation-pair{align-items:stretch;gap:8px}
+.validation-redesign .validation-pair>.inner-card:last-child table{margin-top:10px}
+.validation-redesign .validation-pair>.inner-card:last-child tbody{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:3px 13px}
+.validation-redesign .validation-pair>.inner-card:last-child tr{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#edf3ff88}
+.validation-redesign .validation-pair>.inner-card:last-child td{border:0;font-size:10px}
+.validation-redesign .validation-pair>.inner-card:last-child td:last-child{font-weight:700;white-space:nowrap}
+.validation-redesign .reading-guide{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;padding:10px 12px!important;align-items:center}
+.validation-redesign .reading-guide .section-title{margin:0;font-size:12px}
+.validation-redesign .reading-guide .validation-number{display:none}
+.validation-redesign .reading-grid{gap:12px}
+.validation-redesign .reading-grid p{font-size:10px;line-height:1.45;padding-left:10px}
+.validation-redesign .reading-grid b{font-size:11px}
+@media(max-width:1100px){.validation-redesign .reading-guide{grid-template-columns:1fr}.validation-redesign .lock-note{max-width:none}.validation-redesign .validation-chart-heading{flex-wrap:wrap}}
+@media(max-width:600px){.validation-redesign .validation-chart-grid{grid-template-columns:1fr}.validation-redesign .quantile-chart-block>.chart-card,.validation-redesign .chart-card:has(.heatmap){height:230px}.validation-redesign .chart-card .validation-chart{height:165px}.validation-redesign .validation-pair>.inner-card:last-child tbody{display:table-row-group}.validation-redesign .validation-pair>.inner-card:last-child tr{display:table-row}.validation-redesign .validation-summary>div{min-height:100px}}
+/* Keep every heatmap row inside its card, including wrapped headings. */
+.validation-redesign .chart-card:has(.heatmap){height:auto;min-height:220px;overflow:visible}
+.validation-redesign .chart-card:has(.heatmap) .validation-chart{height:auto;min-height:144px;flex:1 0 auto;padding:6px 0 9px;box-sizing:border-box}
+.validation-redesign .chart-card:has(.heatmap) .heatmap{height:auto!important;min-height:0;flex:0 0 auto;grid-template-rows:24px repeat(4,25px);margin:auto;align-content:center}
+.validation-redesign .quantile-chart-block>.chart-card{height:220px}
+@media(max-width:600px){.validation-redesign .chart-card:has(.heatmap){min-height:235px}.validation-redesign .quantile-chart-block>.chart-card{height:235px}}
+.validation-redesign .validation-test-grid .validation-number{display:none}
+.validation-redesign .validation-test-grid .stat-table b{font-size:12px;font-weight:650;line-height:1.35}

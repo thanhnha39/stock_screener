@@ -1,0 +1,113 @@
+/* Compact navigation with locally bundled artwork based on the supplied reference. */
+.shell {
+  width: 100%;
+  padding: 16px;
+  gap: 16px;
+}
+.nav {
+  position: sticky;
+  top: 16px;
+  width: 190px;
+  flex: 0 0 190px;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  min-height: 0;
+  padding: 22px 12px 16px;
+  border-radius: 20px;
+  border: 0;
+  background: #deedff url('/images/sidebar-background.svg') center / 100% 100% no-repeat;
+  color: #244779;
+  box-shadow: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a2bce0 transparent;
+}
+.nav .brand {
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 14px;
+  letter-spacing: -.4px;
+  margin-bottom: 28px;
+  color: #204e86;
+}
+.nav .brand small { color: #6585aa; font-size: 10px; letter-spacing: .2px; }
+.nav .brand-icon {
+  display: inline-flex;
+  padding: 8px;
+  border-radius: 12px;
+  color: #2869b7;
+  background: rgba(255, 255, 255, .65);
+  border-color: rgba(255, 255, 255, .9);
+  box-shadow: 0 3px 9px rgba(71, 124, 192, .08);
+}
+.nav .brand-icon svg { width: 20px; height: 20px; }
+.nav nav { gap: 7px; flex-shrink: 0; }
+.nav nav a {
+  min-height: 43px;
+  gap: 9px;
+  padding: 10px 9px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #355780;
+  border: 1px solid transparent;
+  border-radius: 11px;
+}
+.nav nav a svg { flex-shrink: 0; width: 17px; height: 17px; }
+.nav nav a:hover { background: rgba(255, 255, 255, .55); color: #1f5fa9; }
+.nav nav a.active,
+.nav nav a.active:hover {
+  color: #fff;
+  background: linear-gradient(115deg, #3d88eb, #2764cb);
+  border-color: rgba(255, 255, 255, .5);
+  box-shadow: 0 5px 12px rgba(39, 100, 203, .19);
+}
+.nav .nav-art { display: none; }
+.nav .nav-caption {
+  display: block;
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 40px 3px 4px;
+  color: #355d8d;
+  font-size: 10px;
+  line-height: 1.7;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, .9);
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .nav { width: 176px; flex-basis: 176px; padding-inline: 10px; }
+  .nav .brand { font-size: 13px; gap: 6px; }
+  .nav nav a { font-size: 10px; gap: 7px; }
+}
+@media (max-width: 850px) {
+  .shell { padding: 12px; }
+  .nav {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 14px;
+    margin-bottom: 14px;
+    border-radius: 17px;
+    background-size: 100% 100%;
+    overflow: visible;
+  }
+  .nav .brand { margin-bottom: 12px; }
+  .nav nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .nav nav a { padding: 8px; min-height: 40px; font-size: 10px; }
+  .nav .nav-caption { display: none; }
+}
+@media (max-width: 550px) {
+  .shell { padding: 10px; }
+  .nav nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav nav a { font-size: 10px; gap: 7px; }
+}
+/* Uppercase and tighter primary navigation labels. */
+.nav nav{gap:4px}
+.nav nav a{text-transform:uppercase;min-height:39px;padding:8px 9px;line-height:1.35;letter-spacing:0}
+.nav .brand{margin-bottom:22px}
+@media(max-width:850px){.nav nav{gap:4px}.nav nav a{min-height:38px;padding:7px}.nav .brand{margin-bottom:10px}}
+/* Give uppercase navigation labels more horizontal room. */
+@media(min-width:851px){.nav{width:220px;flex-basis:220px}}
+@media(min-width:851px) and (max-width:1100px){.nav{width:205px;flex-basis:205px}}

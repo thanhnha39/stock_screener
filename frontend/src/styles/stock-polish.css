@@ -1,0 +1,129 @@
+.stock-page .stock-toolbar{border-radius:19px;padding:11px 15px;gap:17px;background:linear-gradient(110deg,#f8fbffec,#edf2ffed);box-shadow:0 5px 13px #3464bd20,inset 0 1px 1px #fff}
+.stock-toolbar form{border:1px solid #dbe4ff;border-radius:12px;box-shadow:0 3px 8px #3c6ac31a;padding:5px 10px;background:#fff}
+.stock-toolbar form svg{color:#5488e5}.stock-toolbar input{font-size:15px;width:110px;padding:4px;color:#163261}.stock-toolbar form button{font-size:10px;padding:5px 7px;background:#f4f7ff}
+.stock-toolbar .stock-exchange{padding:11px 18px;border:1px solid #e1e7ff;background:#fff;border-radius:12px;box-shadow:0 3px 8px #4368b31b;font-size:12px}
+.stock-toolbar>div{position:relative;padding-left:34px}.stock-toolbar>div:before{content:'◎';display:flex;align-items:center;justify-content:center;position:absolute;left:0;top:0;width:28px;height:30px;background:#fff;border-radius:10px;color:#2871ff;font-size:22px;box-shadow:0 2px 5px #5a7cbd15}.stock-toolbar>div small{color:#315080;font-size:10px}.stock-toolbar>div b{font-size:18px;color:#142f61}.stock-toolbar .rank-label{background:linear-gradient(100deg,#def7ef,#c6f1e6);color:#246a60;border-radius:20px;padding:10px 15px;font-weight:750;max-width:170px}.stock-toolbar>button{background:#fff;border:1px solid #dae4ff;box-shadow:0 3px 7px #436ac328;border-radius:12px;padding:10px 15px;font-weight:700}.stock-asof{font-size:9px}
+.stock-page .stock-grid{gap:15px}.stock-page .stock-column>.card{border-radius:22px;background:linear-gradient(125deg,#fcfdfff5,#f0f5fff0);border:1px solid #e4ecff;box-shadow:0 5px 16px #4164a617;padding:18px 20px}.stock-page .section-heading h2{font-size:16px}.stock-page .section-heading .segments{height:31px;border-radius:22px;background:#e3ebff;padding:2px;gap:0}.stock-page .section-heading .segments button{border:0;box-shadow:none;background:transparent;font-size:11px;padding:5px 15px;border-radius:20px;white-space:nowrap}.stock-page .section-heading .segments button.active{color:#fff;background:linear-gradient(#5895ff,#2773ff);box-shadow:0 2px 5px #2d6aff36}.stock-page .detail-price{font-size:34px;font-weight:800;letter-spacing:-.8px;color:#244d85}.stock-page .price-context{color:#2d4975;font-size:12px;margin:8px 0 17px}.stock-page .stock-chart{height:230px;margin:0 -5px 13px}.stock-page .group-summary{grid-template-columns:1fr 145px;gap:20px}.stock-page .detail-group{margin:15px 0;font-size:12px;gap:12px}.stock-page .detail-group>span{width:112px;color:#334c74;font-weight:550}.stock-page .detail-group>div{height:15px;background:#edf1fb}.stock-page .detail-group i{box-shadow:inset 0 1px 1px #ffffff60}.stock-page .detail-group b{font-size:12px;color:#355c93}.stock-page .composite-box{background:linear-gradient(125deg,#e8f0ff,#dce8ff);padding:23px 12px;border-radius:15px;border:1px solid #e6eeff}.stock-page .composite-box small{color:#294779;font-weight:650;font-size:11px}.stock-page .composite-box strong{font-size:32px;font-weight:800}.stock-page .detail-explanation{background:linear-gradient(110deg,#e2f6f1,#e9f8f4);border:1px solid #dcf3ea;padding:17px 19px;border-radius:15px;font-size:13px;line-height:1.7;color:#2d5570;margin-top:18px}.stock-page .foreign-chart{height:145px}
+@media(max-width:1200px){.stock-toolbar{gap:12px}.stock-toolbar>button{padding:9px}.stock-page .group-summary{grid-template-columns:1fr 125px}}
+@media(max-width:550px){.stock-page .stock-column>.card{padding:15px 12px}.stock-toolbar input{width:85px}.stock-toolbar .stock-exchange{padding:9px 12px}.stock-page .group-summary{grid-template-columns:1fr}.stock-page .detail-price{font-size:29px}.stock-page .detail-explanation{font-size:12px;padding:13px}.stock-page .section-heading .segments button{padding:5px 10px}.stock-page .stock-chart{height:210px}}
+
+.stock-page .stock-toolbar{min-height:64px;gap:15px;margin-bottom:15px}
+.stock-toolbar form{gap:7px}
+.stock-toolbar form>button[type=button]{padding:4px;border:0;background:transparent;color:#91a1bb}
+.stock-toolbar .stock-exchange{display:inline-flex;align-items:center;gap:9px;padding:10px 15px}
+.stock-rank,.stock-percentile{display:flex;align-items:center;gap:8px;padding-left:4px;color:#2877ef}
+.stock-rank>span,.stock-percentile>span{display:flex;flex-direction:column;gap:2px}
+.stock-rank small,.stock-percentile small{font-size:10px;color:#38557f}
+.stock-rank b,.stock-percentile b{font-size:16px;line-height:1;color:#182f5a}
+.stock-toolbar .stock-asof{white-space:nowrap}
+.stock-toolbar .compare-button{display:inline-flex;align-items:center;gap:7px;margin-left:auto;white-space:nowrap}
+.stock-page .stock-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"chart explanation" "chart flow";grid-template-rows:auto auto;gap:16px 18px}
+.stock-page .stock-column{display:contents}
+.stock-page .stock-price-card{grid-area:chart;display:flex;flex-direction:column;min-width:0}
+.stock-page .stock-price-card .stock-chart{height:auto;min-height:230px;flex:1 1 230px}
+.stock-page .stock-explanation-card{grid-area:explanation}
+.stock-page .stock-flow-card{grid-area:flow}
+.stock-page .comparison-card{grid-column:1/-1}
+.stock-page .stock-column>.card{box-shadow:0 6px 18px #496cb51a,inset 0 1px 0 #fff}
+.stock-page .stock-column h2{color:#152f5d;font-size:16px}
+.stock-page .stock-column h2 svg{width:20px;height:20px;flex-shrink:0}
+.stock-page .price-heading{display:flex;align-items:center;gap:12px}
+.stock-page .detail-price{color:#11804f}
+.daily-change{display:inline-flex;align-items:center;padding:7px 12px;border-radius:20px;background:#d9f6e9;font-size:12px;font-weight:750}
+.daily-change.positive{color:#15945f}
+.daily-change.negative{color:#d55368;background:#ffe8eb}
+.stock-page .price-context:empty{display:none}
+.stock-page .stock-chart{height:230px}
+.stock-page .chart-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#617493;font-size:10px}
+.stock-page .chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.stock-page .chart-legend i{display:inline-block;width:11px;height:3px;border-radius:4px}
+.stock-page .chart-legend .legend-price{background:#2878ff}
+.stock-page .chart-legend .legend-volume{height:9px;width:9px;border-radius:50%;background:#43c797}
+.stock-page .chart-legend small{margin-left:auto}
+.stock-page .detail-group>span{display:flex;align-items:center;gap:7px}
+.stock-page .detail-group>span>i{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;margin:0}
+.stock-page .detail-group>div i{height:100%}
+.stock-page .composite-box{min-width:145px}
+.stock-page .composite-box strong{color:#11804f}
+.stock-page .detail-explanation{margin-bottom:0}
+.stock-page .factor-table td:first-child{min-width:145px}
+.stock-page .factor-table td small{margin-left:0}
+.stock-page .quality-cards{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+@media(max-width:1100px){.stock-page .stock-toolbar{gap:10px}.stock-toolbar .stock-asof{order:10}.stock-toolbar .compare-button{margin-left:0}.stock-page .stock-grid{grid-template-columns:1fr;grid-template-areas:none;grid-template-rows:none}.stock-page .stock-price-card,.stock-page .stock-explanation-card,.stock-page .stock-flow-card,.stock-page .comparison-card{grid-area:auto}.stock-page .comparison-card{grid-column:auto}}
+@media(max-width:550px){.stock-page .stock-toolbar{padding:10px;gap:9px}.stock-toolbar .stock-rank,.stock-toolbar .stock-percentile{padding-left:0}.stock-page .stock-toolbar .compare-button{margin-left:0}.stock-page .chart-legend small{margin-left:0}.stock-page .foreign-chart{height:165px}}
+
+.stock-page .factor-card{margin-top:15px}
+.stock-page .factor-card .table-scroll{overflow-x:auto}
+.grouped-factor-table{width:100%;min-width:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.grouped-factor-table thead th{padding:8px 8px;background:#e6edff;color:#203a68;font-size:11px;font-weight:750;text-align:center}
+.grouped-factor-table thead th:first-child{border-radius:11px 0 0 11px;text-align:left;padding-left:18px}
+.grouped-factor-table thead th:last-child{border-radius:0 11px 11px 0}
+.grouped-factor-table tbody td{padding:7px 8px;border-bottom:1px solid #e8eef9;font-size:11px}
+.grouped-factor-table .factor-group-cell{width:145px;min-width:145px;padding:8px;vertical-align:middle;border-bottom:1px solid #e8eef9}
+.factor-group-cell>span{display:flex;align-items:center;gap:7px;min-height:48px;padding:9px;border-radius:14px;font-size:12px;font-weight:750}
+.factor-group-cell>span svg{flex:none}
+.factor-group-cell>b{display:block;padding:4px 11px 0;color:#51698e;font-size:11px}
+.factor-group-momentum>span{background:linear-gradient(130deg,#e7f1ff,#dceaff)}
+.factor-group-liquidity>span{background:linear-gradient(130deg,#e3f8f0,#d6f2e7)}
+.factor-group-foreign>span{background:linear-gradient(130deg,#f1eaff,#e9e0ff)}
+.factor-group-supply_demand>span{background:linear-gradient(130deg,#fff1e5,#ffe9d9)}
+.grouped-factor-table .factor-name{min-width:230px;color:#536987;white-space:nowrap}
+.factor-name>b{color:#1c355f;font-size:11px}
+.factor-name>span{margin-left:5px}
+.grouped-factor-table td.factor-positive{color:#15945f;font-weight:750}
+.grouped-factor-table td.factor-negative{color:#e45c61;font-weight:750}
+.factor-percentile{display:flex;align-items:center;gap:9px;color:#35527f;font-weight:700}
+.factor-percentile>i{display:block;width:75px;height:12px;overflow:hidden;border-radius:5px;background:#e7edf8}
+.factor-percentile>i>b{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#9a75f2,#8054e9)}
+.factor-status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:10px;font-weight:650}
+.factor-status.valid{color:#486480}
+.factor-status.valid:before{content:'✓';display:inline-grid;width:14px;height:14px;place-items:center;border-radius:50%;background:#20b879;color:white;font-size:10px;font-weight:800}
+.factor-status.incomplete{color:#6883a7}
+.factor-status.incomplete:before{content:'i';display:inline-grid;width:14px;height:14px;place-items:center;border:1px solid #5b9cff;border-radius:50%;color:#347ee8;font-size:10px;font-weight:800}
+.detail-bottom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+@media(max-width:1100px){.detail-bottom-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.factor-group-cell>span{gap:4px;padding:7px;font-size:10px}.factor-group-cell>span svg{width:14px;height:14px}.factor-name{white-space:normal!important}.factor-name>span{display:block;margin-left:0}.grouped-factor-table tbody td{padding:7px 4px;font-size:9px}.grouped-factor-table .factor-status{font-size:8px}.factor-percentile>i{width:38px;height:8px}}
+
+/* Align factor labels and numbers with their own column headers. */
+.stock-page .grouped-factor-table { min-width: 880px; }
+.stock-page .grouped-factor-table thead th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.stock-page .grouped-factor-table thead th:first-child { padding-left: 14px; }
+.stock-page .grouped-factor-table tbody td {
+  padding: 11px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  vertical-align: middle;
+}
+.stock-page .grouped-factor-table .factor-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stock-page .grouped-factor-table .factor-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.stock-page .grouped-factor-table .factor-name > b { font-size: 14px; }
+.stock-page .grouped-factor-table .factor-group-cell { padding: 10px 8px; }
+.stock-page .grouped-factor-table .factor-group-cell > span { font-size: 14px; }
+.stock-page .grouped-factor-table .factor-group-cell > b { font-size: 12px; }
+.stock-page .grouped-factor-table .factor-percentile { font-size: 14px; }
+.stock-page .grouped-factor-table .factor-percentile-heading { text-align: left; }
+.stock-page .grouped-factor-table .factor-status-heading,
+.stock-page .grouped-factor-table .factor-status-cell { text-align: center; }
+.stock-page .grouped-factor-table .factor-status { font-size: 12px; white-space: nowrap; }
+.stock-page .grouped-factor-table td.factor-negative { color: #d83249; font-weight: 750; }
+.stock-page .grouped-factor-table td.factor-positive { color: #149865; font-weight: 750; }
+@media (max-width: 700px) {
+  .stock-page .grouped-factor-table { min-width: 840px; }
+  .stock-page .grouped-factor-table thead th { font-size: 13px; padding: 10px 12px; }
+  .stock-page .grouped-factor-table tbody td { font-size: 13px; padding: 10px 12px; }
+  .stock-page .grouped-factor-table .factor-name > b { font-size: 13px; }
+}
