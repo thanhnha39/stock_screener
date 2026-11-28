@@ -30,8 +30,10 @@ def plan():
   if front_cases:c.execute("DELETE FROM test_cases WHERE run_id=? AND group_name='Frontend'",(front_cases[0]['run_id'],))
   for row in data['cases']+front_cases:
    cols=list(row);c.execute(f"INSERT INTO test_cases({','.join(cols)}) VALUES({','.join('?' for _ in cols)})",tuple(row[k] for k in cols))
- lines=['# Kế hoạch & kết quả kiểm thử','',f"Lần chạy: `{data['run_id']}`. ID TC-* là ca cũ được đăng ký tự động theo nodeid; FI-* có khai báo tường minh.",'','| ID | Nhóm | Mục tiêu | Kỳ vọng | Trạng thái | nodeid |','|---|---|---|---|---|---|']
- for r in data['cases']+front_cases:lines.append('| '+' | '.join(str(r.get(k,'')).replace('|','/').replace('\n',' ') for k in ('tc_id','group_name','title','expected','status','nodeid'))+' |')
+ lines=['# Kế hoạch & kết quả kiểm thử','',f"Lần chạy: `{data['run_id']}`. ID TC-* là ca cũ được đăng ký tự động theo nodeid; FI-* có khai báo tường minh.",'','| ID | Nhóm | Mục tiêu | Đầu vào | Kỳ vọng | Trạng thái | nodeid |','|---|---|---|---|---|---|---|']
+ for r in data['cases']+front_cases:
+  source={**r,'inputs':'Fixtures and explicit assertions at nodeid; no live account data'}
+  lines.append('| '+' | '.join(str(source.get(k,'')).replace('|','/').replace('\n',' ') for k in ('tc_id','group_name','title','inputs','expected','status','nodeid'))+' |')
  (ROOT/'docs/test_plan.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 def main():
