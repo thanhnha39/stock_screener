@@ -34,6 +34,9 @@ def main() -> None:
             indices[exchange] = rows.set_index("trade_date")["index_value"] if not rows.empty else None
         factors = compute_spec_factors(panel, indices, calendar, spec)
         scores = score_spec_all(factors, spec)
+        from screener.store.history import store_factor_history
+        stored = store_factor_history(db, factors)
+        print(f"Stored {stored:,} historical factor rows.")
         latest_date = panel["trade_date"].max()
         latest = scores[scores["trade_date"].eq(latest_date)]
         stock_count = panel[panel["trade_date"].eq(latest_date)]["symbol"].nunique()

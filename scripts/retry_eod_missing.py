@@ -35,7 +35,8 @@ def main(target: str | None = None) -> None:
                   for symbol in tqdm(missing, desc="Retry EOD missing", unit="ma")}
         for index_id in ("VNINDEX", "HNXINDEX", "UPCOMINDEX"):
             collector.fetch_index(index_id, target_date, target_date, "daily")
-        recovered = sum(value > 0 for value in result.values())
+        have_after = set(db.query("SELECT DISTINCT symbol FROM daily_stock WHERE trade_date=? AND source IN ('ssi','neo')", (target_date.isoformat(),))["symbol"].tolist())
+        recovered = len(have_after.intersection(missing))
         logging.info("Retry EOD %s: missing=%d recovered=%d", target_date, len(missing), recovered)
         today_rows = int(db.query("SELECT COUNT(*) AS n FROM daily_stock WHERE source='ssi' AND trade_date=?", (target_date.isoformat(),)).iloc[0, 0])
         if target_date == now_vn().date() and today_rows >= 500:

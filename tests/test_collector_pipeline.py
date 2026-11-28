@@ -59,6 +59,42 @@ def test_daily_update_uses_recovery_overlap_window():
     assert provider.calls[0][0] == date(2023, 12, 31)
 
 
+def test_daily_history_without_target_is_stale_but_still_saved():
+    class DelayedProvider(P):
+        def daily_stock_price(self, s, a, b):
+            return [mkrow(s, date(2024, 1, 9))]
+    db = Database(":memory:")
+    c = Collector(db, ProviderChain([DelayedProvider("ssi")]))
+    assert c.fetch_symbol("AAA", date(2024, 1, 8), date(2024, 1, 10), "daily") == 1
+    row = db.query("SELECT status,detail FROM collection_log").iloc[-1]
+    assert row["status"] == "stale"
+    assert "target=2024-01-10" in row["detail"]
+    assert "latest=2024-01-09" in row["detail"]
+    assert len(db.query("SELECT * FROM daily_stock")) == 1
+
+
+def test_daily_target_is_ok_even_when_response_is_unsorted():
+    class UnsortedProvider(P):
+        def daily_stock_price(self, s, a, b):
+            return [mkrow(s, b), mkrow(s, a)]
+    db = Database(":memory:")
+    Collector(db, ProviderChain([UnsortedProvider("ssi")])).fetch_symbol(
+        "AAA", date(2024, 1, 8), date(2024, 1, 10), "daily"
+    )
+    assert db.query("SELECT status FROM collection_log").iloc[-1, 0] == "ok"
+
+
+def test_repair_only_inserts_missing_dates_and_preserves_existing_price():
+    db = Database(":memory:")
+    db.upsert("daily_stock", [dict(symbol="AAA", trade_date="2024-01-08", source="ssi", close=12345.0)])
+    c = Collector(db, ProviderChain([P("ssi")]))
+    n = c.fetch_symbol("AAA", date(2024, 1, 8), date(2024, 1, 10), "repair", missing_only=True)
+    assert n == 2
+    assert db.query("SELECT close FROM daily_stock WHERE trade_date='2024-01-08'").iloc[0, 0] == 12345.0
+    assert len(db.query("SELECT * FROM daily_stock")) == 3
+    assert c.fetch_symbol("AAA", date(2024, 1, 8), date(2024, 1, 10), "repair", missing_only=True) == 0
+
+
 def test_failover_recorded_in_source_and_log():
     db = Database(":memory:")
     c = Collector(db, ProviderChain([P("ssi", fail=True), P("neo")]))

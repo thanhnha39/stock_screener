@@ -127,7 +127,11 @@ def ingest_today_eod(force: bool = False, limit: int | None = None) -> dict[str,
             logging.info("Published daily scores for %s with %d stock rows", now.date(), today_rows)
         elif limit is None:
             logging.warning("Scores not published: only %d stock rows for %s", today_rows, now.date())
-        print(f"EOD hoàn tất: {ok} mã có dữ liệu, {empty} mã rỗng/lỗi, {total_rows:,} dòng cập nhật.")
+        fresh = set(db.query("SELECT DISTINCT symbol FROM daily_stock WHERE trade_date=? AND source IN ('ssi','neo')", (now.date().isoformat(),))["symbol"])
+        target_count = len(fresh.intersection(symbols))
+        historical_only = sum(value > 0 and symbol not in fresh for symbol, value in result.items() if not symbol.startswith("index:"))
+        logging.info("EOD target coverage %s: present=%d/%d historical_only=%d empty_or_failed=%d", now.date(), target_count, len(symbols), historical_only, empty)
+        print(f"EOD {now.date()}: target={target_count}/{len(symbols)}; historical_only={historical_only}; empty_or_failed={empty}; processed_rows={total_rows:,}")
         return result
     except Exception:
         logging.exception("EOD that bai")

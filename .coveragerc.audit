@@ -1,0 +1,7 @@
+[run]
+source = src/screener, scripts
+[report]
+show_missing = True
+include =
+    src/screener/*
+    scripts/lock_spec.py
