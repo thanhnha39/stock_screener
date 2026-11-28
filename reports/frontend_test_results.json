@@ -1,0 +1,217 @@
+{
+  "run_id": "frontend-verify-6fe1a628eff548599984a178ce1fa558",
+  "generated_at": "2026-11-28T19:46:58.124205+07:00",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "tc_id": "FE-001",
+      "group_name": "Frontend",
+      "title": "audit evidence states shows loading",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/auditEvidence.test.tsx",
+      "status": "PASSED",
+      "duration_s": 0.009706199999999854
+    },
+    {
+      "tc_id": "FE-002",
+      "group_name": "Frontend",
+      "title": "audit evidence states shows error",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/auditEvidence.test.tsx",
+      "status": "PASSED",
+      "duration_s": 0.00138779999999997
+    },
+    {
+      "tc_id": "FE-003",
+      "group_name": "Frontend",
+      "title": "audit evidence states shows empty",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/auditEvidence.test.tsx",
+      "status": "PASSED",
+      "duration_s": 0.0007408000000000357
+    },
+    {
+      "tc_id": "FE-004",
+      "group_name": "Frontend",
+      "title": "audit evidence states shows data",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/auditEvidence.test.tsx",
+      "status": "PASSED",
+      "duration_s": 0.0018178000000000339
+    },
+    {
+      "tc_id": "FE-005",
+      "group_name": "Frontend",
+      "title": "audit evidence states keeps fault fixtures separate from real events",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/auditEvidence.test.tsx",
+      "status": "PASSED",
+      "duration_s": 0.009382100000000037
+    },
+    {
+      "tc_id": "FE-006",
+      "group_name": "Frontend",
+      "title": "audit evidence states highlights FAIL with icon and text",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/auditEvidence.test.tsx",
+      "status": "PASSED",
+      "duration_s": 0.0028890000000001237
+    },
+    {
+      "tc_id": "FE-007",
+      "group_name": "Frontend",
+      "title": "GET API client requires API URL",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/client.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.006197799999999916
+    },
+    {
+      "tc_id": "FE-008",
+      "group_name": "Frontend",
+      "title": "GET API client validates response structure",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/client.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.023007299999999987
+    },
+    {
+      "tc_id": "FE-009",
+      "group_name": "Frontend",
+      "title": "GET API client retries server failures twice",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/client.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.0026748999999999796
+    },
+    {
+      "tc_id": "FE-010",
+      "group_name": "Frontend",
+      "title": "GET API client does not retry client failures",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/client.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.0012420999999999368
+    },
+    {
+      "tc_id": "FE-011",
+      "group_name": "Frontend",
+      "title": "Vietnamese formatting preserves missing values",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/format.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.0061937000000000355
+    },
+    {
+      "tc_id": "FE-012",
+      "group_name": "Frontend",
+      "title": "Vietnamese formatting formats positive and negative values",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/format.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.06371080000000007
+    },
+    {
+      "tc_id": "FE-013",
+      "group_name": "Frontend",
+      "title": "Vietnamese formatting formats ISO dates in Vietnam",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/format.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.014828999999999952
+    },
+    {
+      "tc_id": "FE-014",
+      "group_name": "Frontend",
+      "title": "Vietnamese formatting escapes CSV and spreadsheet formulas",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/format.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.0008165999999998803
+    },
+    {
+      "tc_id": "FE-015",
+      "group_name": "Frontend",
+      "title": "calculates signed Pearson correlation and ignores paired nulls",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/marketStats.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.0067157999999999446
+    },
+    {
+      "tc_id": "FE-016",
+      "group_name": "Frontend",
+      "title": "does not invent correlations for small or constant samples",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/marketStats.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.001003099999999904
+    },
+    {
+      "tc_id": "FE-017",
+      "group_name": "Frontend",
+      "title": "trailing MA20 uses preceding observations even when the chart shows only the last 20",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/stockInsights.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.014262500000000046
+    },
+    {
+      "tc_id": "FE-018",
+      "group_name": "Frontend",
+      "title": "trailing MA20 does not invent missing closes or average a partial window",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/stockInsights.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.002986099999999965
+    },
+    {
+      "tc_id": "FE-019",
+      "group_name": "Frontend",
+      "title": "EOD detail metrics uses reference price before previous close",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/stockQuality.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.005211099999999988
+    },
+    {
+      "tc_id": "FE-020",
+      "group_name": "Frontend",
+      "title": "EOD detail metrics falls back only to the preceding close and leaves unknown changes missing",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/stockQuality.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.0016240000000000236
+    },
+    {
+      "tc_id": "FE-021",
+      "group_name": "Frontend",
+      "title": "EOD detail metrics preserves negative foreign flow and does not replace missing flow with zero",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/stockQuality.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.002703600000000051
+    },
+    {
+      "tc_id": "FE-022",
+      "group_name": "Frontend",
+      "title": "EOD detail metrics distinguishes unknown observations from zero-volume and locked sessions",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/stockQuality.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.005511299999999892
+    },
+    {
+      "tc_id": "FE-023",
+      "group_name": "Frontend",
+      "title": "EOD detail metrics limits checks to the last twenty available sessions",
+      "expected": "Assertions pass",
+      "nodeid": "C:/Users/THANH NHA/Documents/stock-screener/stock-screener/frontend/src/__tests__/stockQuality.test.ts",
+      "status": "PASSED",
+      "duration_s": 0.0022990999999999533
+    }
+  ]
+}

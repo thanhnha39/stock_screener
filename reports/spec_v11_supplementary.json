@@ -1,0 +1,31 @@
+{
+  "primary_report_sha256": "60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce",
+  "provenance": "derived_from_saved_daily_ic",
+  "bootstrap": {
+    "ci": [
+      -0.07227070174683332,
+      0.13586523904722214
+    ],
+    "n": 5000,
+    "block": 5,
+    "method": "moving_block_percentile"
+  },
+  "nonoverlap": {
+    "mean": 0.05222343512222223,
+    "n": 9,
+    "df": 8,
+    "t": 0.6875750239708008,
+    "p_value": 0.5111587999370727,
+    "alternative": "two-sided",
+    "ci95": [
+      -0.12292466239146103,
+      0.22737153263590548
+    ],
+    "start_offset": 0
+  },
+  "quantiles": null,
+  "groups": null,
+  "stability": null,
+  "sensitivity": null,
+  "correlation": null
+}

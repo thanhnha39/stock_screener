@@ -1,0 +1,32 @@
+{
+  "status": "MATCH",
+  "expected": {
+    "rows": 62799,
+    "first_date": "2026-07-30",
+    "last_date": "2026-11-17",
+    "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+  },
+  "reconstructed": {
+    "rows": 62799,
+    "first_date": "2026-07-30",
+    "last_date": "2026-11-17",
+    "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+  },
+  "current": {
+    "rows": 64394,
+    "first_date": "2026-07-28",
+    "last_date": "2026-11-17",
+    "sha256": "c9dee992f5d14d75196fe212b833bcede8e1966ba26302c8e27ff5b438be8f89"
+  },
+  "pre_lock_payloads": 4295,
+  "raw_reconstruction_rules": "Latest valid SSI raw observation at or before locked_at, trade_date <= asof; existing normalization and exclusion rules; no invented rows or hash tuning.",
+  "changes": {
+    "added_since_candidate": 1595,
+    "missing_from_current": 0,
+    "value_changed": 86
+  },
+  "comparison_basis": "verified_locked_snapshot",
+  "candidate": "data\\snapshots\\market_data_2026-11-17.candidate.db",
+  "reason": null,
+  "snapshot": "data\\snapshots\\market_data_2026-11-17.db"
+}

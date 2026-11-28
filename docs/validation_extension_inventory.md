@@ -13,6 +13,6 @@ Kiểm tra trực tiếp SQLite: `validation_summary` có 0 dòng, `ic_daily` c�
 
 Ước lượng là thời gian triển khai và kiểm tra, không phải kết quả đo thực tế.
 
-Không tính lại kết quả chính. Dữ liệu khóa hiện có 62.800 dòng so với 62.799 dòng trong khóa, SHA-256 không khớp. Không có snapshot DB cũ trong data/. Phạm vi mã khóa cũng không hoàn toàn khớp tag (`hist_days` được thêm vào đầu ra scoring sau khóa). Không tự bỏ dòng hoặc điều chỉnh mã để làm cổng đạt.
+Ghi nhận cũ đã được cập nhật bởi đợt kiểm toán: xem [số liệu hiện hành](audit_numbers.md) và reports/audit/data_lock_diagnostic.json. Snapshot bảng cổ phiếu đã khôi phục khớp hash; không dùng số đếm DB hiện tại thay cho bản khóa.
 
 Các khối có sẵn được giữ trên UI. Khối bổ sung chưa đủ provenance được ẩn. Hash trước/sau của báo cáo chính và hai bảng kết quả nằm trong `reports/validation_extension_audit.json`.

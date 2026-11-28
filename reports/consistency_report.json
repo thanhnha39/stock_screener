@@ -1,0 +1,257 @@
+{
+  "run_id": "consistency-2026-11-28T195328.386418_0700",
+  "generated_at": "2026-11-28T19:53:28.386418+07:00",
+  "status": "COMPLETE",
+  "checks": [
+    {
+      "check_id": "C-01",
+      "description": "Winsor configuration and scoring defaults",
+      "expected": [
+        0.01,
+        0.99
+      ],
+      "actual": [
+        0.01,
+        0.99
+      ],
+      "sources": [
+        "config/spec_v1.yaml",
+        "src/screener/scoring/spec_v1.py"
+      ],
+      "status": "PASS",
+      "hint": "Narrative citations require context review; do not edit locked configuration."
+    },
+    {
+      "check_id": "C-02",
+      "description": "Liquidity/history parameters consumed from config",
+      "expected": {
+        "winsor": [
+          0.01,
+          0.99
+        ],
+        "min_avg_value": 5000000000,
+        "min_history": 25,
+        "weights": {
+          "momentum": 0.25,
+          "liquidity": 0.25,
+          "foreign": 0.25,
+          "supply_demand": 0.25
+        },
+        "horizon": 5
+      },
+      "actual": {
+        "code_defaults": {
+          "winsor": [
+            0.01,
+            0.99
+          ],
+          "min_history": 25,
+          "min_avg_val": 5000000000.0,
+          "max_zero_vol_20": 1
+        },
+        "weights": "cfg.weights",
+        "horizon": "cfg.evaluation.primary.horizon"
+      },
+      "sources": [
+        "config/spec_v1.yaml",
+        "src/screener/scoring/spec_v1.py",
+        "scripts/evaluate_spec_v11.py"
+      ],
+      "status": "PASS",
+      "hint": ""
+    },
+    {
+      "check_id": "C-03",
+      "description": "Tag target versus lock-time HEAD",
+      "expected": "5c5d4fa53b9e0a35f9ff8efd4b12014a7b3ca310",
+      "actual": {
+        "lock_commit": "64ed4029d246d318a5478feb200a0a526e3d83ee",
+        "locked_scope_diff": ""
+      },
+      "sources": [
+        "git:spec-v1.1-locked",
+        "config/spec_v1_1.lock.json"
+      ],
+      "status": "WARN",
+      "hint": "Two distinct provenance roles; scope is identical between the two commits. Do not rewrite lock or move tag."
+    },
+    {
+      "check_id": "C-04",
+      "description": "Locked files unchanged from tag",
+      "expected": [],
+      "actual": [
+        "src/screener/scoring/spec_v1.py"
+      ],
+      "sources": [
+        "git diff",
+        "config/spec_v1.yaml",
+        "src/screener/factors/spec_v1.py",
+        "src/screener/scoring/spec_v1.py",
+        "src/screener/validation/spec_v11.py",
+        "src/screener/validation/ic.py",
+        "src/screener/store/loaders.py"
+      ],
+      "status": "WARN",
+      "hint": "User-approved metadata-only hist_days output from 3bfabe3; scoring formulas unchanged; primary report SHA-256 preserved."
+    },
+    {
+      "check_id": "C-05",
+      "description": "Reconstructed snapshot fingerprint matches lock",
+      "expected": {
+        "rows": 62799,
+        "first_date": "2026-07-30",
+        "last_date": "2026-11-17",
+        "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+      },
+      "actual": {
+        "rows": 62799,
+        "first_date": "2026-07-30",
+        "last_date": "2026-11-17",
+        "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+      },
+      "sources": [
+        "config/spec_v1_1.lock.json",
+        "reports/audit/data_lock_diagnostic.json"
+      ],
+      "status": "PASS",
+      "hint": ""
+    },
+    {
+      "check_id": "C-06",
+      "description": "Narrative numbers and provenance references",
+      "expected": "Every evidence number sourced from reports/numbers.json",
+      "actual": [
+        {
+          "file": "docs/audit_numbers.md",
+          "line": 7,
+          "excerpt": "- Tag commit: `5c5d4fa53b9e0a35f9ff8efd4b12014a7b3ca310`; HEAD ghi lúc tạo khóa: `64ed4029d246d318a5478feb200a0a526e3d83ee`. Hai trường có vai trò khác nhau."
+        },
+        {
+          "file": "docs/decision_log.md",
+          "line": 34,
+          "excerpt": "Fingerprint hiện tại không khớp: 62.800 dòng, bắt đầu 28/07, trong khi khóa 62.799 dòng, bắt đầu 30/07. Không có snapshot DB gốc ở data/. Phạm vi scoring còn có thay đổi đầu ra hist_days so với tag. Vì vậy không tạo kết quả phụ gắn nhãn bản"
+        },
+        {
+          "file": "docs/decision_log.md",
+          "line": 47,
+          "excerpt": "- Tag target: 5c5d4fa53b9e0a35f9ff8efd4b12014a7b3ca310; lock-time HEAD: 64ed4029d246d318a5478feb200a0a526e3d83ee. The locked scope is identical between these two commits; their different provenance roles must remain explicit."
+        },
+        {
+          "file": "docs/decision_log.md",
+          "line": 49,
+          "excerpt": "- Current data through cutoff: 64394 rows. Compared with the verified stock snapshot: 1595 added keys and 86 changed-value keys; details in reports/audit/data_differences.csv. This is not just a one-row discrepancy. No source supports attri"
+        },
+        {
+          "file": "docs/decision_log.md",
+          "line": 63,
+          "excerpt": "- One-row explanation: 62800 current SSI rows through cutoff excluding the latest repair-mode inserts versus 62799 locked rows. Extra non-repair key: [{\"symbol\": \"VBG\", \"trade_date\": \"2026-07-28\", \"source\": \"ssi\", \"change_type\": \"added_sinc"
+        },
+        {
+          "file": "docs/test_plan.md",
+          "line": 25,
+          "excerpt": "| TC-534B9F7118 | Nhất quán | test fingerprint negative 62800 is not 62799 | Fixtures and explicit assertions at nodeid; no live account data | All assertions in tests/test_audit_preflight.py::test_fingerprint_negative_62800_is_not_62799 pa"
+        }
+      ],
+      "sources": [
+        "docs/",
+        "report/",
+        "frontend/src/"
+      ],
+      "status": "WARN",
+      "hint": "Historical prose and frontend constants not rewritten yet: citation scanner reports remaining historical references; generated-number sections and audit dashboard use numbers.json."
+    },
+    {
+      "check_id": "C-07",
+      "description": "Forward-window session count",
+      "expected": {
+        "requested_formula": 46,
+        "nonoverlap": 9
+      },
+      "actual": {
+        "saved": 45,
+        "code_window_count": 45,
+        "saved_nonoverlap": 9
+      },
+      "sources": [
+        "scripts/evaluate_spec_v11.py",
+        "reports/spec_v11_evaluation.json"
+      ],
+      "status": "WARN",
+      "hint": "Implementation excludes entry session t+1 as well; do not change evaluation to force N-25-h."
+    },
+    {
+      "check_id": "C-08",
+      "description": "Observation accounting",
+      "expected": "Saved total scored observations before exclusions",
+      "actual": {
+        "valid": 7330,
+        "attrition": 2,
+        "event_excluded": 1,
+        "arithmetic_sum": 7333
+      },
+      "sources": [
+        "reports/spec_v11_evaluation.json"
+      ],
+      "status": "WARN",
+      "hint": "Original report lacks joined pre-exclusion count and overlap of exclusion flags; arithmetic sum alone cannot prove full reconciliation."
+    },
+    {
+      "check_id": "C-09",
+      "description": "Saved p-value against t-test on saved non-overlap IC",
+      "expected": 0.5111588000906379,
+      "actual": 0.5111587999370727,
+      "sources": [
+        "reports/spec_v11_evaluation.json",
+        "scipy.stats.ttest_1samp"
+      ],
+      "status": "PASS",
+      "hint": ""
+    },
+    {
+      "check_id": "C-09-H",
+      "description": "Historical hypothesis mismatch accepted by user (two-sided result retained)",
+      "expected": "greater",
+      "actual": [
+        "two-sided",
+        "two-sided"
+      ],
+      "sources": [
+        "config/spec_v1.yaml::evaluation.primary.hypothesis",
+        "src/screener/validation/ic.py::summarize_ic",
+        "git:spec-v1.1-locked"
+      ],
+      "status": "WARN",
+      "hint": "User confirmed retaining the historical two-sided p-value. More conservative than configured one-sided greater; both conclusions are non-significant. Do not alter the lock or rerun evaluation."
+    },
+    {
+      "check_id": "C-10",
+      "description": "Disclaimer and prohibited vocabulary specification",
+      "expected": "Explicit prohibited-phrase list plus UI/API/README disclaimer",
+      "actual": null,
+      "sources": [
+        "user audit specification",
+        "README.md",
+        "frontend/src/lib/format.ts"
+      ],
+      "status": "WARN",
+      "hint": "No exact banned-phrase list supplied. Do not flag educational explanations or disclaimer wording as investment recommendations."
+    },
+    {
+      "check_id": "C-11",
+      "description": "SPEC provenance version",
+      "expected": "1.1",
+      "actual": "1.1",
+      "sources": [
+        "config/spec_v1.yaml",
+        "config/spec_v1_1.lock.json"
+      ],
+      "status": "PASS",
+      "hint": ""
+    }
+  ],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "WARN": 7
+  }
+}

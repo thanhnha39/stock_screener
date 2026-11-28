@@ -1,0 +1,262 @@
+{
+  "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+  "generated_at": "2026-11-28T19:36:46.677241+07:00",
+  "total": 90.58402860548271,
+  "modules": [
+    {
+      "module": "scripts/lock_spec.py",
+      "stmts": 77,
+      "miss": 6,
+      "cover_pct": 92.20779220779221
+    },
+    {
+      "module": "src/screener/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/api/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/api/main.py",
+      "stmts": 230,
+      "miss": 55,
+      "cover_pct": 76.08695652173913
+    },
+    {
+      "module": "src/screener/api/market_summary.py",
+      "stmts": 64,
+      "miss": 1,
+      "cover_pct": 98.4375
+    },
+    {
+      "module": "src/screener/audit/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/audit/evidence.py",
+      "stmts": 25,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/audit/guards.py",
+      "stmts": 36,
+      "miss": 1,
+      "cover_pct": 97.22222222222223
+    },
+    {
+      "module": "src/screener/audit/readonly.py",
+      "stmts": 9,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/audit/routes.py",
+      "stmts": 50,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/factors/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/factors/factors.py",
+      "stmts": 63,
+      "miss": 3,
+      "cover_pct": 95.23809523809524
+    },
+    {
+      "module": "src/screener/factors/spec_v1.py",
+      "stmts": 73,
+      "miss": 1,
+      "cover_pct": 98.63013698630137
+    },
+    {
+      "module": "src/screener/ingest/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/ingest/collector.py",
+      "stmts": 165,
+      "miss": 24,
+      "cover_pct": 85.45454545454545
+    },
+    {
+      "module": "src/screener/ingest/normalize.py",
+      "stmts": 52,
+      "miss": 3,
+      "cover_pct": 94.23076923076923
+    },
+    {
+      "module": "src/screener/pipeline.py",
+      "stmts": 28,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/providers/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/providers/base.py",
+      "stmts": 23,
+      "miss": 1,
+      "cover_pct": 95.65217391304348
+    },
+    {
+      "module": "src/screener/providers/chain.py",
+      "stmts": 53,
+      "miss": 3,
+      "cover_pct": 94.33962264150944
+    },
+    {
+      "module": "src/screener/providers/neo_market_stream.py",
+      "stmts": 73,
+      "miss": 2,
+      "cover_pct": 97.26027397260275
+    },
+    {
+      "module": "src/screener/providers/neo_provider.py",
+      "stmts": 49,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/providers/ssi_provider.py",
+      "stmts": 91,
+      "miss": 10,
+      "cover_pct": 89.01098901098901
+    },
+    {
+      "module": "src/screener/quality/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/quality/checks.py",
+      "stmts": 31,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/scoring/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/scoring/scoring.py",
+      "stmts": 72,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/scoring/spec_v1.py",
+      "stmts": 77,
+      "miss": 4,
+      "cover_pct": 94.8051948051948
+    },
+    {
+      "module": "src/screener/settings.py",
+      "stmts": 32,
+      "miss": 2,
+      "cover_pct": 93.75
+    },
+    {
+      "module": "src/screener/simdata.py",
+      "stmts": 27,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/store/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/store/db.py",
+      "stmts": 72,
+      "miss": 9,
+      "cover_pct": 87.5
+    },
+    {
+      "module": "src/screener/store/history.py",
+      "stmts": 9,
+      "miss": 1,
+      "cover_pct": 88.88888888888889
+    },
+    {
+      "module": "src/screener/store/loaders.py",
+      "stmts": 22,
+      "miss": 7,
+      "cover_pct": 68.18181818181819
+    },
+    {
+      "module": "src/screener/timeutil.py",
+      "stmts": 25,
+      "miss": 3,
+      "cover_pct": 88.0
+    },
+    {
+      "module": "src/screener/utils/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/utils/logger.py",
+      "stmts": 19,
+      "miss": 19,
+      "cover_pct": 0.0
+    },
+    {
+      "module": "src/screener/validation/__init__.py",
+      "stmts": 0,
+      "miss": 0,
+      "cover_pct": 100.0
+    },
+    {
+      "module": "src/screener/validation/ic.py",
+      "stmts": 108,
+      "miss": 2,
+      "cover_pct": 98.14814814814815
+    },
+    {
+      "module": "src/screener/validation/spec_v11.py",
+      "stmts": 23,
+      "miss": 1,
+      "cover_pct": 95.65217391304348
+    }
+  ],
+  "core": {
+    "percent": 91.23867069486406,
+    "by_group": {
+      "gate": 92.20779220779221,
+      "api": 80.95238095238095,
+      "factors": 97.05882352941177,
+      "ingest": 87.55760368663594,
+      "providers": 94.4636678200692,
+      "quality": 100.0,
+      "scoring": 97.31543624161074,
+      "validation": 97.70992366412214
+    },
+    "passed": true
+  },
+  "threshold": 80
+}

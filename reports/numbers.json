@@ -1,0 +1,497 @@
+{
+  "generated_at": "2026-11-28T19:53:20.044993+07:00",
+  "git_head": "f08a8d03da1786d668f939347edf0748007c8889",
+  "built_from": {
+    "spec.spec_version": "config/spec_v1.yaml",
+    "spec.tag": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.tag_commit": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.lock_commit": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.config_path": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.config_sha256": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.recorded_config_sha256": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.parameters": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.code_defaults": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.code_uses_config": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.implementation_source": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
+    "spec.parameters.winsor": "config/spec_v1.yaml",
+    "spec.parameters.min_avg_value": "config/spec_v1.yaml",
+    "spec.parameters.min_history": "config/spec_v1.yaml",
+    "spec.parameters.weights": "config/spec_v1.yaml",
+    "spec.parameters.horizon": "config/spec_v1.yaml",
+    "data.rows": "data/audit/market_audit_copy.db::daily_stock",
+    "data.first_date": "data/audit/market_audit_copy.db::daily_stock",
+    "data.last_date": "data/audit/market_audit_copy.db::daily_stock",
+    "data.sessions": "data/audit/market_audit_copy.db::daily_stock",
+    "data.symbols": "data/audit/market_audit_copy.db::daily_stock",
+    "data.asof": "data/audit/market_audit_copy.db::daily_stock",
+    "data.rows_to_cutoff": "data/audit/market_audit_copy.db::daily_stock",
+    "data.locked_fingerprint": "data/audit/market_audit_copy.db::daily_stock / config/spec_v1_1.lock.json",
+    "data.current_fingerprint": "data/audit/market_audit_copy.db::daily_stock",
+    "data.collection_modes": "data/audit/market_audit_copy.db::daily_stock",
+    "data.daily_collection_days": "data/audit/market_audit_copy.db::daily_stock",
+    "data.rows_excluding_repair_mode_to_cutoff": "data/audit/market_audit_copy.db::daily_stock",
+    "data.added_nonrepair_rows_vs_snapshot": "data/audit/market_audit_copy.db::daily_stock",
+    "quality.duplicate_observations": "data/audit/market_audit_copy.db::quality_log/daily_stock/universe/historical_factors/foreign_incident_days",
+    "quality.foreign_missing_by_exchange": "data/audit/market_audit_copy.db::quality_log/daily_stock/universe/historical_factors/foreign_incident_days",
+    "quality.price_event_flags": "data/audit/market_audit_copy.db::quality_log/daily_stock/universe/historical_factors/foreign_incident_days",
+    "quality.deal_value_rows": "data/audit/market_audit_copy.db::quality_log/daily_stock/universe/historical_factors/foreign_incident_days",
+    "quality.symbols_without_history": "data/audit/market_audit_copy.db::quality_log/daily_stock/universe/historical_factors/foreign_incident_days",
+    "quality.incident_days": "data/audit/market_audit_copy.db::quality_log/daily_stock/universe/historical_factors/foreign_incident_days",
+    "quality.incident_sessions": "data/audit/market_audit_copy.db::quality_log/daily_stock/universe/historical_factors/foreign_incident_days",
+    "eval.score_days": "reports/spec_v11_evaluation.json",
+    "eval.top20_spread_vs_rest": "reports/spec_v11_evaluation.json",
+    "eval.exploratory": "reports/spec_v11_evaluation.json::run.exploratory",
+    "eval.recorded_lock_checks": "reports/spec_v11_evaluation.json::run.lock_checks",
+    "eval.n_sessions": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.usable_days": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.non_overlapping_n": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.first_day": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.last_day": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.valid_observations": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.stocks_per_day": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.mean_ic": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.hit_rate": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.t": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.df": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.p": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.p_alternative": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.newey_west_t": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.top20_spread_vs_all": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.attrition": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.event_excluded": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.primary_report_sha256": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "eval.nonoverlap_mean": "reports/spec_v11_evaluation.json / reports/spec_v11_supplementary.json",
+    "tests.total": "reports/test_results.json",
+    "tests.passed": "reports/test_results.json",
+    "tests.failed": "reports/test_results.json",
+    "tests.skipped": "reports/test_results.json",
+    "tests.coverage_pct": "reports/coverage.json",
+    "tests.core_coverage_pct": "reports/coverage_summary.json",
+    "tests.coverage_threshold": "reports/coverage_summary.json",
+    "tests.modules": "reports/coverage_summary.json",
+    "technical_evidence.neo_status": "data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json",
+    "technical_evidence.fault_scenarios": "data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json",
+    "technical_evidence.fault_passed": "data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json",
+    "technical_evidence.crosscheck_samples": "data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json",
+    "technical_evidence.crosscheck_max_bps": "data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json",
+    "technical_evidence.consistency": "data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json",
+    "technical_evidence.frontend": "data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json"
+  },
+  "missing_reasons": {
+    "eval.score_days": "Saved evaluation does not record all scored sessions before forward-return filtering",
+    "eval.top20_spread_vs_rest": "Per-day Top20 portfolio member counts/weights were not saved; exact 80%-rest return cannot be inferred safely",
+    "eval.exploratory": "Original saved report does not contain run metadata; do not infer a passed gate",
+    "eval.recorded_lock_checks": "No saved lock checks in the primary report"
+  },
+  "spec": {
+    "spec_version": "1.1",
+    "tag": "spec-v1.1-locked",
+    "tag_commit": "5c5d4fa53b9e0a35f9ff8efd4b12014a7b3ca310",
+    "lock_commit": "64ed4029d246d318a5478feb200a0a526e3d83ee",
+    "config_path": "config/spec_v1.yaml",
+    "config_sha256": "2acd3e8dee5fab9538a287dc773f7766e0f614530dc7c7f1ec33f6a27f0ecff6",
+    "recorded_config_sha256": "2acd3e8dee5fab9538a287dc773f7766e0f614530dc7c7f1ec33f6a27f0ecff6",
+    "parameters": {
+      "winsor": [
+        0.01,
+        0.99
+      ],
+      "min_avg_value": 5000000000,
+      "min_history": 25,
+      "weights": {
+        "momentum": 0.25,
+        "liquidity": 0.25,
+        "foreign": 0.25,
+        "supply_demand": 0.25
+      },
+      "horizon": 5
+    },
+    "code_defaults": {
+      "winsor": [
+        0.01,
+        0.99
+      ],
+      "min_history": 25,
+      "min_avg_val": 5000000000.0,
+      "max_zero_vol_20": 1
+    },
+    "code_uses_config": true,
+    "implementation_source": "src/screener/scoring/spec_v1.py"
+  },
+  "data": {
+    "rows": 70089,
+    "first_date": "2026-07-28",
+    "last_date": "2026-11-27",
+    "sessions": 85,
+    "symbols": 1312,
+    "asof": "2026-11-17",
+    "rows_to_cutoff": 64394,
+    "locked_fingerprint": {
+      "database": "data\\screener.db",
+      "asof": "2026-11-17",
+      "rows": 62799,
+      "first_date": "2026-07-30",
+      "last_date": "2026-11-17",
+      "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+    },
+    "current_fingerprint": {
+      "rows": 64394,
+      "first_date": "2026-07-28",
+      "last_date": "2026-11-17",
+      "sha256": "c9dee992f5d14d75196fe212b833bcede8e1966ba26302c8e27ff5b438be8f89"
+    },
+    "collection_modes": [
+      {
+        "mode": "backfill",
+        "rows": 56353,
+        "collection_days": 2
+      },
+      {
+        "mode": "daily",
+        "rows": 12142,
+        "collection_days": 6
+      },
+      {
+        "mode": "repair",
+        "rows": 1594,
+        "collection_days": 1
+      }
+    ],
+    "daily_collection_days": 6,
+    "rows_excluding_repair_mode_to_cutoff": 62800,
+    "added_nonrepair_rows_vs_snapshot": [
+      {
+        "symbol": "VBG",
+        "trade_date": "2026-07-28",
+        "source": "ssi",
+        "change_type": "added_since_candidate",
+        "collected_at": "2026-11-26T15:35:23+07:00",
+        "collection_mode": "daily",
+        "changed_fields": ""
+      }
+    ]
+  },
+  "quality": {
+    "duplicate_observations": 6,
+    "foreign_missing_by_exchange": [
+      {
+        "exchange": "HNX",
+        "rows": 14692,
+        "missing": 11137
+      },
+      {
+        "exchange": "HOSE",
+        "rows": 30650,
+        "missing": 11313
+      },
+      {
+        "exchange": "UPCOM",
+        "rows": 24747,
+        "missing": 22549
+      }
+    ],
+    "price_event_flags": 1383,
+    "deal_value_rows": 5189,
+    "symbols_without_history": 117,
+    "incident_days": 0,
+    "incident_sessions": 76
+  },
+  "eval": {
+    "n_sessions": 76,
+    "score_days": null,
+    "usable_days": 45,
+    "non_overlapping_n": 9,
+    "first_day": "2026-09-08",
+    "last_day": "2026-11-09",
+    "valid_observations": 7330,
+    "stocks_per_day": {
+      "min": 156,
+      "median": 162,
+      "max": 172
+    },
+    "mean_ic": 0.03901297521270119,
+    "hit_rate": 0.6222222222222222,
+    "t": 0.6875750237137038,
+    "df": 8,
+    "p": 0.5111588000906379,
+    "p_alternative": "two-sided",
+    "newey_west_t": 0.7661780521128039,
+    "top20_spread_vs_all": 0.0030596979133333336,
+    "top20_spread_vs_rest": null,
+    "attrition": 2,
+    "event_excluded": 1,
+    "exploratory": null,
+    "recorded_lock_checks": null,
+    "primary_report_sha256": "60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce",
+    "nonoverlap_mean": 0.05222343512222223
+  },
+  "tests": {
+    "total": 99,
+    "passed": 99,
+    "failed": 0,
+    "skipped": 0,
+    "coverage_pct": 90.58402860548271,
+    "core_coverage_pct": 91.23867069486406,
+    "coverage_threshold": 80,
+    "modules": [
+      {
+        "module": "scripts/lock_spec.py",
+        "stmts": 77,
+        "miss": 6,
+        "cover_pct": 92.20779220779221
+      },
+      {
+        "module": "src/screener/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/api/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/api/main.py",
+        "stmts": 230,
+        "miss": 55,
+        "cover_pct": 76.08695652173913
+      },
+      {
+        "module": "src/screener/api/market_summary.py",
+        "stmts": 64,
+        "miss": 1,
+        "cover_pct": 98.4375
+      },
+      {
+        "module": "src/screener/audit/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/audit/evidence.py",
+        "stmts": 25,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/audit/guards.py",
+        "stmts": 36,
+        "miss": 1,
+        "cover_pct": 97.22222222222223
+      },
+      {
+        "module": "src/screener/audit/readonly.py",
+        "stmts": 9,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/audit/routes.py",
+        "stmts": 50,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/factors/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/factors/factors.py",
+        "stmts": 63,
+        "miss": 3,
+        "cover_pct": 95.23809523809524
+      },
+      {
+        "module": "src/screener/factors/spec_v1.py",
+        "stmts": 73,
+        "miss": 1,
+        "cover_pct": 98.63013698630137
+      },
+      {
+        "module": "src/screener/ingest/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/ingest/collector.py",
+        "stmts": 165,
+        "miss": 24,
+        "cover_pct": 85.45454545454545
+      },
+      {
+        "module": "src/screener/ingest/normalize.py",
+        "stmts": 52,
+        "miss": 3,
+        "cover_pct": 94.23076923076923
+      },
+      {
+        "module": "src/screener/pipeline.py",
+        "stmts": 28,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/providers/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/providers/base.py",
+        "stmts": 23,
+        "miss": 1,
+        "cover_pct": 95.65217391304348
+      },
+      {
+        "module": "src/screener/providers/chain.py",
+        "stmts": 53,
+        "miss": 3,
+        "cover_pct": 94.33962264150944
+      },
+      {
+        "module": "src/screener/providers/neo_market_stream.py",
+        "stmts": 73,
+        "miss": 2,
+        "cover_pct": 97.26027397260275
+      },
+      {
+        "module": "src/screener/providers/neo_provider.py",
+        "stmts": 49,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/providers/ssi_provider.py",
+        "stmts": 91,
+        "miss": 10,
+        "cover_pct": 89.01098901098901
+      },
+      {
+        "module": "src/screener/quality/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/quality/checks.py",
+        "stmts": 31,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/scoring/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/scoring/scoring.py",
+        "stmts": 72,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/scoring/spec_v1.py",
+        "stmts": 77,
+        "miss": 4,
+        "cover_pct": 94.8051948051948
+      },
+      {
+        "module": "src/screener/settings.py",
+        "stmts": 32,
+        "miss": 2,
+        "cover_pct": 93.75
+      },
+      {
+        "module": "src/screener/simdata.py",
+        "stmts": 27,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/store/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/store/db.py",
+        "stmts": 72,
+        "miss": 9,
+        "cover_pct": 87.5
+      },
+      {
+        "module": "src/screener/store/history.py",
+        "stmts": 9,
+        "miss": 1,
+        "cover_pct": 88.88888888888889
+      },
+      {
+        "module": "src/screener/store/loaders.py",
+        "stmts": 22,
+        "miss": 7,
+        "cover_pct": 68.18181818181819
+      },
+      {
+        "module": "src/screener/timeutil.py",
+        "stmts": 25,
+        "miss": 3,
+        "cover_pct": 88.0
+      },
+      {
+        "module": "src/screener/utils/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/utils/logger.py",
+        "stmts": 19,
+        "miss": 19,
+        "cover_pct": 0.0
+      },
+      {
+        "module": "src/screener/validation/__init__.py",
+        "stmts": 0,
+        "miss": 0,
+        "cover_pct": 100.0
+      },
+      {
+        "module": "src/screener/validation/ic.py",
+        "stmts": 108,
+        "miss": 2,
+        "cover_pct": 98.14814814814815
+      },
+      {
+        "module": "src/screener/validation/spec_v11.py",
+        "stmts": 23,
+        "miss": 1,
+        "cover_pct": 95.65217391304348
+      }
+    ]
+  },
+  "technical_evidence": {
+    "neo_status": "NEO chưa khả dụng / chưa cấu hình",
+    "fault_scenarios": 12,
+    "fault_passed": 12,
+    "crosscheck_samples": 30,
+    "crosscheck_max_bps": 0.0,
+    "consistency": {
+      "PASS": 5,
+      "FAIL": 0,
+      "WARN": 7
+    },
+    "frontend": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

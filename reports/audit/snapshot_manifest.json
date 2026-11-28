@@ -1,0 +1,18 @@
+{
+  "snapshot": "data\\snapshots\\market_data_2026-11-17.full.db",
+  "stock_fingerprint": {
+    "rows": 62799,
+    "first_date": "2026-07-30",
+    "last_date": "2026-11-17",
+    "sha256": "2afc04b938e52acf404903e8f26c20f820164b525358f058ef7f0be27917e9f7"
+  },
+  "universe_rows": 1429,
+  "index_rows": 279,
+  "sources": {
+    "daily_stock": "Verified pre-lock raw reconstruction",
+    "index_daily": "Pre-lock DailyIndex raw responses",
+    "universe": "Audit-copy metadata with asof_date <= lock time; row-level original historical provenance cannot be proven beyond saved asof"
+  },
+  "read_only": true,
+  "evaluation_rerun": false
+}

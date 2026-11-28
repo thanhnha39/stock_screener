@@ -1,0 +1,92 @@
+{
+  "exploratory": true,
+  "created_at": "2026-11-25T09:44:59.575626+07:00",
+  "primary_report_sha256": "60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce",
+  "sample_first": "2026-09-08",
+  "sample_last": "2026-11-09",
+  "mismatched_days": [
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09"
+  ],
+  "quantiles": [
+    {
+      "n_groups": 5,
+      "quantile": 1,
+      "mean_fwd": -0.007268105362525026
+    },
+    {
+      "n_groups": 5,
+      "quantile": 2,
+      "mean_fwd": -0.0036827330385421804
+    },
+    {
+      "n_groups": 5,
+      "quantile": 3,
+      "mean_fwd": -0.0019346016892731693
+    },
+    {
+      "n_groups": 5,
+      "quantile": 4,
+      "mean_fwd": -0.0032239802182761333
+    },
+    {
+      "n_groups": 5,
+      "quantile": 5,
+      "mean_fwd": -0.000142334527749142
+    }
+  ],
+  "correlation": {
+    "Động lượng": {
+      "Động lượng": 1.0,
+      "Thanh khoản": 0.15334100208594303,
+      "Khối ngoại": 0.2732367924110147,
+      "Cung–Cầu": 0.36473668864586484
+    },
+    "Thanh khoản": {
+      "Động lượng": 0.15334100208594303,
+      "Thanh khoản": 1.0,
+      "Khối ngoại": -0.039124437953930044,
+      "Cung–Cầu": 0.01996981249231128
+    },
+    "Khối ngoại": {
+      "Động lượng": 0.2732367924110147,
+      "Thanh khoản": -0.039124437953930044,
+      "Khối ngoại": 1.0,
+      "Cung–Cầu": 0.19440615927360533
+    },
+    "Cung–Cầu": {
+      "Động lượng": 0.36473668864586484,
+      "Thanh khoản": 0.01996981249231128,
+      "Khối ngoại": 0.19440615927360533,
+      "Cung–Cầu": 1.0
+    }
+  },
+  "weight_sensitivity": [
+    {
+      "variant": "baseline",
+      "mean_ic": 0.038618760303406996,
+      "spread": 0.0030535820556159454,
+      "n_days": 45
+    },
+    {
+      "variant": "liq_2",
+      "mean_ic": 0.04576316284097572,
+      "spread": 0.005591334993192082,
+      "n_days": 45
+    },
+    {
+      "variant": "liq_10",
+      "mean_ic": 0.03930088141364031,
+      "spread": 0.00377830425849311,
+      "n_days": 45
+    },
+    {
+      "variant": "winsor_5_95",
+      "mean_ic": 0.039670390977009765,
+      "spread": 0.0038430888850887585,
+      "n_days": 45
+    }
+  ],
+  "benchmark": -0.0032502334354164598
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "drill-2026-11-28T191223.879036+0700",
+  "scenario_id": "NEO-DRILL",
+  "description": "Controlled read-only failover drill",
+  "injected_fault": null,
+  "expected": "Use real NEO only when configured and authorized",
+  "observed": "NEO chưa khả dụng / chưa cấu hình",
+  "status": "SKIP",
+  "source_used": null,
+  "switched": 0,
+  "rows_written": 0,
+  "duration_ms": 0.0,
+  "mode": "drill",
+  "created_at": "2026-11-28T19:12:23.879036+07:00"
+}
