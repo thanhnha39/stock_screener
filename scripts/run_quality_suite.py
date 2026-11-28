@@ -1,6 +1,6 @@
 """Run quality checks and publish evidence; never rerun the locked evaluation."""
 from __future__ import annotations
-import json,os,subprocess,sys,uuid
+import json,os,subprocess,sys,uuid,hashlib
 from pathlib import Path
 import _common
 from screener.audit.evidence import ROOT,write,now,connect
@@ -35,6 +35,7 @@ def plan():
  (ROOT/'docs/test_plan.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 def main():
+ protected=['reports/spec_v11_evaluation.json','config/spec_v1.yaml','config/spec_v1_1.lock.json'];before={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in protected}
  run='quality-'+uuid.uuid4().hex;env=os.environ.copy();env.update(SCREENER_AUDIT_RUN_ID=run,SCREENER_DB=str(ROOT/'data/audit/market_audit_copy.db'),PYTHONUTF8='1');temp=ROOT/'data/audit'/('pytest-'+run)
  commands=[[sys.executable,'-m','pytest','--basetemp='+str(temp),'--cov=src/screener','--cov=scripts','--cov-config=.coveragerc.audit','--cov-fail-under=80','--cov-report=json:reports/coverage.json','--cov-report=term-missing','-q','-p','no:cacheprovider'],['npm.cmd','test','--','--reporter=json','--outputFile=../reports/frontend_test_results.json'],[sys.executable,'scripts/check_consistency.py'],[sys.executable,'scripts/build_numbers.py']]
  codes=[]
@@ -53,7 +54,10 @@ def main():
  subprocess.run([sys.executable,'scripts/sync_audit_docs.py'],cwd=ROOT,env=env,check=True)
  subprocess.run([sys.executable,'scripts/check_consistency.py'],cwd=ROOT,env=env,check=True)
  cov=json.loads((ROOT/'reports/coverage_summary.json').read_text())
- status='PASS' if all(c==0 for c in codes) and cov['core']['passed'] else 'FAIL'
+ after={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in protected};unchanged=before==after
+ (ROOT/'reports/audit/invariance.json').write_text(json.dumps(dict(files={f:dict(before=before[f],after=after[f],unchanged=before[f]==after[f]) for f in protected},all_unchanged=unchanged,eval_tables={},note='No eval_* tables exist in this project baseline'),indent=2),encoding='utf-8')
+ subprocess.run([sys.executable,'scripts/render_audit_summary.py'],cwd=ROOT,env=env,check=True)
+ status='PASS' if all(c==0 for c in codes) and cov['core']['passed'] and unchanged else 'FAIL'
  write('quality_runs',dict(run_id=run,created_at=now(),status=status,summary=json.dumps({'exit_codes':codes,'coverage':cov['core']})))
  print(json.dumps({'run_id':run,'status':status,'exit_codes':codes,'core':cov['core']}));return 0 if status=='PASS' else 1
 if __name__=='__main__':raise SystemExit(main())

@@ -61,6 +61,8 @@ def build(db_path='data/audit/market_audit_copy.db'):
     result=load('reports/test_results.json');cov=load('reports/coverage.json')
     tests={k:value('tests.'+k,result.get(k),'reports/test_results.json','Quality suite has not generated this evidence') for k in ('total','passed','failed','skipped')}
     tests['coverage_pct']=value('tests.coverage_pct',cov.get('totals',{}).get('percent_covered'),'reports/coverage.json','Coverage suite has not run')
+    tests['core_coverage_pct']=value('tests.core_coverage_pct',load('reports/coverage_summary.json').get('core',{}).get('percent'),'reports/coverage_summary.json')
+    tests['coverage_threshold']=value('tests.coverage_threshold',load('reports/coverage_summary.json').get('threshold'),'reports/coverage_summary.json')
     tests['modules']=value('tests.modules',load('reports/coverage_summary.json').get('modules'),'reports/coverage_summary.json','Module coverage not yet built')
     from screener.audit.evidence import read
     fault_rows=read('fault_test_runs');latest={}
@@ -68,7 +70,7 @@ def build(db_path='data/audit/market_audit_copy.db'):
     fi=[r for r in latest.values() if r.get('mode')=='fault_injection']
     cross=load('reports/crosscheck_prices.json');spreads=[r['diff_bps'] for r in cross.get('rows',[])]
     consistency=load('reports/consistency_report.json')
-    technical=dict(fault_scenarios=len(fi),fault_passed=sum(r.get('status')=='PASS' for r in fi),crosscheck_samples=len(spreads),crosscheck_max_bps=max(spreads) if spreads else None,consistency=consistency.get('summary'),frontend={k:load('reports/frontend_test_results.json').get(k) for k in ('total','passed','failed','skipped')})
+    technical=dict(neo_status=load('reports/failover_drill.json').get('observed'),fault_scenarios=len(fi),fault_passed=sum(r.get('status')=='PASS' for r in fi),crosscheck_samples=len(spreads),crosscheck_max_bps=max(spreads) if spreads else None,consistency=consistency.get('summary'),frontend={k:load('reports/frontend_test_results.json').get(k) for k in ('total','passed','failed','skipped')})
     for key in technical:sources['technical_evidence.'+key]='data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json'
     db.close()
     return dict(generated_at=datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(),git_head=git('rev-parse','HEAD'),built_from=sources,missing_reasons=reasons,spec=spec,data=data,quality=quality,eval=ev,tests=tests,technical_evidence=technical)
