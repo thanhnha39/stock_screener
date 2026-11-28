@@ -1,4 +1,4 @@
-﻿"""Read-only evidence routes; no lock checks are recomputed on page load."""
+"""Read-only evidence routes; no lock checks are recomputed on page load."""
 from __future__ import annotations
 import json,sqlite3,statistics
 from typing import Any
@@ -42,7 +42,9 @@ def crosscheck():
 @router.get('/test-plan',response_model=AuditResponse)
 def test_plan():
  record=load('test_results.json') or {}
- return response({'cases':record.get('cases',[]),'summary':{k:record.get(k) for k in ('total','passed','failed','skipped')},'frontend':load('frontend_test_results.json')},record.get('run_id'))
+ front=load('frontend_test_results.json') or {}
+ summary={k:(record.get(k) or 0)+(front.get(k) or 0) for k in ('total','passed','failed','skipped')};summary.update(python_total=record.get('total'),frontend_total=front.get('total'))
+ return response({'cases':record.get('cases',[])+front.get('cases',[]),'summary':summary,'frontend':front},record.get('run_id'))
 @router.get('/coverage',response_model=AuditResponse)
 def coverage():
  record=load('coverage_summary.json') or {};return response({'total':record.get('total'),'modules':record.get('modules',[]),'core':record.get('core',{}),'threshold':record.get('threshold')},record.get('run_id'))
