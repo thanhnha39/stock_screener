@@ -62,8 +62,16 @@ def build(db_path='data/audit/market_audit_copy.db'):
     tests={k:value('tests.'+k,result.get(k),'reports/test_results.json','Quality suite has not generated this evidence') for k in ('total','passed','failed','skipped')}
     tests['coverage_pct']=value('tests.coverage_pct',cov.get('totals',{}).get('percent_covered'),'reports/coverage.json','Coverage suite has not run')
     tests['modules']=value('tests.modules',load('reports/coverage_summary.json').get('modules'),'reports/coverage_summary.json','Module coverage not yet built')
+    from screener.audit.evidence import read
+    fault_rows=read('fault_test_runs');latest={}
+    for row in fault_rows:latest[(row.get('mode'),row.get('scenario_id'))]=row
+    fi=[r for r in latest.values() if r.get('mode')=='fault_injection']
+    cross=load('reports/crosscheck_prices.json');spreads=[r['diff_bps'] for r in cross.get('rows',[])]
+    consistency=load('reports/consistency_report.json')
+    technical=dict(fault_scenarios=len(fi),fault_passed=sum(r.get('status')=='PASS' for r in fi),crosscheck_samples=len(spreads),crosscheck_max_bps=max(spreads) if spreads else None,consistency=consistency.get('summary'),frontend={k:load('reports/frontend_test_results.json').get(k) for k in ('total','passed','failed','skipped')})
+    for key in technical:sources['technical_evidence.'+key]='data/audit/evidence.db / reports/crosscheck_prices.json / reports/consistency_report.json / reports/frontend_test_results.json'
     db.close()
-    return dict(generated_at=datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(),git_head=git('rev-parse','HEAD'),built_from=sources,missing_reasons=reasons,spec=spec,data=data,quality=quality,eval=ev,tests=tests)
+    return dict(generated_at=datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(),git_head=git('rev-parse','HEAD'),built_from=sources,missing_reasons=reasons,spec=spec,data=data,quality=quality,eval=ev,tests=tests,technical_evidence=technical)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--db',default='data/audit/market_audit_copy.db');args=parser.parse_args();output=ROOT/'reports/numbers.json';output.write_text(json.dumps(build(args.db),indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8');print('Built reports/numbers.json')
