@@ -3,7 +3,7 @@ from __future__ import annotations
 import json,os,subprocess,sys,uuid
 from pathlib import Path
 import _common
-from screener.audit.evidence import ROOT,write,now
+from screener.audit.evidence import ROOT,write,now,connect
 CORE=('ingest','providers','quality','factors','scoring','validation','api','gate')
 
 def coverage_summary(run):
@@ -22,6 +22,11 @@ def coverage_summary(run):
 
 def plan():
  data=json.loads((ROOT/'reports/test_results.json').read_text(encoding='utf-8'))
+ # Some fixtures isolate SCREENER_AUDIT_DB too; reconcile from actual hook results.
+ with connect() as c:
+  c.execute('DELETE FROM test_cases WHERE run_id=?',(data['run_id'],))
+  for row in data['cases']:
+   cols=list(row);c.execute(f"INSERT INTO test_cases({','.join(cols)}) VALUES({','.join('?' for _ in cols)})",tuple(row[k] for k in cols))
  lines=['# Kế hoạch & kết quả kiểm thử','',f"Lần chạy: `{data['run_id']}`. ID TC-* là ca cũ được đăng ký tự động theo nodeid; FI-* có khai báo tường minh.",'','| ID | Nhóm | Mục tiêu | Kỳ vọng | Trạng thái | nodeid |','|---|---|---|---|---|---|']
  for r in data['cases']:lines.append('| '+' | '.join(str(r.get(k,'')).replace('|','/').replace('\n',' ') for k in ('tc_id','group_name','title','expected','status','nodeid'))+' |')
  (ROOT/'docs/test_plan.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
