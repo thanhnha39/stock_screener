@@ -22,13 +22,16 @@ def coverage_summary(run):
 
 def plan():
  data=json.loads((ROOT/'reports/test_results.json').read_text(encoding='utf-8'))
+ front=json.loads((ROOT/'reports/frontend_test_results.json').read_text(encoding='utf-8')) if (ROOT/'reports/frontend_test_results.json').exists() else {}
+ front_cases=[dict(run_id=front.get('run_id',data['run_id']),created_at=front.get('generated_at',now()),**row) for row in front.get('cases',[])]
  # Some fixtures isolate SCREENER_AUDIT_DB too; reconcile from actual hook results.
  with connect() as c:
   c.execute('DELETE FROM test_cases WHERE run_id=?',(data['run_id'],))
-  for row in data['cases']:
+  if front_cases:c.execute("DELETE FROM test_cases WHERE run_id=? AND group_name='Frontend'",(front_cases[0]['run_id'],))
+  for row in data['cases']+front_cases:
    cols=list(row);c.execute(f"INSERT INTO test_cases({','.join(cols)}) VALUES({','.join('?' for _ in cols)})",tuple(row[k] for k in cols))
  lines=['# Kế hoạch & kết quả kiểm thử','',f"Lần chạy: `{data['run_id']}`. ID TC-* là ca cũ được đăng ký tự động theo nodeid; FI-* có khai báo tường minh.",'','| ID | Nhóm | Mục tiêu | Kỳ vọng | Trạng thái | nodeid |','|---|---|---|---|---|---|']
- for r in data['cases']:lines.append('| '+' | '.join(str(r.get(k,'')).replace('|','/').replace('\n',' ') for k in ('tc_id','group_name','title','expected','status','nodeid'))+' |')
+ for r in data['cases']+front_cases:lines.append('| '+' | '.join(str(r.get(k,'')).replace('|','/').replace('\n',' ') for k in ('tc_id','group_name','title','expected','status','nodeid'))+' |')
  (ROOT/'docs/test_plan.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 def main():
@@ -46,6 +49,7 @@ def main():
     for a in file.get('assertionResults',[]):cases.append(dict(tc_id='FE-'+str(len(cases)+1).zfill(3),group_name='Frontend',title=a.get('fullName',a.get('title')),expected='Assertions pass',nodeid=file.get('name'),status=a.get('status','unknown').upper(),duration_s=(a.get('duration') or 0)/1000))
    normalized=dict(run_id=run,generated_at=now(),total=raw.get('numTotalTests'),passed=raw.get('numPassedTests'),failed=raw.get('numFailedTests'),skipped=raw.get('numPendingTests'),cases=cases)
    (ROOT/'reports/frontend_test_results.json').write_text(json.dumps(normalized,indent=2,ensure_ascii=False),encoding='utf-8')
+   plan()
  subprocess.run([sys.executable,'scripts/sync_audit_docs.py'],cwd=ROOT,env=env,check=True)
  subprocess.run([sys.executable,'scripts/check_consistency.py'],cwd=ROOT,env=env,check=True)
  cov=json.loads((ROOT/'reports/coverage_summary.json').read_text())
