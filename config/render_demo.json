@@ -1,0 +1,7 @@
+{
+  "asset_api_url": "https://api.github.com/repos/thanhnha39/stock_screener/releases/assets/811726005",
+  "sha256": "e6c055e68e8b562b792187884a574ceb71f5ae1b28a1c718ae005030fee9a8fe",
+  "version": "demo-data-20261130",
+  "data_through": "2026-11-27",
+  "rows": 70089
+}
