@@ -1,5 +1,5 @@
 import { rankContext } from '../lib/rankContext';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Area,
@@ -15,7 +15,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { BarChart3, ChevronDown, Lightbulb, Layers, Search, Target, Trophy, X } from 'lucide-react';
+import { BarChart3, Lightbulb, Layers, Search, Target, Trophy, X } from 'lucide-react';
 import { useApi } from '../api/hooks';
 import { detailSchema, rankSchema, methodologyDetailsSchema } from '../api/schemas';
 import { movingAverage20 } from '../lib/stockInsights';
@@ -88,9 +88,11 @@ export default function StockDetailTab() {
   const methodology = useApi('/methodology/details', methodologyDetailsSchema);
   const symbol = params.get('symbol') || rank.data?.data.find((item) => item.rank != null)?.symbol || '';
   const [input, setInput] = useState(params.get('symbol') || '');
+  useEffect(() => { setInput(symbol); }, [symbol]);
   const [window, setWindow] = useState(60);
   const detail = useApi(symbol ? `/stock/${encodeURIComponent(symbol)}?days=1000${dateSuffix}` : null, detailSchema);
   const row = rank.data?.data.find((item) => item.symbol === symbol);
+  const exchange = row?.exchange || (detail.data?.symbol === symbol ? detail.data.exchange : null);
   const prices = detail.data?.prices ?? [];
   const latest = prices.at(-1);
   const averages = movingAverage20(prices);
@@ -170,7 +172,7 @@ export default function StockDetailTab() {
           <button type="submit">Xem</button>
           <datalist id="stock-symbols">{rank.data?.data.map((item) => <option key={item.symbol} value={item.symbol} />)}</datalist>
         </form>
-        {row?.exchange && <span className="stock-exchange">{row.exchange}<ChevronDown size={14} /></span>}
+        <span className="stock-exchange" aria-label={'Sàn niêm yết của ' + symbol} title={'Sàn niêm yết của ' + symbol}>{exchange || (detail.loading ? 'Đang tải sàn…' : 'Chưa rõ sàn')}</span>
         {row?.rank != null && (
           <div className="stock-rank">
             <Trophy size={20} />

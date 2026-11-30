@@ -210,7 +210,9 @@ def stock(symbol: str, days: int = Query(250, le=1000), date: Optional[str] = No
         if not latest.empty:
             names = ["mom_20", "rel_mom_20", "sharpe_20", "liq_value_20", "vol_surge_20", "amihud_20", "fnet_5", "fnet_10", "fbuy_days_10", "clv_5", "bp_5"]
             fv = pd.DataFrame({"factor": names, "value": [latest.iloc[0][name] for name in names]})
-    return dict(symbol=s, prices=_rec(px.sort_values("trade_date")), scores=_rec(sc.sort_values("trade_date")), latest_factors=_rec(fv))
+    metadata = db().query("SELECT exchange FROM symbols WHERE ticker=?", (s,))
+    exchange = metadata.iloc[0]["exchange"] if not metadata.empty else None
+    return dict(symbol=s, exchange=exchange, prices=_rec(px.sort_values("trade_date")), scores=_rec(sc.sort_values("trade_date")), latest_factors=_rec(fv))
 
 
 @app.get("/factors")
