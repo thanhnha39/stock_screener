@@ -12,6 +12,25 @@ demo = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(demo)
 
 
+@pytest.mark.parametrize('status', [401, 403, 404, 503])
+def test_safe_download_error_is_actionable(status, monkeypatch, capsys):
+    def fail():
+        raise demo.download_error(status)
+    monkeypatch.setattr(demo, 'prepare', fail)
+    assert demo.main() == 1
+    output = capsys.readouterr().err
+    assert 'GitHub HTTP ' + str(status) in output
+    assert 'Bearer' not in output
+
+
+def test_unknown_transport_error_does_not_expose_token(monkeypatch, capsys):
+    def fail():
+        raise RuntimeError('sensitive fixture credential')
+    monkeypatch.setattr(demo, 'prepare', fail)
+    assert demo.main() == 1
+    assert 'sensitive fixture credential' not in capsys.readouterr().err
+
+
 def bundle(tmp_path, corrupt=False, extra=None):
     files = {}
     for name, table in [('market.db', 'daily_stock'), ('evidence.db', 'test_cases')]:

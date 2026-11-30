@@ -17,6 +17,20 @@ MAX_DOWNLOAD = 150 * 1024 * 1024
 MAX_DATABASE = 400 * 1024 * 1024
 
 
+class DemoSetupError(RuntimeError):
+    """Only fixed, credential-free diagnostic messages may use this exception."""
+
+
+def download_error(status):
+    hints = {
+        401: 'Token invalid, expired or revoked; update DEMO_GITHUB_TOKEN.',
+        403: 'GitHub denied access or rate limited the request; check Contents: Read-only permission.',
+        404: 'Private asset not accessible; select stock_screener repository and Contents: Read-only.',
+    }
+    return DemoSetupError('GitHub HTTP %s. %s' %
+                          (status, hints.get(status, 'Retry the deployment later.')))
+
+
 def extract_verified(archive, target):
     with zipfile.ZipFile(archive) as z:
         names = z.namelist()
@@ -48,7 +62,7 @@ def prepare():
         raise ValueError('Demo asset must use the GitHub HTTPS API')
     token = os.environ.get('DEMO_GITHUB_TOKEN', '').strip()
     if not token:
-        raise RuntimeError('Set DEMO_GITHUB_TOKEN with Contents: read permission for this repository')
+        raise DemoSetupError('Missing DEMO_GITHUB_TOKEN in Render Environment. Add it to stock-screener-api and save.')
     base = Path(os.environ.get('SCREENER_DEMO_DIR', '/tmp/stock-screener-demo'))
     base.mkdir(parents=True, exist_ok=True)
     # Download is authenticated only to GitHub; never put the token in a URL/log.
@@ -59,7 +73,7 @@ def prepare():
         archive = staging / 'demo.zip'
         with requests.get(url, headers=headers, timeout=(15, 120), stream=True) as r:
             if r.status_code != 200:
-                raise RuntimeError('Demo download failed (HTTP %s)' % r.status_code)
+                raise download_error(r.status_code)
             size = 0
             digest = hashlib.sha256()
             with archive.open('wb') as out:
@@ -87,6 +101,9 @@ def prepare():
 def main():
     try:
         prepare()
+    except DemoSetupError as exc:
+        print('Demo bootstrap failed: ' + str(exc), file=sys.stderr, flush=True)
+        return 1
     except Exception as exc:
         # Do not print transport exception text: it can contain request metadata.
         print('Demo bootstrap failed: ' + type(exc).__name__, file=sys.stderr)
