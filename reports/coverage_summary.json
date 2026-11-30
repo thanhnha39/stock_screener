@@ -1,7 +1,7 @@
 {
-  "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
-  "generated_at": "2026-11-28T19:36:46.677241+07:00",
-  "total": 90.58402860548271,
+  "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
+  "generated_at": "2026-11-29T22:18:43.880815+07:00",
+  "total": 90.5952380952381,
   "modules": [
     {
       "module": "scripts/lock_spec.py",
@@ -59,7 +59,7 @@
     },
     {
       "module": "src/screener/audit/routes.py",
-      "stmts": 50,
+      "stmts": 52,
       "miss": 0,
       "cover_pct": 100.0
     },

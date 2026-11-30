@@ -1,0 +1,31 @@
+{
+  "git_diff_command": "git diff --stat 5c5d4fa 64ed402 -- config/spec_v1.yaml src/screener/factors/spec_v1.py src/screener/scoring/spec_v1.py src/screener/validation/spec_v11.py src/screener/validation/ic.py src/screener/store/loaders.py",
+  "git_diff_stdout": "",
+  "locked_scope_identical": true,
+  "health": {
+    "state": "OK",
+    "latest_trade_date": "2026-11-27",
+    "last_collected_at": "2026-11-27T23:05:35+07:00",
+    "data_age_days": 2,
+    "sources": [
+      {
+        "source": "ssi",
+        "n": 70089
+      },
+      {
+        "source": "ssi_index",
+        "n": 257
+      }
+    ],
+    "latest_scored_date": "2026-11-27",
+    "disclaimer": "Công cụ phân tích học thuật. Không phải khuyến nghị đầu tư."
+  },
+  "expected_latest_session": "2026-11-27",
+  "latest_session_matches": true,
+  "sensitivity_mismatched_days": [
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09"
+  ],
+  "sensitivity_action": "Annotation only; exact original factor/universe/index inputs not established. Stock snapshot alone is not proof of identical evaluation sample."
+}

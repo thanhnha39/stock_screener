@@ -1,0 +1,9 @@
+{
+  "scope": "All blobs reachable from local Git refs (--all); excludes unreachable objects and remote-only history",
+  "blobs_scanned": 372,
+  "current_env_secrets_checked": 3,
+  "tracked_env_paths": [],
+  "findings": [],
+  "secret_values_logged": false,
+  "limitations": "Pattern and known-value scan cannot prove absence of every historical unknown secret."
+}

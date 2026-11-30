@@ -1,6 +1,6 @@
 {
-  "run_id": "consistency-2026-11-28T195328.386418_0700",
-  "generated_at": "2026-11-28T19:53:28.386418+07:00",
+  "run_id": "consistency-2026-11-29T221916.383578_0700",
+  "generated_at": "2026-11-29T22:19:16.383578+07:00",
   "status": "COMPLETE",
   "checks": [
     {
@@ -147,9 +147,19 @@
           "excerpt": "- One-row explanation: 62800 current SSI rows through cutoff excluding the latest repair-mode inserts versus 62799 locked rows. Extra non-repair key: [{\"symbol\": \"VBG\", \"trade_date\": \"2026-07-28\", \"source\": \"ssi\", \"change_type\": \"added_sinc"
         },
         {
+          "file": "docs/decision_log.md",
+          "line": 75,
+          "excerpt": "- Git diff hai commit 5c5d4fa và 64ed402 trong sáu tệp khóa trả rỗng; giữ nguyên tag."
+        },
+        {
           "file": "docs/test_plan.md",
           "line": 25,
           "excerpt": "| TC-534B9F7118 | Nhất quán | test fingerprint negative 62800 is not 62799 | Fixtures and explicit assertions at nodeid; no live account data | All assertions in tests/test_audit_preflight.py::test_fingerprint_negative_62800_is_not_62799 pa"
+        },
+        {
+          "file": "frontend/src/lib/auditVietnamese.ts",
+          "line": 57,
+          "excerpt": " audit_get_schema:'Kiểm tra cấu trúc phản hồi API kiểm toán',faults_and_real_events_are_not_combined:'Không trộn sự kiện giả lập với sự kiện thực',audit_numbers_missing_is_404:'Trả HTTP 404 khi chưa có nguồn số liệu kiểm toán',consistency_a"
         }
       ],
       "sources": [

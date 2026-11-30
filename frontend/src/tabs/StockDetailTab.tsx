@@ -1,3 +1,4 @@
+import { rankContext } from '../lib/rankContext';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -83,7 +84,7 @@ export default function StockDetailTab() {
   const [params, setParams] = useSearchParams();
   const selectedDate = params.get('date');
   const dateSuffix = selectedDate ? '&date=' + encodeURIComponent(selectedDate) : '';
-  const rank = useApi('/rank?top=2000&include_excluded=true' + dateSuffix, rankSchema);
+  const rank = useApi('/rank?top=2000&include_excluded=true&' + rankContext(params).toString(), rankSchema);
   const methodology = useApi('/methodology/details', methodologyDetailsSchema);
   const symbol = params.get('symbol') || rank.data?.data.find((item) => item.rank != null)?.symbol || '';
   const [input, setInput] = useState(params.get('symbol') || '');

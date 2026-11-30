@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T19:53:20.044993+07:00",
-  "git_head": "f08a8d03da1786d668f939347edf0748007c8889",
+  "generated_at": "2026-11-29T22:19:08.983548+07:00",
+  "git_head": "28ea18394e171b9d1726917ea726aa3179e36c0d",
   "built_from": {
     "spec.spec_version": "config/spec_v1.yaml",
     "spec.tag": "config/spec_v1_1.lock.json / git / src/screener/scoring/spec_v1.py",
@@ -230,7 +230,7 @@
     "passed": 99,
     "failed": 0,
     "skipped": 0,
-    "coverage_pct": 90.58402860548271,
+    "coverage_pct": 90.5952380952381,
     "core_coverage_pct": 91.23867069486406,
     "coverage_threshold": 80,
     "modules": [
@@ -290,7 +290,7 @@
       },
       {
         "module": "src/screener/audit/routes.py",
-        "stmts": 50,
+        "stmts": 52,
         "miss": 0,
         "cover_pct": 100.0
       },
@@ -474,7 +474,8 @@
         "miss": 1,
         "cover_pct": 95.65217391304348
       }
-    ]
+    ],
+    "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344"
   },
   "technical_evidence": {
     "neo_status": "NEO chưa khả dụng / chưa cấu hình",
@@ -488,10 +489,11 @@
       "WARN": 7
     },
     "frontend": {
-      "total": 23,
-      "passed": 23,
+      "total": 29,
+      "passed": 29,
       "failed": 0,
       "skipped": 0
     }
-  }
+  },
+  "quality_run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344"
 }

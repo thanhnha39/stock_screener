@@ -1,0 +1,77 @@
+{
+  "quality_run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
+  "python": {
+    "total": 99,
+    "passed": 99,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0
+  },
+  "combined_total": 128,
+  "coverage_total": 90.5952380952381,
+  "coverage_core": {
+    "percent": 91.23867069486406,
+    "by_group": {
+      "gate": 92.20779220779221,
+      "api": 80.95238095238095,
+      "factors": 97.05882352941177,
+      "ingest": 87.55760368663594,
+      "providers": 94.4636678200692,
+      "quality": 100.0,
+      "scoring": 97.31543624161074,
+      "validation": 97.70992366412214
+    },
+    "passed": true
+  },
+  "core_files_below_80": [
+    {
+      "module": "src/screener/api/main.py",
+      "stmts": 230,
+      "miss": 55,
+      "cover_pct": 76.08695652173913
+    },
+    {
+      "module": "src/screener/store/loaders.py",
+      "stmts": 22,
+      "miss": 7,
+      "cover_pct": 68.18181818181819
+    }
+  ],
+  "protected_hashes_unchanged": {
+    "data/screener.db": true,
+    "config/spec_v1.yaml": true,
+    "config/spec_v1_1.lock.json": true,
+    "reports/spec_v11_evaluation.json": true
+  },
+  "isolated_eod": {
+    "before_target_rows": 853,
+    "after_target_rows": 853,
+    "active_symbols": 1429,
+    "not_present_in_target_session": 576,
+    "collection_status_counts": [
+      [
+        "empty",
+        316
+      ],
+      [
+        "ok",
+        3
+      ],
+      [
+        "stale",
+        260
+      ]
+    ]
+  },
+  "report_files": {
+    "reports/test_results.json": "0b30acbc5baaed60cdadf3bd079bdc05f13eace3f8e156d282112b3b918cce33",
+    "reports/frontend_test_results.json": "c84e6539a46bb12d6674378b609fa529694bcd0c4658d4e4aa892e0520a33523",
+    "reports/coverage.json": "d9cb25c68f9cbaac4be303586a7d3c115d15d68ced8fa34ec3e2361ca2afcd46",
+    "reports/numbers.json": "0bd751bceea904d0abd08d5bb9d1cd7c0236bf9d89a1782cb006ac9dcfca196d"
+  }
+}

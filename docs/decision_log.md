@@ -67,3 +67,12 @@ GET /validation/supplementary chỉ đọc file bổ sung nếu có và primary_
 - API GET endpoints read prebuilt evidence. Market GET DB handle is read-only and does not apply schema migrations. Operational ingestion uses a separate validator/write guard; it blocks changed business values for existing pre-cutoff rows and logs into the auxiliary evidence DB. This does not retroactively repair already drifted live rows.
 - C-03 WARN distinguishes tag target and lock-time HEAD; C-06 WARN retains historical journal citations alongside generated current facts; C-07 WARN explains the extra entry session excluded by the evaluator; C-08 WARN lacks original pre-exclusion totals/overlap; C-10 WARN notes no exact prohibited-phrase lexicon supplied while disclaimers remain present. These are evidence limitations, not suppressed failures.
 - Kết quả chính không đổi: hash 60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce. Verification: reports/audit/invariance.json. No live market DB was changed by the audit suite; tests used the audit copy/fixtures.
+
+
+## 2026-11-29 — Rà soát bằng chứng, không đổi luật khóa
+
+- Chạy lại quality suite một lần trên DB kiểm toán cách ly; thu bù phiên 27/11 trên bản sao riêng, không ghi DB sống.
+- Git diff hai commit 5c5d4fa và 64ed402 trong sáu tệp khóa trả rỗng; giữ nguyên tag.
+- OHLC FPT ngày 27/11 trả close, high, low, open, symbol, tradingDate, value, volume; không có trường adjusted/reference trong phản hồi mẫu này. Chỉ lưu tên trường vào báo cáo kiểm toán.
+- Độ nhạy đang dùng mẫu thăm dò khác mẫu gốc tại 05/11, 06/11, 09/11/2026. Snapshot cổ phiếu khớp băm, nhưng provenance đầy đủ của universe và yếu tố gốc chưa được chứng minh, nên chưa đủ cơ sở tái chạy và gọi đó là cùng mẫu khóa. Không chạy lại hoặc ghi đè kết quả; ghi chú trực tiếp dưới bảng và đổi nhãn baseline thành cấu hình gốc trên mẫu thăm dò.
+- Đổi tiêu đề khối nội bộ SSI để nói rõ không phải đối chiếu SSI–NEO.

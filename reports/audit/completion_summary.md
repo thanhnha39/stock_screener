@@ -1,8 +1,8 @@
 # Kết quả kiểm toán kỹ thuật
 
-- Nhánh: feat/audit-evidence; HEAD mã khi sinh số liệu: `f08a8d03da1786d668f939347edf0748007c8889`.
-- Python: 99/99 đạt. Frontend: 23/23 đạt.
-- Độ phủ tổng: 90.58%; nhóm lõi: 91.24%; ngưỡng: 80%.
+- Nhánh: feat/audit-evidence; HEAD mã khi sinh số liệu: `28ea18394e171b9d1726917ea726aa3179e36c0d`.
+- Python: 99/99 đạt. Frontend: 29/29 đạt.
+- Độ phủ tổng: 90.60%; nhóm lõi: 91.24%; ngưỡng: 80%.
 - Giả lập lỗi: 12/12 kịch bản đạt, tách khỏi sự kiện thực.
 - Nội bộ SSI: 30 mẫu thật; lệch lớn nhất 0.0 bps.
 - NEO: NEO chưa khả dụng / chưa cấu hình.

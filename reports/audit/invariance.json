@@ -5,11 +5,6 @@
       "after": "60df1ad9af0b61e8bc8a2338ea0bfa199f309c38d136fc0f528625bb3eb756ce",
       "unchanged": true
     },
-    "reports/spec_v11_supplementary.json": {
-      "before": "5f653385e9d76c5aeef5a7adf482680a47d5c05a645fac943d818692361dd2d4",
-      "after": "5f653385e9d76c5aeef5a7adf482680a47d5c05a645fac943d818692361dd2d4",
-      "unchanged": true
-    },
     "config/spec_v1.yaml": {
       "before": "2acd3e8dee5fab9538a287dc773f7766e0f614530dc7c7f1ec33f6a27f0ecff6",
       "after": "2acd3e8dee5fab9538a287dc773f7766e0f614530dc7c7f1ec33f6a27f0ecff6",
@@ -21,7 +16,7 @@
       "unchanged": true
     }
   },
-  "eval_tables": {},
   "all_unchanged": true,
-  "note": "No eval_* tables exist in baseline; saved primary/config/lock unchanged"
+  "eval_tables": {},
+  "note": "No eval_* tables exist in this project baseline"
 }

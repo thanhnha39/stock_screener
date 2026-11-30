@@ -1,0 +1,57 @@
+[
+  {
+    "name": "ranking",
+    "errors": [],
+    "failed": [],
+    "alerts": [],
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  {
+    "name": "stock",
+    "errors": [],
+    "failed": [],
+    "alerts": [],
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  {
+    "name": "market",
+    "errors": [],
+    "failed": [],
+    "alerts": [],
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  {
+    "name": "validation",
+    "errors": [],
+    "failed": [],
+    "alerts": [],
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  {
+    "name": "data",
+    "errors": [],
+    "failed": [],
+    "alerts": [],
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  {
+    "name": "methodology",
+    "errors": [],
+    "failed": [],
+    "alerts": [],
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  {
+    "name": "historical-custom-navigation",
+    "link": "/stock?date=2026-11-10&min_value=2000000000&w_momentum=0.4&w_liquidity=0.2&w_foreign=0.2&w_supply_demand=0.2&symbol=VIC",
+    "request": "http://127.0.0.1:8000/rank?top=2000&include_excluded=true&date=2026-11-10&min_value=2000000000&w_momentum=0.4&w_liquidity=0.2&w_foreign=0.2&w_supply_demand=0.2",
+    "asof": "Nhóm\tYếu tố\tGiá trị\tz\tPhân vị\tTrạng thái\n\nĐộng lượng\n?\n(3)\n\tmom_20– Lợi suất 20 phiên\t+9%\t0,82\t\n82\n\tHợp lệ\nsharpe_20– Sharpe 20 phiên\t+3,69\t0,74\t\n76\n\tHợp lệ\nrel_mom_20– Lợi suất tương đối 20 phiên\t+7,6%\t0,74\t\n79\n\tHợp lệ\n\nThanh khoản\n?\n(3)\n\tliq_value_20– GTGD trung bình 20 phiên\t529 tỷ\t2,11\t\n99\n\tHợp lệ\nvol_surge_20– Đột biến khối lượng\t-39,4%\t-0,91\t\n18\n\tHợp lệ\namihud_20– Độ sâu thanh khoản (ít trượt giá) ?\t+10,298\t1,86\t\n97\n\tHợp lệ\n\nDòng tiền NN\n?\n(3)\n\tfnet_5– Tỷ trọng ngoại ròng 5 phiên\t+4%\t0,53\t\n81\n\tHợp lệ\nfnet_10– Tỷ trọng ngoại ròng 10 phiên\t-8,5%\t-0,91\t\n14\n\tHợp lệ\nfbuy_days_10– Tỷ lệ phiên ngoại mua ròng (cửa sổ 10 phiên)\t40% phiên hợp lệ\t-0,2\t\n42\n\tHợp lệ\n\nCung–cầu\n?\n(2)\n\tclv_5– Vị thế giá đóng cửa 5p (gần đỉnh phiên) ?\t+0,33\t0,68\t\n73\n\tHợp lệ\nbp_5– Áp lực mua chủ động 5p ?\t+0,33\t1,03\t\n85\n\tHợp lệ",
+    "passed": true
+  }
+]

@@ -1,1101 +1,1100 @@
 {
-  "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
-  "generated_at": "2026-11-28T19:36:44.195816+07:00",
+  "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
+  "generated_at": "2026-11-29T22:18:42.136927+07:00",
   "total": 99,
   "passed": 99,
   "failed": 0,
   "skipped": 0,
   "cases": [
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-5417839F95",
       "group_name": "API",
       "title": "test audit get schema[numbers]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[numbers] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[numbers]",
       "status": "PASSED",
-      "duration_s": 0.030356899951584637,
-      "created_at": "2026-11-28T19:26:44.156145+07:00"
+      "duration_s": 0.10590419999789447,
+      "created_at": "2026-11-29T22:05:42.571587+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-601E731019",
       "group_name": "API",
       "title": "test audit get schema[consistency]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[consistency] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[consistency]",
       "status": "PASSED",
-      "duration_s": 0.061195499962195754,
-      "created_at": "2026-11-28T19:26:44.230218+07:00"
+      "duration_s": 0.04173709999304265,
+      "created_at": "2026-11-29T22:05:42.630917+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-BCBF2D854A",
       "group_name": "API",
       "title": "test audit get schema[failover-tests]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[failover-tests] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[failover-tests]",
       "status": "PASSED",
-      "duration_s": 0.0351856000488624,
-      "created_at": "2026-11-28T19:26:44.286174+07:00"
+      "duration_s": 0.06394279992673546,
+      "created_at": "2026-11-29T22:05:42.709267+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-0D92F36F89",
       "group_name": "API",
       "title": "test audit get schema[failover-events]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[failover-events] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[failover-events]",
       "status": "PASSED",
-      "duration_s": 0.03524110000580549,
-      "created_at": "2026-11-28T19:26:44.329837+07:00"
+      "duration_s": 0.07769740000367165,
+      "created_at": "2026-11-29T22:05:42.811403+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-10B5B6B4D0",
       "group_name": "API",
       "title": "test audit get schema[crosscheck]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[crosscheck] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[crosscheck]",
       "status": "PASSED",
-      "duration_s": 0.02288770000450313,
-      "created_at": "2026-11-28T19:26:44.360549+07:00"
+      "duration_s": 0.06964769994374365,
+      "created_at": "2026-11-29T22:05:42.904182+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-4DFB6A59A6",
       "group_name": "API",
       "title": "test audit get schema[test-plan]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[test-plan] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[test-plan]",
       "status": "PASSED",
-      "duration_s": 0.03927179996389896,
-      "created_at": "2026-11-28T19:26:44.413955+07:00"
+      "duration_s": 0.0715896999463439,
+      "created_at": "2026-11-29T22:05:43.001119+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-E6281AFA1E",
       "group_name": "API",
       "title": "test audit get schema[coverage]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[coverage] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[coverage]",
       "status": "PASSED",
-      "duration_s": 0.017523900023661554,
-      "created_at": "2026-11-28T19:26:44.440047+07:00"
+      "duration_s": 0.06573970010504127,
+      "created_at": "2026-11-29T22:05:43.090724+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-FBBA417AB2",
       "group_name": "API",
       "title": "test audit get schema[data-lock]",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_get_schema[data-lock] pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_get_schema[data-lock]",
       "status": "PASSED",
-      "duration_s": 0.020625699893571436,
-      "created_at": "2026-11-28T19:26:44.468221+07:00"
+      "duration_s": 0.07858029997441918,
+      "created_at": "2026-11-29T22:05:43.192734+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-61140B7525",
       "group_name": "API",
       "title": "test faults and real events are not combined",
       "expected": "All assertions in tests/test_audit_api.py::test_faults_and_real_events_are_not_combined pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_faults_and_real_events_are_not_combined",
       "status": "PASSED",
-      "duration_s": 0.08239380002487451,
-      "created_at": "2026-11-28T19:26:44.559595+07:00"
+      "duration_s": 0.10954949993174523,
+      "created_at": "2026-11-29T22:05:43.323224+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-9A9CD70A02",
       "group_name": "API",
       "title": "test audit numbers missing is 404",
       "expected": "All assertions in tests/test_audit_api.py::test_audit_numbers_missing_is_404 pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_api.py::test_audit_numbers_missing_is_404",
       "status": "PASSED",
-      "duration_s": 0.014035799889825284,
-      "created_at": "2026-11-28T19:26:44.587573+07:00"
+      "duration_s": 0.05539270001463592,
+      "created_at": "2026-11-29T22:05:43.401009+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-CONS-01",
       "group_name": "Nhất quán",
       "title": "Accepted historical mismatches remain explicit WARN",
       "expected": "No FAIL; C04 and C09H are WARN with explanations",
       "nodeid": "tests/test_audit_consistency.py::test_consistency_accepted_exceptions",
       "status": "PASSED",
-      "duration_s": 0.12093249999452382,
-      "created_at": "2026-11-28T19:26:44.718675+07:00"
+      "duration_s": 1.7496837000362575,
+      "created_at": "2026-11-29T22:05:45.190024+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-CONS-02",
       "group_name": "Nhất quán",
       "title": "Parameters in generated numbers have provenance",
       "expected": "Every key parameter has a source and missing metrics have reasons",
       "nodeid": "tests/test_audit_consistency.py::test_numbers_provenance",
       "status": "PASSED",
-      "duration_s": 0.0006926000351086259,
-      "created_at": "2026-11-28T19:26:44.731262+07:00"
+      "duration_s": 0.0017070999601855874,
+      "created_at": "2026-11-29T22:05:45.225006+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-1E11553A4E",
       "group_name": "Nhất quán",
       "title": "test neo retry and all read methods",
       "expected": "All assertions in tests/test_audit_core_coverage.py::test_neo_retry_and_all_read_methods pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_core_coverage.py::test_neo_retry_and_all_read_methods",
       "status": "PASSED",
-      "duration_s": 0.006057100021280348,
-      "created_at": "2026-11-28T19:26:44.746987+07:00"
+      "duration_s": 0.0028865999775007367,
+      "created_at": "2026-11-29T22:05:45.239967+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-85B3BD089C",
       "group_name": "Nhất quán",
       "title": "test market stream auth subscription and failed reconnect",
       "expected": "All assertions in tests/test_audit_core_coverage.py::test_market_stream_auth_subscription_and_failed_reconnect pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_core_coverage.py::test_market_stream_auth_subscription_and_failed_reconnect",
       "status": "PASSED",
-      "duration_s": 0.10404130001552403,
-      "created_at": "2026-11-28T19:26:44.862222+07:00"
+      "duration_s": 0.1959717000136152,
+      "created_at": "2026-11-29T22:05:45.447106+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-8BDFF26974",
       "group_name": "Nhất quán",
       "title": "test quality crosscheck and coverage",
       "expected": "All assertions in tests/test_audit_core_coverage.py::test_quality_crosscheck_and_coverage pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_core_coverage.py::test_quality_crosscheck_and_coverage",
       "status": "PASSED",
-      "duration_s": 0.05924510001204908,
-      "created_at": "2026-11-28T19:26:44.936313+07:00"
+      "duration_s": 0.1217721999855712,
+      "created_at": "2026-11-29T22:05:45.594372+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-77B28A797F",
       "group_name": "Nhất quán",
       "title": "test validation supplementary paths on synthetic panel",
       "expected": "All assertions in tests/test_audit_core_coverage.py::test_validation_supplementary_paths_on_synthetic_panel pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_core_coverage.py::test_validation_supplementary_paths_on_synthetic_panel",
       "status": "PASSED",
-      "duration_s": 57.13717500003986,
-      "created_at": "2026-11-28T19:27:42.089010+07:00"
+      "duration_s": 217.13463300000876,
+      "created_at": "2026-11-29T22:09:22.751108+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-LOCK-AUDIT-01",
       "group_name": "Khóa",
       "title": "Build lock in isolated fixture and verify fingerprint",
       "expected": "Temporary lock matches only temporary data; real lock untouched",
       "nodeid": "tests/test_audit_gate_coverage.py::test_lock_cli_on_isolated_database",
       "status": "PASSED",
-      "duration_s": 0.14220960007514805,
-      "created_at": "2026-11-28T19:27:42.247920+07:00"
+      "duration_s": 0.2643666999647394,
+      "created_at": "2026-11-29T22:09:23.044366+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-LOCK-AUDIT-02",
       "group_name": "Khóa",
       "title": "Lock builder refuses absent DB or missing required config",
       "expected": "Failure before producing a lock",
       "nodeid": "tests/test_audit_gate_coverage.py::test_lock_cli_refuses_invalid_inputs",
       "status": "PASSED",
-      "duration_s": 0.08834860008209944,
-      "created_at": "2026-11-28T19:27:42.351262+07:00"
+      "duration_s": 0.17483669996727258,
+      "created_at": "2026-11-29T22:09:23.244836+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-534B9F7118",
       "group_name": "Nhất quán",
       "title": "test fingerprint negative 62800 is not 62799",
       "expected": "All assertions in tests/test_audit_preflight.py::test_fingerprint_negative_62800_is_not_62799 pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_preflight.py::test_fingerprint_negative_62800_is_not_62799",
       "status": "PASSED",
-      "duration_s": 0.0002614000113680959,
-      "created_at": "2026-11-28T19:27:42.373011+07:00"
+      "duration_s": 0.0010846999939531088,
+      "created_at": "2026-11-29T22:09:23.275555+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-3EFE97C121",
       "group_name": "Nhất quán",
       "title": "test equal row counts do not hide changed values",
       "expected": "All assertions in tests/test_audit_preflight.py::test_equal_row_counts_do_not_hide_changed_values pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_preflight.py::test_equal_row_counts_do_not_hide_changed_values",
       "status": "PASSED",
-      "duration_s": 0.0003730000462383032,
-      "created_at": "2026-11-28T19:27:42.383845+07:00"
+      "duration_s": 0.0012181000784039497,
+      "created_at": "2026-11-29T22:09:23.304993+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-D428BB6929",
       "group_name": "Nhất quán",
       "title": "test matching fingerprint ignores location only",
       "expected": "All assertions in tests/test_audit_preflight.py::test_matching_fingerprint_ignores_location_only pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_preflight.py::test_matching_fingerprint_ignores_location_only",
       "status": "PASSED",
-      "duration_s": 0.0004510000580921769,
-      "created_at": "2026-11-28T19:27:42.399959+07:00"
+      "duration_s": 0.0018248000415042043,
+      "created_at": "2026-11-29T22:09:23.339739+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-1DF805C2EC",
       "group_name": "Nhất quán",
       "title": "test reconstructed snapshot really matches lock",
       "expected": "All assertions in tests/test_audit_preflight.py::test_reconstructed_snapshot_really_matches_lock pass (auto-registered existing test)",
       "nodeid": "tests/test_audit_preflight.py::test_reconstructed_snapshot_really_matches_lock",
       "status": "PASSED",
-      "duration_s": 0.4592185999499634,
-      "created_at": "2026-11-28T19:27:42.875343+07:00"
+      "duration_s": 1.886966299964115,
+      "created_at": "2026-11-29T22:09:25.254953+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-DATA-RO-01",
       "group_name": "Dữ liệu",
       "title": "Read-only API handle cannot write",
       "expected": "SQLite rejects writes while SELECT succeeds",
       "nodeid": "tests/test_audit_readonly.py::test_readonly_handle_refuses_writes",
       "status": "PASSED",
-      "duration_s": 0.027602900052443147,
-      "created_at": "2026-11-28T19:27:42.916250+07:00"
+      "duration_s": 0.02257979998830706,
+      "created_at": "2026-11-29T22:09:25.293135+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-DATA-RO-02",
       "group_name": "Dữ liệu",
       "title": "Operational ingestion blocks pre-cutoff overwrites",
       "expected": "Keep old close, allow new session, record auxiliary warning",
       "nodeid": "tests/test_audit_readonly.py::test_operational_guard_on_fixture",
       "status": "PASSED",
-      "duration_s": 0.19620279991067946,
-      "created_at": "2026-11-28T19:27:43.127444+07:00"
+      "duration_s": 0.11645730002783239,
+      "created_at": "2026-11-29T22:09:25.424907+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-C0747E0593",
       "group_name": "Dữ liệu",
       "title": "test backfill idempotent and raw saved",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_backfill_idempotent_and_raw_saved pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_backfill_idempotent_and_raw_saved",
       "status": "PASSED",
-      "duration_s": 0.05383550003170967,
-      "created_at": "2026-11-28T19:27:43.192456+07:00"
+      "duration_s": 0.1292557999258861,
+      "created_at": "2026-11-29T22:09:25.566142+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-D8F87B0565",
       "group_name": "Dữ liệu",
       "title": "test daily update uses recovery overlap window",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_daily_update_uses_recovery_overlap_window pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_daily_update_uses_recovery_overlap_window",
       "status": "PASSED",
-      "duration_s": 0.0962578000035137,
-      "created_at": "2026-11-28T19:27:43.301648+07:00"
+      "duration_s": 0.2960793999955058,
+      "created_at": "2026-11-29T22:09:25.878815+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-47D0B979C0",
       "group_name": "Dữ liệu",
       "title": "test daily history without target is stale but still saved",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_daily_history_without_target_is_stale_but_still_saved pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_daily_history_without_target_is_stale_but_still_saved",
       "status": "PASSED",
-      "duration_s": 0.017317299963906407,
-      "created_at": "2026-11-28T19:27:43.330515+07:00"
+      "duration_s": 0.1265895999968052,
+      "created_at": "2026-11-29T22:09:26.034895+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-DB5D5D5848",
       "group_name": "Dữ liệu",
       "title": "test daily target is ok even when response is unsorted",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_daily_target_is_ok_even_when_response_is_unsorted pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_daily_target_is_ok_even_when_response_is_unsorted",
       "status": "PASSED",
-      "duration_s": 0.017519199987873435,
-      "created_at": "2026-11-28T19:27:43.356063+07:00"
+      "duration_s": 0.06817540002521127,
+      "created_at": "2026-11-29T22:09:26.129293+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-12A88652EA",
       "group_name": "Dữ liệu",
       "title": "test repair only inserts missing dates and preserves existing price",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_repair_only_inserts_missing_dates_and_preserves_existing_price pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_repair_only_inserts_missing_dates_and_preserves_existing_price",
       "status": "PASSED",
-      "duration_s": 0.03913040005136281,
-      "created_at": "2026-11-28T19:27:43.403833+07:00"
+      "duration_s": 0.07644040009472519,
+      "created_at": "2026-11-29T22:09:26.224679+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-693F4D6776",
       "group_name": "Dữ liệu",
       "title": "test failover recorded in source and log",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_failover_recorded_in_source_and_log pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_failover_recorded_in_source_and_log",
       "status": "PASSED",
-      "duration_s": 0.024392800056375563,
-      "created_at": "2026-11-28T19:27:43.438438+07:00"
+      "duration_s": 0.057808500016108155,
+      "created_at": "2026-11-29T22:09:26.298171+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-BA152D27BB",
       "group_name": "Dữ liệu",
       "title": "test both sources down logs failure without crash",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_both_sources_down_logs_failure_without_crash pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_both_sources_down_logs_failure_without_crash",
       "status": "PASSED",
-      "duration_s": 0.003864099970087409,
-      "created_at": "2026-11-28T19:27:43.452002+07:00"
+      "duration_s": 0.007353699998930097,
+      "created_at": "2026-11-29T22:09:26.326487+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-592AD1CC10",
       "group_name": "Dữ liệu",
       "title": "test panel prefers primary and uses backup for gaps",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_panel_prefers_primary_and_uses_backup_for_gaps pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_panel_prefers_primary_and_uses_backup_for_gaps",
       "status": "PASSED",
-      "duration_s": 0.011972700012847781,
-      "created_at": "2026-11-28T19:27:43.475899+07:00"
+      "duration_s": 0.04170309996698052,
+      "created_at": "2026-11-29T22:09:26.389600+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-EA21410DBA",
       "group_name": "Dữ liệu",
       "title": "test universe fallback when all sources fail",
       "expected": "All assertions in tests/test_collector_pipeline.py::test_universe_fallback_when_all_sources_fail pass (auto-registered existing test)",
       "nodeid": "tests/test_collector_pipeline.py::test_universe_fallback_when_all_sources_fail",
       "status": "PASSED",
-      "duration_s": 0.002721099997870624,
-      "created_at": "2026-11-28T19:27:43.486955+07:00"
+      "duration_s": 0.00914300000295043,
+      "created_at": "2026-11-29T22:09:26.420973+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-C4FC2CC681",
       "group_name": "Yếu tố",
       "title": "test momentum hand calculated",
       "expected": "All assertions in tests/test_factors_scoring.py::test_momentum_hand_calculated pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_momentum_hand_calculated",
       "status": "PASSED",
-      "duration_s": 0.01675870001781732,
-      "created_at": "2026-11-28T19:27:43.511451+07:00"
+      "duration_s": 0.06937870010733604,
+      "created_at": "2026-11-29T22:09:26.512917+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-5A9C0FB75F",
       "group_name": "Yếu tố",
       "title": "test liquidity turnover and amihud",
       "expected": "All assertions in tests/test_factors_scoring.py::test_liquidity_turnover_and_amihud pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_liquidity_turnover_and_amihud",
       "status": "PASSED",
-      "duration_s": 0.011223000008612871,
-      "created_at": "2026-11-28T19:27:43.532227+07:00"
+      "duration_s": 0.07124299998395145,
+      "created_at": "2026-11-29T22:09:26.610768+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-D5C6DCE714",
       "group_name": "Yếu tố",
       "title": "test foreign ratio and missing is nan not zero",
       "expected": "All assertions in tests/test_factors_scoring.py::test_foreign_ratio_and_missing_is_nan_not_zero pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_foreign_ratio_and_missing_is_nan_not_zero",
       "status": "PASSED",
-      "duration_s": 0.02512939996086061,
-      "created_at": "2026-11-28T19:27:43.565110+07:00"
+      "duration_s": 0.0882080999435857,
+      "created_at": "2026-11-29T22:09:26.721513+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-293F5B6DB3",
       "group_name": "Yếu tố",
       "title": "test supply demand factors",
       "expected": "All assertions in tests/test_factors_scoring.py::test_supply_demand_factors pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_supply_demand_factors",
       "status": "PASSED",
-      "duration_s": 0.02232769993133843,
-      "created_at": "2026-11-28T19:27:43.596815+07:00"
+      "duration_s": 0.09574640006758273,
+      "created_at": "2026-11-29T22:09:26.839173+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-5D6797E5E7",
       "group_name": "Không nhìn trước",
       "title": "test no lookahead future changes do not alter past",
       "expected": "All assertions in tests/test_factors_scoring.py::test_no_lookahead_future_changes_do_not_alter_past pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_no_lookahead_future_changes_do_not_alter_past",
       "status": "PASSED",
-      "duration_s": 0.32846420002169907,
-      "created_at": "2026-11-28T19:27:43.934263+07:00"
+      "duration_s": 0.6387278999900445,
+      "created_at": "2026-11-29T22:09:27.499757+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-C086DA624F",
       "group_name": "Chấm điểm",
       "title": "test winsorize zscore",
       "expected": "All assertions in tests/test_factors_scoring.py::test_winsorize_zscore pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_winsorize_zscore",
       "status": "PASSED",
-      "duration_s": 0.007028799969702959,
-      "created_at": "2026-11-28T19:27:43.958581+07:00"
+      "duration_s": 0.012386900023557246,
+      "created_at": "2026-11-29T22:09:27.538582+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-F04BB22E8A",
       "group_name": "Chấm điểm",
       "title": "test ranking weights and sign",
       "expected": "All assertions in tests/test_factors_scoring.py::test_ranking_weights_and_sign pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_ranking_weights_and_sign",
       "status": "PASSED",
-      "duration_s": 0.27651539992075413,
-      "created_at": "2026-11-28T19:27:44.249546+07:00"
+      "duration_s": 0.5435492000542581,
+      "created_at": "2026-11-29T22:09:28.099877+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-90BB3D24E2",
       "group_name": "Chấm điểm",
       "title": "test filters and missing groups reweighted",
       "expected": "All assertions in tests/test_factors_scoring.py::test_filters_and_missing_groups_reweighted pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_filters_and_missing_groups_reweighted",
       "status": "PASSED",
-      "duration_s": 0.2791397001128644,
-      "created_at": "2026-11-28T19:27:44.544543+07:00"
+      "duration_s": 0.24606529995799065,
+      "created_at": "2026-11-29T22:09:28.363721+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-A96F8FDCB9",
       "group_name": "Chấm điểm",
       "title": "test excluded names do not distort cross section",
       "expected": "All assertions in tests/test_factors_scoring.py::test_excluded_names_do_not_distort_cross_section pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_excluded_names_do_not_distort_cross_section",
       "status": "PASSED",
-      "duration_s": 0.4310261000646278,
-      "created_at": "2026-11-28T19:27:44.996076+07:00"
+      "duration_s": 0.5152524999575689,
+      "created_at": "2026-11-29T22:09:28.896571+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-CB02759BF4",
       "group_name": "Chấm điểm",
       "title": "test explanation mentions rank and groups",
       "expected": "All assertions in tests/test_factors_scoring.py::test_explanation_mentions_rank_and_groups pass (auto-registered existing test)",
       "nodeid": "tests/test_factors_scoring.py::test_explanation_mentions_rank_and_groups",
       "status": "PASSED",
-      "duration_s": 0.16547539993189275,
-      "created_at": "2026-11-28T19:27:45.174026+07:00"
+      "duration_s": 0.3802471000235528,
+      "created_at": "2026-11-29T22:09:29.297725+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-01",
       "group_name": "Chuyển nguồn",
       "title": "SSI timeout",
       "expected": "Fallback NEO with source=neo",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-01]",
       "status": "PASSED",
-      "duration_s": 0.062877899967134,
-      "created_at": "2026-11-28T19:27:45.254758+07:00"
+      "duration_s": 0.13919100002385676,
+      "created_at": "2026-11-29T22:09:29.466422+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-02",
       "group_name": "Chuyển nguồn",
       "title": "SSI HTTP 5xx",
       "expected": "Circuit breaker skips SSI",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-02]",
       "status": "PASSED",
-      "duration_s": 0.06232239992823452,
-      "created_at": "2026-11-28T19:27:45.344054+07:00"
+      "duration_s": 0.07897799997590482,
+      "created_at": "2026-11-29T22:09:29.597748+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-03",
       "group_name": "Chuyển nguồn",
       "title": "SSI 401",
       "expected": "Refresh once then use NEO",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-03]",
       "status": "PASSED",
-      "duration_s": 0.063164500053972,
-      "created_at": "2026-11-28T19:27:45.439801+07:00"
+      "duration_s": 0.09197249996941537,
+      "created_at": "2026-11-29T22:09:29.726365+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-04",
       "group_name": "Chuyển nguồn",
       "title": "Empty result",
       "expected": "Fallback on suspicious empty; all-empty not failed",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-04]",
       "status": "PASSED",
-      "duration_s": 0.011747999931685627,
-      "created_at": "2026-11-28T19:27:45.479995+07:00"
+      "duration_s": 0.019692600006237626,
+      "created_at": "2026-11-29T22:09:29.784784+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-05",
       "group_name": "Chuyển nguồn",
       "title": "Malformed schema",
       "expected": "Validated adapter rejects schema and uses NEO",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-05]",
       "status": "PASSED",
-      "duration_s": 0.05299430002924055,
-      "created_at": "2026-11-28T19:27:45.578006+07:00"
+      "duration_s": 0.0918392000021413,
+      "created_at": "2026-11-29T22:09:29.936169+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-06",
       "group_name": "Chuyển nguồn",
       "title": "Both sources down",
       "expected": "failed log, no partial stock write",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-06]",
       "status": "PASSED",
-      "duration_s": 0.0057073000352829695,
-      "created_at": "2026-11-28T19:27:45.603026+07:00"
+      "duration_s": 0.026332099922001362,
+      "created_at": "2026-11-29T22:09:30.002581+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-07",
       "group_name": "Chuyển nguồn",
       "title": "Source recovers",
       "expected": "Return to SSI",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-07]",
       "status": "PASSED",
-      "duration_s": 0.0037278999807313085,
-      "created_at": "2026-11-28T19:27:45.629287+07:00"
+      "duration_s": 0.01577779999934137,
+      "created_at": "2026-11-29T22:09:30.055056+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-08",
       "group_name": "Chuyển nguồn",
       "title": "HTTP 429",
       "expected": "Exponential delays and <=4 requests/sec",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-08]",
       "status": "PASSED",
-      "duration_s": 0.008873900049366057,
-      "created_at": "2026-11-28T19:27:45.660122+07:00"
+      "duration_s": 0.019445099984295666,
+      "created_at": "2026-11-29T22:09:30.116254+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-09",
       "group_name": "Chuyển nguồn",
       "title": "Duplicate write",
       "expected": "One stock row remains",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-09]",
       "status": "PASSED",
-      "duration_s": 0.047597500029951334,
-      "created_at": "2026-11-28T19:27:45.742416+07:00"
+      "duration_s": 0.0994722000323236,
+      "created_at": "2026-11-29T22:09:30.255672+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-10",
       "group_name": "Chuyển nguồn",
       "title": "Late locked update",
       "expected": "Preserve old row; auxiliary warning",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-10]",
       "status": "PASSED",
-      "duration_s": 0.03418199997395277,
-      "created_at": "2026-11-28T19:27:45.806022+07:00"
+      "duration_s": 0.03122060000896454,
+      "created_at": "2026-11-29T22:09:30.305732+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-11",
       "group_name": "Chuyển nguồn",
       "title": "Cross-source discrepancy",
       "expected": "Explicit mismatch; no silent price choice",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-11]",
       "status": "PASSED",
-      "duration_s": 0.013055499992333353,
-      "created_at": "2026-11-28T19:27:45.850239+07:00"
+      "duration_s": 0.013786099967546761,
+      "created_at": "2026-11-29T22:09:30.353402+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "FI-12",
       "group_name": "Chuyển nguồn",
       "title": "Invalid close",
       "expected": "Quality gate rejects row",
       "nodeid": "tests/test_failover_injection.py::test_failover_injection[FI-12]",
       "status": "PASSED",
-      "duration_s": 0.04826369998045266,
-      "created_at": "2026-11-28T19:27:45.930615+07:00"
+      "duration_s": 0.08387510001193732,
+      "created_at": "2026-11-29T22:09:30.465561+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-7BE0F927E8",
       "group_name": "Dữ liệu",
       "title": "test date list contains history beyond latest snapshot",
       "expected": "All assertions in tests/test_historical_rank.py::test_date_list_contains_history_beyond_latest_snapshot pass (auto-registered existing test)",
       "nodeid": "tests/test_historical_rank.py::test_date_list_contains_history_beyond_latest_snapshot",
       "status": "PASSED",
-      "duration_s": 0.013582800049334764,
-      "created_at": "2026-11-28T19:27:46.181070+07:00"
+      "duration_s": 0.026889899978414178,
+      "created_at": "2026-11-29T22:09:30.779012+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-185FB97E8B",
       "group_name": "Chấm điểm",
       "title": "test historical rank recomputes weights without latest scores",
       "expected": "All assertions in tests/test_historical_rank.py::test_historical_rank_recomputes_weights_without_latest_scores pass (auto-registered existing test)",
       "nodeid": "tests/test_historical_rank.py::test_historical_rank_recomputes_weights_without_latest_scores",
       "status": "PASSED",
-      "duration_s": 0.28604210005141795,
-      "created_at": "2026-11-28T19:27:46.544953+07:00"
+      "duration_s": 1.0239410999929532,
+      "created_at": "2026-11-29T22:09:31.920278+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-F57F8C70E8",
       "group_name": "Dữ liệu",
       "title": "test historical price and market do not use future rows",
       "expected": "All assertions in tests/test_historical_rank.py::test_historical_price_and_market_do_not_use_future_rows pass (auto-registered existing test)",
       "nodeid": "tests/test_historical_rank.py::test_historical_price_and_market_do_not_use_future_rows",
       "status": "PASSED",
-      "duration_s": 0.03198359999805689,
-      "created_at": "2026-11-28T19:27:46.645848+07:00"
+      "duration_s": 0.08641369990073144,
+      "created_at": "2026-11-29T22:09:32.141145+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-6E9A045E6F",
       "group_name": "Dữ liệu",
       "title": "test unknown historical session returns 404",
       "expected": "All assertions in tests/test_historical_rank.py::test_unknown_historical_session_returns_404 pass (auto-registered existing test)",
       "nodeid": "tests/test_historical_rank.py::test_unknown_historical_session_returns_404",
       "status": "PASSED",
-      "duration_s": 0.00810450001154095,
-      "created_at": "2026-11-28T19:27:46.714096+07:00"
+      "duration_s": 0.032468499965034425,
+      "created_at": "2026-11-29T22:09:32.324672+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-F7FFD593F9",
       "group_name": "Dữ liệu",
       "title": "test normalize aliases typo and numbers",
       "expected": "All assertions in tests/test_ingest.py::test_normalize_aliases_typo_and_numbers pass (auto-registered existing test)",
       "nodeid": "tests/test_ingest.py::test_normalize_aliases_typo_and_numbers",
       "status": "PASSED",
-      "duration_s": 0.00037450005766004324,
-      "created_at": "2026-11-28T19:27:46.728954+07:00"
+      "duration_s": 0.0015141000039875507,
+      "created_at": "2026-11-29T22:09:32.363155+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-32C501B9B9",
       "group_name": "Dữ liệu",
       "title": "test foreign zero is missing not zero",
       "expected": "All assertions in tests/test_ingest.py::test_foreign_zero_is_missing_not_zero pass (auto-registered existing test)",
       "nodeid": "tests/test_ingest.py::test_foreign_zero_is_missing_not_zero",
       "status": "PASSED",
-      "duration_s": 0.0005354000022634864,
-      "created_at": "2026-11-28T19:27:46.737372+07:00"
+      "duration_s": 0.00204480008687824,
+      "created_at": "2026-11-29T22:09:32.385665+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-25FB940DCA",
       "group_name": "Dữ liệu",
       "title": "test bad rows return none",
       "expected": "All assertions in tests/test_ingest.py::test_bad_rows_return_none pass (auto-registered existing test)",
       "nodeid": "tests/test_ingest.py::test_bad_rows_return_none",
       "status": "PASSED",
-      "duration_s": 0.005971199949271977,
-      "created_at": "2026-11-28T19:27:46.750557+07:00"
+      "duration_s": 0.014933700091205537,
+      "created_at": "2026-11-29T22:09:32.420453+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-43BA866835",
       "group_name": "Dữ liệu",
       "title": "test index row",
       "expected": "All assertions in tests/test_ingest.py::test_index_row pass (auto-registered existing test)",
       "nodeid": "tests/test_ingest.py::test_index_row",
       "status": "PASSED",
-      "duration_s": 0.00043290003668516874,
-      "created_at": "2026-11-28T19:27:46.761269+07:00"
+      "duration_s": 0.0012809999752789736,
+      "created_at": "2026-11-29T22:09:32.440625+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-7236BDAE96",
       "group_name": "Dữ liệu",
       "title": "test quality drops and flags",
       "expected": "All assertions in tests/test_ingest.py::test_quality_drops_and_flags pass (auto-registered existing test)",
       "nodeid": "tests/test_ingest.py::test_quality_drops_and_flags",
       "status": "PASSED",
-      "duration_s": 0.014726100023835897,
-      "created_at": "2026-11-28T19:27:46.785843+07:00"
+      "duration_s": 0.04368970007635653,
+      "created_at": "2026-11-29T22:09:32.499974+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-61007D1FAB",
       "group_name": "Dữ liệu",
       "title": "test eod window skips weekend and before cutoff",
       "expected": "All assertions in tests/test_ingest_eod.py::test_eod_window_skips_weekend_and_before_cutoff pass (auto-registered existing test)",
       "nodeid": "tests/test_ingest_eod.py::test_eod_window_skips_weekend_and_before_cutoff",
       "status": "PASSED",
-      "duration_s": 0.00035390001721680164,
-      "created_at": "2026-11-28T19:27:46.799191+07:00"
+      "duration_s": 0.0004783999174833298,
+      "created_at": "2026-11-29T22:09:32.516217+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-BA5F408212",
       "group_name": "Dữ liệu",
       "title": "test eod window allows after cutoff",
       "expected": "All assertions in tests/test_ingest_eod.py::test_eod_window_allows_after_cutoff pass (auto-registered existing test)",
       "nodeid": "tests/test_ingest_eod.py::test_eod_window_allows_after_cutoff",
       "status": "PASSED",
-      "duration_s": 0.00029660004656761885,
-      "created_at": "2026-11-28T19:27:46.809744+07:00"
+      "duration_s": 0.00040209991857409477,
+      "created_at": "2026-11-29T22:09:32.532523+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-2D468110CC",
       "group_name": "Dữ liệu",
       "title": "test comparison denominators thresholds and exclusions",
       "expected": "All assertions in tests/test_market_summary.py::test_comparison_denominators_thresholds_and_exclusions pass (auto-registered existing test)",
       "nodeid": "tests/test_market_summary.py::test_comparison_denominators_thresholds_and_exclusions",
       "status": "PASSED",
-      "duration_s": 0.0029980000108480453,
-      "created_at": "2026-11-28T19:27:46.833343+07:00"
+      "duration_s": 0.003959800000302494,
+      "created_at": "2026-11-29T22:09:32.550487+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-7F38E103F5",
       "group_name": "Dữ liệu",
       "title": "test no eligible no previous no division by zero",
       "expected": "All assertions in tests/test_market_summary.py::test_no_eligible_no_previous_no_division_by_zero pass (auto-registered existing test)",
       "nodeid": "tests/test_market_summary.py::test_no_eligible_no_previous_no_division_by_zero",
       "status": "PASSED",
-      "duration_s": 0.0005368000129237771,
-      "created_at": "2026-11-28T19:27:46.850079+07:00"
+      "duration_s": 0.0011912999907508492,
+      "created_at": "2026-11-29T22:09:32.566256+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-39979ACF68",
       "group_name": "Dữ liệu",
       "title": "test flags are deduplicated and missing foreign not zero",
       "expected": "All assertions in tests/test_market_summary.py::test_flags_are_deduplicated_and_missing_foreign_not_zero pass (auto-registered existing test)",
       "nodeid": "tests/test_market_summary.py::test_flags_are_deduplicated_and_missing_foreign_not_zero",
       "status": "PASSED",
-      "duration_s": 0.0012100000167265534,
-      "created_at": "2026-11-28T19:27:46.866176+07:00"
+      "duration_s": 0.0017671999521553516,
+      "created_at": "2026-11-29T22:09:32.583055+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-8F714A3D91",
       "group_name": "API",
       "title": "test endpoint historical session and previous session",
       "expected": "All assertions in tests/test_market_summary.py::test_endpoint_historical_session_and_previous_session pass (auto-registered existing test)",
       "nodeid": "tests/test_market_summary.py::test_endpoint_historical_session_and_previous_session",
       "status": "PASSED",
-      "duration_s": 0.7206438999855891,
-      "created_at": "2026-11-28T19:27:47.762679+07:00"
+      "duration_s": 1.4832499999320135,
+      "created_at": "2026-11-29T22:09:34.235241+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-085D5EF3CC",
       "group_name": "API",
       "title": "test endpoint unknown date returns 404",
       "expected": "All assertions in tests/test_market_summary.py::test_endpoint_unknown_date_returns_404 pass (auto-registered existing test)",
       "nodeid": "tests/test_market_summary.py::test_endpoint_unknown_date_returns_404",
       "status": "PASSED",
-      "duration_s": 0.019241400063037872,
-      "created_at": "2026-11-28T19:27:47.856740+07:00"
+      "duration_s": 0.031570799998007715,
+      "created_at": "2026-11-29T22:09:34.446766+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-DE4503871A",
       "group_name": "Dữ liệu",
       "title": "test market stream uses secure url after http redirect",
       "expected": "All assertions in tests/test_neo_market_stream.py::test_market_stream_uses_secure_url_after_http_redirect pass (auto-registered existing test)",
       "nodeid": "tests/test_neo_market_stream.py::test_market_stream_uses_secure_url_after_http_redirect",
       "status": "PASSED",
-      "duration_s": 0.00034120003692805767,
-      "created_at": "2026-11-28T19:27:47.881989+07:00"
+      "duration_s": 0.0013285999884828925,
+      "created_at": "2026-11-29T22:09:34.492694+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-F466698296",
       "group_name": "Dữ liệu",
       "title": "test market stream decodes json and plain text",
       "expected": "All assertions in tests/test_neo_market_stream.py::test_market_stream_decodes_json_and_plain_text pass (auto-registered existing test)",
       "nodeid": "tests/test_neo_market_stream.py::test_market_stream_decodes_json_and_plain_text",
       "status": "PASSED",
-      "duration_s": 0.0014883000403642654,
-      "created_at": "2026-11-28T19:27:47.906539+07:00"
+      "duration_s": 0.000919999903999269,
+      "created_at": "2026-11-29T22:09:34.513590+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-B62817A989",
       "group_name": "Dữ liệu",
       "title": "test market stream loads multiple subscriptions",
       "expected": "All assertions in tests/test_neo_market_stream.py::test_market_stream_loads_multiple_subscriptions pass (auto-registered existing test)",
       "nodeid": "tests/test_neo_market_stream.py::test_market_stream_loads_multiple_subscriptions",
       "status": "PASSED",
-      "duration_s": 0.0004086000844836235,
-      "created_at": "2026-11-28T19:27:47.924064+07:00"
+      "duration_s": 0.0007288999622687697,
+      "created_at": "2026-11-29T22:09:34.531535+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-B93320C213",
       "group_name": "Dữ liệu",
       "title": "test ssi paging and params",
       "expected": "All assertions in tests/test_providers.py::test_ssi_paging_and_params pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_ssi_paging_and_params",
       "status": "PASSED",
-      "duration_s": 0.0038919999497011304,
-      "created_at": "2026-11-28T19:27:47.942468+07:00"
+      "duration_s": 0.0041609000181779265,
+      "created_at": "2026-11-29T22:09:34.553785+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-5E636AA908",
       "group_name": "Dữ liệu",
       "title": "test ssi version configurable",
       "expected": "All assertions in tests/test_providers.py::test_ssi_version_configurable pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_ssi_version_configurable",
       "status": "PASSED",
-      "duration_s": 0.0025249000173062086,
-      "created_at": "2026-11-28T19:27:47.962384+07:00"
+      "duration_s": 0.0021071999799460173,
+      "created_at": "2026-11-29T22:09:34.575711+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-D6277D41F6",
       "group_name": "Dữ liệu",
       "title": "test ssi lists all market securities",
       "expected": "All assertions in tests/test_providers.py::test_ssi_lists_all_market_securities pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_ssi_lists_all_market_securities",
       "status": "PASSED",
-      "duration_s": 0.0021165000507608056,
-      "created_at": "2026-11-28T19:27:47.984318+07:00"
+      "duration_s": 0.0021498999558389187,
+      "created_at": "2026-11-29T22:09:34.597763+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-3008F609CB",
       "group_name": "Dữ liệu",
       "title": "test ssi retry on 5xx then success and 401 refresh",
       "expected": "All assertions in tests/test_providers.py::test_ssi_retry_on_5xx_then_success_and_401_refresh pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_ssi_retry_on_5xx_then_success_and_401_refresh",
       "status": "PASSED",
-      "duration_s": 0.008827399928122759,
-      "created_at": "2026-11-28T19:27:48.011688+07:00"
+      "duration_s": 0.007647800026461482,
+      "created_at": "2026-11-29T22:09:34.622349+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-1CE21DAC1D",
       "group_name": "Dữ liệu",
       "title": "test ssi error status and exhausted retries",
       "expected": "All assertions in tests/test_providers.py::test_ssi_error_status_and_exhausted_retries pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_ssi_error_status_and_exhausted_retries",
       "status": "PASSED",
-      "duration_s": 6.009282199898735,
-      "created_at": "2026-11-28T19:27:54.039640+07:00"
+      "duration_s": 6.008631799952127,
+      "created_at": "2026-11-29T22:09:40.651364+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-8F80022DC2",
       "group_name": "Dữ liệu",
       "title": "test ssi index components flatten",
       "expected": "All assertions in tests/test_providers.py::test_ssi_index_components_flatten pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_ssi_index_components_flatten",
       "status": "PASSED",
-      "duration_s": 0.0021302999230101705,
-      "created_at": "2026-11-28T19:27:54.057591+07:00"
+      "duration_s": 0.002899500075727701,
+      "created_at": "2026-11-29T22:09:40.681350+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-D04EF753B7",
       "group_name": "Dữ liệu",
       "title": "test rate limiter spacing",
       "expected": "All assertions in tests/test_providers.py::test_rate_limiter_spacing pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_rate_limiter_spacing",
       "status": "PASSED",
-      "duration_s": 0.0003986000083386898,
-      "created_at": "2026-11-28T19:27:54.073878+07:00"
+      "duration_s": 0.0009120000759139657,
+      "created_at": "2026-11-29T22:09:40.709634+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-4E261F58E0",
       "group_name": "Dữ liệu",
       "title": "test neo requires config and never places orders",
       "expected": "All assertions in tests/test_providers.py::test_neo_requires_config_and_never_places_orders pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_neo_requires_config_and_never_places_orders",
       "status": "PASSED",
-      "duration_s": 0.0007827000226825476,
-      "created_at": "2026-11-28T19:27:54.087863+07:00"
+      "duration_s": 0.0018464000895619392,
+      "created_at": "2026-11-29T22:09:40.739394+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-9692EA3AE1",
       "group_name": "Dữ liệu",
       "title": "test chain primary ok never calls backup",
       "expected": "All assertions in tests/test_providers.py::test_chain_primary_ok_never_calls_backup pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_chain_primary_ok_never_calls_backup",
       "status": "PASSED",
-      "duration_s": 0.00036750000435858965,
-      "created_at": "2026-11-28T19:27:54.109143+07:00"
+      "duration_s": 0.0008411000017076731,
+      "created_at": "2026-11-29T22:09:40.763452+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-EDE4D3130F",
       "group_name": "Dữ liệu",
       "title": "test chain fallback on error and on suspicious empty",
       "expected": "All assertions in tests/test_providers.py::test_chain_fallback_on_error_and_on_suspicious_empty pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_chain_fallback_on_error_and_on_suspicious_empty",
       "status": "PASSED",
-      "duration_s": 0.0003960999893024564,
-      "created_at": "2026-11-28T19:27:54.124532+07:00"
+      "duration_s": 0.0013413999695330858,
+      "created_at": "2026-11-29T22:09:40.790564+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-A574AD47C8",
       "group_name": "Dữ liệu",
       "title": "test chain both fail raises and both empty is not error",
       "expected": "All assertions in tests/test_providers.py::test_chain_both_fail_raises_and_both_empty_is_not_error pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_chain_both_fail_raises_and_both_empty_is_not_error",
       "status": "PASSED",
-      "duration_s": 0.0004732999950647354,
-      "created_at": "2026-11-28T19:27:54.134515+07:00"
+      "duration_s": 0.0013940000208094716,
+      "created_at": "2026-11-29T22:09:40.814256+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-889A4728DB",
       "group_name": "Dữ liệu",
       "title": "test chain circuit breaker skips primary then recovers",
       "expected": "All assertions in tests/test_providers.py::test_chain_circuit_breaker_skips_primary_then_recovers pass (auto-registered existing test)",
       "nodeid": "tests/test_providers.py::test_chain_circuit_breaker_skips_primary_then_recovers",
       "status": "PASSED",
-      "duration_s": 0.0019516999600455165,
-      "created_at": "2026-11-28T19:27:54.148575+07:00"
+      "duration_s": 0.006946000037714839,
+      "created_at": "2026-11-29T22:09:40.844644+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-F18AAE8639",
       "group_name": "Dữ liệu",
       "title": "test retry script exists and is read only market logic",
       "expected": "All assertions in tests/test_retry_eod_missing.py::test_retry_script_exists_and_is_read_only_market_logic pass (auto-registered existing test)",
       "nodeid": "tests/test_retry_eod_missing.py::test_retry_script_exists_and_is_read_only_market_logic",
       "status": "PASSED",
-      "duration_s": 0.0008998999837785959,
-      "created_at": "2026-11-28T19:27:54.164130+07:00"
+      "duration_s": 0.0032410999992862344,
+      "created_at": "2026-11-29T22:09:40.871660+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-7980C9A885",
       "group_name": "Yếu tố",
       "title": "test spec uses 20 day factors and proxy supply demand",
       "expected": "All assertions in tests/test_spec_factors.py::test_spec_uses_20_day_factors_and_proxy_supply_demand pass (auto-registered existing test)",
       "nodeid": "tests/test_spec_factors.py::test_spec_uses_20_day_factors_and_proxy_supply_demand",
       "status": "PASSED",
-      "duration_s": 0.045025100000202656,
-      "created_at": "2026-11-28T19:27:54.224589+07:00"
+      "duration_s": 0.11345980002079159,
+      "created_at": "2026-11-29T22:09:41.008295+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-31BC34041D",
       "group_name": "Khóa",
       "title": "test locked candle uses previous close fallback",
       "expected": "All assertions in tests/test_spec_factors.py::test_locked_candle_uses_previous_close_fallback pass (auto-registered existing test)",
       "nodeid": "tests/test_spec_factors.py::test_locked_candle_uses_previous_close_fallback",
       "status": "PASSED",
-      "duration_s": 0.026930100051686168,
-      "created_at": "2026-11-28T19:27:54.262528+07:00"
+      "duration_s": 0.0978565999539569,
+      "created_at": "2026-11-29T22:09:41.128519+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-FABA8A7182",
       "group_name": "Khóa",
       "title": "test evaluation rejects missing lock",
       "expected": "All assertions in tests/test_spec_lock.py::test_evaluation_rejects_missing_lock pass (auto-registered existing test)",
       "nodeid": "tests/test_spec_lock.py::test_evaluation_rejects_missing_lock",
       "status": "PASSED",
-      "duration_s": 0.0017837000777944922,
-      "created_at": "2026-11-28T19:27:54.287861+07:00"
+      "duration_s": 0.005045900004915893,
+      "created_at": "2026-11-29T22:09:41.157797+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-8AD723892C",
       "group_name": "Khóa",
       "title": "test data lock detects old mutation but ignores new sessions",
       "expected": "All assertions in tests/test_spec_lock.py::test_data_lock_detects_old_mutation_but_ignores_new_sessions pass (auto-registered existing test)",
       "nodeid": "tests/test_spec_lock.py::test_data_lock_detects_old_mutation_but_ignores_new_sessions",
       "status": "PASSED",
-      "duration_s": 0.0931968999793753,
-      "created_at": "2026-11-28T19:27:54.397786+07:00"
+      "duration_s": 0.125366699998267,
+      "created_at": "2026-11-29T22:09:41.306113+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-E59C41729D",
       "group_name": "Không nhìn trước",
       "title": "test future event excluded without changing past factor",
       "expected": "All assertions in tests/test_spec_v11.py::test_future_event_excluded_without_changing_past_factor pass (auto-registered existing test)",
       "nodeid": "tests/test_spec_v11.py::test_future_event_excluded_without_changing_past_factor",
       "status": "PASSED",
-      "duration_s": 0.11840440006926656,
-      "created_at": "2026-11-28T19:27:54.537602+07:00"
+      "duration_s": 0.3548114999430254,
+      "created_at": "2026-11-29T22:09:41.695969+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-1C26680405",
       "group_name": "Dữ liệu",
       "title": "test market universe keeps active common stocks only",
       "expected": "All assertions in tests/test_sync_symbols.py::test_market_universe_keeps_active_common_stocks_only pass (auto-registered existing test)",
       "nodeid": "tests/test_sync_symbols.py::test_market_universe_keeps_active_common_stocks_only",
       "status": "PASSED",
-      "duration_s": 0.0037583999801427126,
-      "created_at": "2026-11-28T19:27:54.552697+07:00"
+      "duration_s": 0.009047799976542592,
+      "created_at": "2026-11-29T22:09:41.725317+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-26CB861C3B",
       "group_name": "Đánh giá",
       "title": "test validation detects planted signal and null is near zero",
       "expected": "All assertions in tests/test_validation_api.py::test_validation_detects_planted_signal_and_null_is_near_zero pass (auto-registered existing test)",
       "nodeid": "tests/test_validation_api.py::test_validation_detects_planted_signal_and_null_is_near_zero",
       "status": "PASSED",
-      "duration_s": 158.32484160002787,
-      "created_at": "2026-11-28T19:30:32.896301+07:00"
+      "duration_s": 156.01896729995497,
+      "created_at": "2026-11-29T22:12:17.763909+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-FA9ADD6F9C",
       "group_name": "Đánh giá",
       "title": "test newey west wider than naive for autocorrelated series",
       "expected": "All assertions in tests/test_validation_api.py::test_newey_west_wider_than_naive_for_autocorrelated_series pass (auto-registered existing test)",
       "nodeid": "tests/test_validation_api.py::test_newey_west_wider_than_naive_for_autocorrelated_series",
       "status": "PASSED",
-      "duration_s": 0.004750299965962768,
-      "created_at": "2026-11-28T19:30:32.939034+07:00"
+      "duration_s": 0.0020266000647097826,
+      "created_at": "2026-11-29T22:12:17.785795+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-2DB28D17DE",
       "group_name": "Đánh giá",
       "title": "test forward returns are future only and end nan",
       "expected": "All assertions in tests/test_validation_api.py::test_forward_returns_are_future_only_and_end_nan pass (auto-registered existing test)",
       "nodeid": "tests/test_validation_api.py::test_forward_returns_are_future_only_and_end_nan",
       "status": "PASSED",
-      "duration_s": 0.09567650000099093,
-      "created_at": "2026-11-28T19:30:33.064899+07:00"
+      "duration_s": 0.04681410000193864,
+      "created_at": "2026-11-29T22:12:17.846264+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-1E39646077",
       "group_name": "API",
       "title": "test api endpoints",
       "expected": "All assertions in tests/test_validation_api.py::test_api_endpoints pass (auto-registered existing test)",
       "nodeid": "tests/test_validation_api.py::test_api_endpoints",
       "status": "PASSED",
-      "duration_s": 3.5608537999214604,
-      "created_at": "2026-11-28T19:36:40.280209+07:00"
+      "duration_s": 1.8764957999810576,
+      "created_at": "2026-11-29T22:18:39.384062+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-ABBA389561",
       "group_name": "Đánh giá",
       "title": "test settings numeric types from yaml",
       "expected": "All assertions in tests/test_validation_api.py::test_settings_numeric_types_from_yaml pass (auto-registered existing test)",
       "nodeid": "tests/test_validation_api.py::test_settings_numeric_types_from_yaml",
       "status": "PASSED",
-      "duration_s": 0.03927619999740273,
-      "created_at": "2026-11-28T19:36:40.357464+07:00"
+      "duration_s": 0.029897000058554113,
+      "created_at": "2026-11-29T22:18:39.432859+07:00"
     },
     {
-      "run_id": "quality-4e383e3b8ab3470ba61ceec1f8d6eabc",
+      "run_id": "quality-ae6008fd54aa4b05b9ffceb13dd40344",
       "tc_id": "TC-296055E073",
       "group_name": "Khóa",
       "title": "test frontend dirty and different head do not fail scoped gate",
       "expected": "All assertions in tests/test_validation_gate_scope.py::test_frontend_dirty_and_different_head_do_not_fail_scoped_gate pass (auto-registered existing test)",
       "nodeid": "tests/test_validation_gate_scope.py::test_frontend_dirty_and_different_head_do_not_fail_scoped_gate",
       "status": "PASSED",
-      "duration_s": 0.02957399992737919,
-      "created_at": "2026-11-28T19:36:40.451984+07:00"
+      "duration_s": 0.05062790005467832,
+      "created_at": "2026-11-29T22:18:39.506114+07:00"
     }
   ],
-  "exit_code": 0,
-  "label_normalization": "Corrected Vietnamese group label encoding only; test IDs, statuses, assertions, durations and run_id unchanged."
+  "exit_code": 0
 }
