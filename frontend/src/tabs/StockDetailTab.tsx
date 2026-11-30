@@ -15,7 +15,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { BarChart3, ChevronDown, Lightbulb, Layers, Scale, Search, Target, Trophy, X } from 'lucide-react';
+import { BarChart3, ChevronDown, Lightbulb, Layers, Search, Target, Trophy, X } from 'lucide-react';
 import { useApi } from '../api/hooks';
 import { detailSchema, rankSchema, methodologyDetailsSchema } from '../api/schemas';
 import { movingAverage20 } from '../lib/stockInsights';
@@ -89,7 +89,6 @@ export default function StockDetailTab() {
   const symbol = params.get('symbol') || rank.data?.data.find((item) => item.rank != null)?.symbol || '';
   const [input, setInput] = useState(params.get('symbol') || '');
   const [window, setWindow] = useState(60);
-  const [comparison, setComparison] = useState<string[]>([]);
   const detail = useApi(symbol ? `/stock/${encodeURIComponent(symbol)}?days=1000${dateSuffix}` : null, detailSchema);
   const row = rank.data?.data.find((item) => item.symbol === symbol);
   const prices = detail.data?.prices ?? [];
@@ -187,13 +186,6 @@ export default function StockDetailTab() {
         {row?.rank == null && row && <span className="rank-label">Không đủ điều kiện</span>}
         {row?.label != null && <span className="rank-label">{String(row.label)}</span>}
         <span className="stock-asof">Điểm: {dateLabel(rank.data?.date)} · Giá: {dateLabel(latest?.trade_date)}</span>
-        <button
-          className="compare-button"
-          disabled={!row || comparison.includes(symbol) || comparison.length >= 3}
-          onClick={() => setComparison([...comparison, symbol])}
-        >
-          <Scale size={15} />So sánh thêm mã ({comparison.length}/3)
-        </button>
       </section>
 
       {(detail.error || rank.error) && (
@@ -274,34 +266,6 @@ export default function StockDetailTab() {
               </div>
             </section>
 
-            {comparison.length > 0 && (
-              <section className="card comparison-card">
-                <h2><Scale />So sánh mã ({comparison.length}/3)</h2>
-                <div className="table-scroll">
-                  <table>
-                    <thead>
-                      <tr><th>Mã</th><th>Sàn</th><th>Hạng</th><th scope="col" className="factor-percentile-heading">Phân vị</th>{groupLabels.map((label) => <th key={label}>{label}</th>)}<th>GTGD TB (tỷ)</th><th /></tr>
-                    </thead>
-                    <tbody>
-                      {comparison.map((item) => {
-                        const compared = rank.data?.data.find((candidate) => candidate.symbol === item);
-                        return (
-                          <tr key={item}>
-                            <td><button onClick={() => choose(item)}>{item}</button></td>
-                            <td>{compared?.exchange ?? '—'}</td>
-                            <td>{num(compared?.rank, 0)}</td>
-                            <td>{num(compared?.pct, 0)}</td>
-                            {groups.map((group) => <td key={group}>{num(compared?.[`G_${group}`] as number | null)}</td>)}
-                            <td>{num(compared?.avg_value_20d == null ? null : compared.avg_value_20d / 1e9)}</td>
-                            <td><button aria-label={`Bỏ ${item}`} onClick={() => setComparison(comparison.filter((value) => value !== item))}>×</button></td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            )}
           </div>
 
           <div className="stock-column">

@@ -127,3 +127,7 @@
   .stock-page .grouped-factor-table tbody td { font-size: 13px; padding: 10px 12px; }
   .stock-page .grouped-factor-table .factor-name > b { font-size: 13px; }
 }
+
+/* Rank and percentile already have semantic SVG icons in the toolbar. */
+.stock-toolbar>.stock-rank,.stock-toolbar>.stock-percentile{padding-left:0}
+.stock-toolbar>.stock-rank::before,.stock-toolbar>.stock-percentile::before{content:none}
