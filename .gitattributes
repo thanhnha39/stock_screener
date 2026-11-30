@@ -1,0 +1,3 @@
+# Preserve the exact bytes of the historical report: supplementary outputs bind
+# to its original SHA-256, including the recorded Windows CRLF line endings.
+reports/spec_v11_evaluation.json -text
