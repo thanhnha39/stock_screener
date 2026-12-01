@@ -1,7 +1,13 @@
 {
-  "asset_api_url": "https://api.github.com/repos/thanhnha39/stock_screener/releases/assets/811726005",
-  "sha256": "e6c055e68e8b562b792187884a574ceb71f5ae1b28a1c718ae005030fee9a8fe",
-  "version": "demo-data-20261130",
-  "data_through": "2026-11-27",
-  "rows": 70089
+  "asset_api_url": "https://api.github.com/repos/thanhnha39/stock_screener/releases/assets/816007654",
+  "sha256": "d4776ef73af53178be5fc71a24c87370805a92aec8c2786d9f1da6e4674ed6cd",
+  "version": "demo-eod-20261201T125509-22bbff",
+  "rows": 70884,
+  "source_fingerprint": "28ee667972a44678d11b965340f1e42f7b22064f3d1bdd3414c9d54ec8f6b935",
+  "data_through": "2026-11-30",
+  "latest_rows": 793,
+  "active_symbols": 1429,
+  "coverage_pct": 55.49,
+  "recent_median_rows": 806,
+  "eligible": 163
 }
