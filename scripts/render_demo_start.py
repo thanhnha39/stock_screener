@@ -92,8 +92,14 @@ def prepare():
     os.environ['SCREENER_DB'] = str(base / 'market.db')
     os.environ['SCREENER_AUDIT_DB'] = str(base / 'evidence.db')
     os.environ['SCREENER_DEMO_MODE'] = '1'
+    os.environ['SCREENER_DEMO_VERSION'] = pinned.get('version', pinned['sha256'])
+    if all(key in pinned for key in ('latest_rows', 'active_symbols', 'coverage_pct')):
+        os.environ['SCREENER_DEMO_COVERAGE'] = json.dumps({
+            'rows': pinned['latest_rows'], 'active_symbols': pinned['active_symbols'],
+            'coverage_pct': pinned['coverage_pct'],
+        })
     os.environ.pop('DEMO_GITHUB_TOKEN', None)
-    print('Verified static demo through %s (%s rows)' %
+    print('Verified EOD demo through %s (%s rows)' %
           (manifest['market']['last_date'], manifest['market']['rows']), flush=True)
     return manifest
 

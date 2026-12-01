@@ -55,7 +55,9 @@ def health():
     age = (today_vn() - pd.Timestamp(latest).date()).days if latest else None
     state = "NO_DATA" if latest is None else ("STALE" if age is not None and age > 4 else "OK")   # >4 ngay: qua cuoi tuan+le
     return dict(state=state, latest_trade_date=latest, last_collected_at=last_data["c"], data_age_days=age,
-                sources=_rec(src), latest_scored_date=_latest_date(), disclaimer=DISCLAIMER)
+                sources=_rec(src), latest_scored_date=_latest_date(), disclaimer=DISCLAIMER,
+                data_version=os.getenv('SCREENER_DEMO_VERSION') or str(last_data['c']),
+                publication=json.loads(os.environ.get('SCREENER_DEMO_COVERAGE', 'null')))
 
 
 @app.get("/universe")

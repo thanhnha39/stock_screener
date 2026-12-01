@@ -42,6 +42,8 @@ def main(target: str | None = None) -> None:
         if target_date == now_vn().date() and today_rows >= 500:
             from compute_spec_scores import main as publish_scores
             publish_scores()
+            from publish_demo_update import after_eod
+            after_eod(db.path, target_date.isoformat())
         print(f"Retry hoàn tất: {recovered}/{len(missing)} mã đã có dữ liệu trả về.")
     finally:
         db.close()

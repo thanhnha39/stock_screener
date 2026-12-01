@@ -19,14 +19,15 @@ def copy_database(source, destination):
             src.backup(dst)
 
 
-def build():
-    OUT.mkdir(parents=True, exist_ok=True)
-    bundle = OUT / 'demo-data.zip'
+def build(output_dir=None, source_market=None, source_evidence=None):
+    out = Path(output_dir or OUT)
+    out.mkdir(parents=True, exist_ok=True)
+    bundle = out / 'demo-data.zip'
     if bundle.exists():
         raise RuntimeError('Bundle already exists; use a new version instead of overwriting it')
-    market, evidence = OUT / 'market.db', OUT / 'evidence.db'
-    copy_database(ROOT / 'data/screener.db', market)
-    copy_database(ROOT / 'data/audit/evidence.db', evidence)
+    market, evidence = out / 'market.db', out / 'evidence.db'
+    copy_database(Path(source_market or ROOT / 'data/screener.db'), market)
+    copy_database(Path(source_evidence or ROOT / 'data/audit/evidence.db'), evidence)
     with closing(sqlite3.connect(market)) as c:
         # Raw provider payloads are unnecessary for the public demonstration.
         c.execute('DELETE FROM raw_responses')
@@ -42,7 +43,7 @@ def build():
     from dotenv import dotenv_values
     secrets = [str(v).encode() for k, v in dotenv_values(ROOT / '.env').items()
                if v and len(str(v)) >= 12 and re.search('token|secret|password|api.?key', k, re.I)]
-    pattern = rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
+    pattern = rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
     for p in (market, evidence):
         data = p.read_bytes()
         if any(secret in data for secret in secrets) or re.search(pattern, data):
@@ -57,9 +58,9 @@ def build():
         z.writestr('manifest.json', json.dumps(manifest, ensure_ascii=False, indent=2))
     result = dict(**manifest, bundle_sha256=hashlib.sha256(bundle.read_bytes()).hexdigest(),
                   compressed_bytes=bundle.stat().st_size)
-    (OUT / 'manifest.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    (out / 'manifest.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
+    return result
 
 
 if __name__ == '__main__':
-    build()
+    print(json.dumps(build(), ensure_ascii=False, indent=2))

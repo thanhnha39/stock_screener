@@ -125,6 +125,8 @@ def ingest_today_eod(force: bool = False, limit: int | None = None) -> dict[str,
             from compute_spec_scores import main as publish_scores
             publish_scores()
             logging.info("Published daily scores for %s with %d stock rows", now.date(), today_rows)
+            from publish_demo_update import after_eod
+            after_eod(db.path, now.date().isoformat())
         elif limit is None:
             logging.warning("Scores not published: only %d stock rows for %s", today_rows, now.date())
         fresh = set(db.query("SELECT DISTINCT symbol FROM daily_stock WHERE trade_date=? AND source IN ('ssi','neo')", (now.date().isoformat(),))["symbol"])
